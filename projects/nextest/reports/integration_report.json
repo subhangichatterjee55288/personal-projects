@@ -1,0 +1,3983 @@
+{
+  "summary": {
+    "total_functions": 103,
+    "total_modules": 14,
+    "integration_points": 0,
+    "modules": [
+      ".vscode",
+      "__pycache__",
+      "checklists",
+      "coverage",
+      "db",
+      "defects",
+      "ftests",
+      "generated",
+      "logs",
+      "reports",
+      "risk",
+      "runs",
+      "seeds",
+      "static"
+    ]
+  },
+  "functions": [
+    {
+      "name": "generate_wheel_speed",
+      "qualified_name": "generate_wheel_speed",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_dead_reckoning.c",
+        "line": 118,
+        "signature": "static void generate_wheel_speed(hal_wheel_speed_t* wheels, float speed_mps, bool reverse)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 226,
+          "snippet": "generate_wheel_speed(&wheels, 10.0f, false);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 321,
+          "snippet": "generate_wheel_speed(&wheels, 15.0f, false);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 118,
+          "snippet": "static void generate_wheel_speed(hal_wheel_speed_t* wheels, float speed_mps, bool reverse) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 226,
+          "snippet": "generate_wheel_speed(&wheels, 10.0f, false);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 321,
+          "snippet": "generate_wheel_speed(&wheels, 15.0f, false);"
+        }
+      ],
+      "total_references": 5,
+      "is_integration_point": false
+    },
+    {
+      "name": "get_timestamp_ns",
+      "qualified_name": "get_timestamp_ns",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_dead_reckoning.c",
+        "line": 100,
+        "signature": "static uint64_t get_timestamp_ns(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 107,
+          "snippet": "imu->timestamp_ns = get_timestamp_ns();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 119,
+          "snippet": "wheels->timestamp_ns = get_timestamp_ns();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 261,
+          "snippet": ".timestamp = get_timestamp_ns(),"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 302,
+          "snippet": ".timestamp = get_timestamp_ns(),"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 340,
+          "snippet": "gnss.timestamp = get_timestamp_ns();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 100,
+          "snippet": "static uint64_t get_timestamp_ns(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 107,
+          "snippet": "imu->timestamp_ns = get_timestamp_ns();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 119,
+          "snippet": "wheels->timestamp_ns = get_timestamp_ns();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 261,
+          "snippet": ".timestamp = get_timestamp_ns(),"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 302,
+          "snippet": ".timestamp = get_timestamp_ns(),"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 340,
+          "snippet": "gnss.timestamp = get_timestamp_ns();"
+        }
+      ],
+      "total_references": 11,
+      "is_integration_point": false
+    },
+    {
+      "name": "gnss_location_adapter",
+      "qualified_name": "gnss_location_adapter",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 42,
+        "signature": "static void gnss_location_adapter(const hal_location_t* location, void* user_data)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 42,
+          "snippet": "static void gnss_location_adapter(const hal_location_t* location, void* user_data) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "main",
+      "qualified_name": "main",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_dead_reckoning.c",
+        "line": 459,
+        "signature": "int main(int argc, char** argv)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 419,
+          "snippet": "int main(int argc, char** argv) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_gnss.c",
+          "line": 211,
+          "snippet": "int main(int argc, char** argv) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_modem.c",
+          "line": 126,
+          "snippet": "int main(int argc, char** argv) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_sms.c",
+          "line": 102,
+          "snippet": "int main(int argc, char** argv) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 459,
+          "snippet": "int main(int argc, char** argv) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 419,
+          "snippet": "int main(int argc, char** argv) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 211,
+          "snippet": "int main(int argc, char** argv) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_modem.cpp",
+          "line": 126,
+          "snippet": "int main(int argc, char** argv) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_sms.cpp",
+          "line": 102,
+          "snippet": "int main(int argc, char** argv) {"
+        }
+      ],
+      "total_references": 9,
+      "is_integration_point": false
+    },
+    {
+      "name": "modem_data_adapter",
+      "qualified_name": "modem_data_adapter",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 61,
+        "signature": "static void modem_data_adapter(const hal_data_session_info_t* session, void* user_data)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 61,
+          "snippet": "static void modem_data_adapter(const hal_data_session_info_t* session, void* user_data) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "on_mode_change",
+      "qualified_name": "on_mode_change",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_dead_reckoning.c",
+        "line": 89,
+        "signature": "static void on_mode_change(hal_dr_source_t source, void* user_data)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 88,
+          "snippet": "static void on_mode_change(hal_dr_source_t source, void* user_data) __attribute__((unused));"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 88,
+          "snippet": "static void on_mode_change(hal_dr_source_t source, void* user_data) __attribute__((unused));"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 89,
+          "snippet": "static void on_mode_change(hal_dr_source_t source, void* user_data) {"
+        }
+      ],
+      "total_references": 3,
+      "is_integration_point": false
+    },
+    {
+      "name": "on_position",
+      "qualified_name": "on_position",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_dead_reckoning.c",
+        "line": 80,
+        "signature": "static void on_position(const hal_dr_position_t* position, void* user_data)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 80,
+          "snippet": "static void on_position(const hal_dr_position_t* position, void* user_data) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "on_progress",
+      "qualified_name": "on_progress",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_fwupdate.c",
+        "line": 73,
+        "signature": "static void on_progress(const fwupdate_progress_t* progress, void* user_data)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 73,
+          "snippet": "static void on_progress(const fwupdate_progress_t* progress, void* user_data) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "on_state_change",
+      "qualified_name": "on_state_change",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_fwupdate.c",
+        "line": 67,
+        "signature": "static void on_state_change(fwupdate_state_t state, void* user_data)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 67,
+          "snippet": "static void on_state_change(fwupdate_state_t state, void* user_data) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "sms_receive_adapter",
+      "qualified_name": "sms_receive_adapter",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 96,
+        "signature": "static void sms_receive_adapter(const hal_sms_message_t* message, void* user_data)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 96,
+          "snippet": "static void sms_receive_adapter(const hal_sms_message_t* message, void* user_data) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_deinit",
+      "qualified_name": "telplatform_deinit",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 163,
+        "signature": "int telplatform_deinit(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform.h",
+          "line": 55,
+          "snippet": "int telplatform_deinit(void);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 201,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 241,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 277,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 351,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 385,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 410,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 433,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 103,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 137,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 162,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 192,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 226,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 253,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 276,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 338,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 371,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_gnss.c",
+          "line": 201,
+          "snippet": "int result = telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_modem.c",
+          "line": 117,
+          "snippet": "int result = telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_sms.c",
+          "line": 93,
+          "snippet": "int result = telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 163,
+          "snippet": "int telplatform_deinit(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 201,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 241,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 277,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 351,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 385,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 410,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 433,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 103,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 137,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 162,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 192,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 226,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 253,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 276,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 338,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 371,
+          "snippet": "telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 201,
+          "snippet": "int result = telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_modem.cpp",
+          "line": 117,
+          "snippet": "int result = telplatform_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_sms.cpp",
+          "line": 93,
+          "snippet": "int result = telplatform_deinit();"
+        }
+      ],
+      "total_references": 40,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_get_vendor",
+      "qualified_name": "telplatform_get_vendor",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 201,
+        "signature": "telplatform_vendor_t telplatform_get_vendor(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform.h",
+          "line": 62,
+          "snippet": "telplatform_vendor_t telplatform_get_vendor(void);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 201,
+          "snippet": "telplatform_vendor_t telplatform_get_vendor(void) {"
+        }
+      ],
+      "total_references": 2,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_get_version",
+      "qualified_name": "telplatform_get_version",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 210,
+        "signature": "int telplatform_get_version(char* version, size_t size)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform.h",
+          "line": 71,
+          "snippet": "int telplatform_get_version(char* version, size_t size);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 210,
+          "snippet": "int telplatform_get_version(char* version, size_t size) {"
+        }
+      ],
+      "total_references": 2,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_gnss_deinit",
+      "qualified_name": "telplatform_gnss_deinit",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 253,
+        "signature": "telplatform_result_t telplatform_gnss_deinit(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_gnss.h",
+          "line": 142,
+          "snippet": "telplatform_result_t telplatform_gnss_deinit(void);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_gnss.c",
+          "line": 195,
+          "snippet": "telplatform_result_t result = telplatform_gnss_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 253,
+          "snippet": "telplatform_result_t telplatform_gnss_deinit(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 195,
+          "snippet": "telplatform_result_t result = telplatform_gnss_deinit();"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_gnss_get_gps_time",
+      "qualified_name": "telplatform_gnss_get_gps_time",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 471,
+        "signature": "telplatform_result_t telplatform_gnss_get_gps_time(uint16_t* week, uint32_t* tow_ms)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_gnss.h",
+          "line": 247,
+          "snippet": "telplatform_result_t telplatform_gnss_get_gps_time(uint16_t* week, uint32_t* tow_ms);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_gnss.c",
+          "line": 139,
+          "snippet": "telplatform_result_t result = telplatform_gnss_get_gps_time(&week, &tow_ms);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 471,
+          "snippet": "telplatform_result_t telplatform_gnss_get_gps_time(uint16_t* week, uint32_t* tow_ms) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 139,
+          "snippet": "telplatform_result_t result = telplatform_gnss_get_gps_time(&week, &tow_ms);"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_gnss_get_last_position",
+      "qualified_name": "telplatform_gnss_get_last_position",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 303,
+        "signature": "telplatform_result_t telplatform_gnss_get_last_position(telplatform_location_t* location)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_gnss.h",
+          "line": 172,
+          "snippet": "telplatform_result_t telplatform_gnss_get_last_position(telplatform_location_t* location);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 303,
+          "snippet": "telplatform_result_t telplatform_gnss_get_last_position(telplatform_location_t* location) {"
+        }
+      ],
+      "total_references": 2,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_gnss_get_leap_seconds",
+      "qualified_name": "telplatform_gnss_get_leap_seconds",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 485,
+        "signature": "telplatform_result_t telplatform_gnss_get_leap_seconds(int8_t* leap_seconds)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_gnss.h",
+          "line": 255,
+          "snippet": "telplatform_result_t telplatform_gnss_get_leap_seconds(int8_t* leap_seconds);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_gnss.c",
+          "line": 156,
+          "snippet": "telplatform_result_t result = telplatform_gnss_get_leap_seconds(&leap_seconds);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 485,
+          "snippet": "telplatform_result_t telplatform_gnss_get_leap_seconds(int8_t* leap_seconds) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 156,
+          "snippet": "telplatform_result_t result = telplatform_gnss_get_leap_seconds(&leap_seconds);"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_gnss_get_position",
+      "qualified_name": "telplatform_gnss_get_position",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 277,
+        "signature": "telplatform_result_t telplatform_gnss_get_position(telplatform_location_t* location)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_gnss.h",
+          "line": 164,
+          "snippet": "telplatform_result_t telplatform_gnss_get_position(telplatform_location_t* location);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_gnss.c",
+          "line": 84,
+          "snippet": "telplatform_result_t result = telplatform_gnss_get_position(&location);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 277,
+          "snippet": "telplatform_result_t telplatform_gnss_get_position(telplatform_location_t* location) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 84,
+          "snippet": "telplatform_result_t result = telplatform_gnss_get_position(&location);"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_gnss_get_satellites",
+      "qualified_name": "telplatform_gnss_get_satellites",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 329,
+        "signature": "telplatform_result_t telplatform_gnss_get_satellites(telplatform_satellite_status_t* status)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_gnss.h",
+          "line": 180,
+          "snippet": "telplatform_result_t telplatform_gnss_get_satellites(telplatform_satellite_status_t* status);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 329,
+          "snippet": "telplatform_result_t telplatform_gnss_get_satellites(telplatform_satellite_status_t* status) {"
+        }
+      ],
+      "total_references": 2,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_gnss_get_time",
+      "qualified_name": "telplatform_gnss_get_time",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 408,
+        "signature": "telplatform_result_t telplatform_gnss_get_time(telplatform_gnss_time_t* time)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform.c",
+          "line": 509,
+          "snippet": "telplatform_result_t result = telplatform_gnss_get_time(&time);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_gnss.h",
+          "line": 226,
+          "snippet": "telplatform_result_t telplatform_gnss_get_time(telplatform_gnss_time_t* time);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_gnss.c",
+          "line": 94,
+          "snippet": "telplatform_result_t result = telplatform_gnss_get_time(&time);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 408,
+          "snippet": "telplatform_result_t telplatform_gnss_get_time(telplatform_gnss_time_t* time) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 509,
+          "snippet": "telplatform_result_t result = telplatform_gnss_get_time(&time);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 94,
+          "snippet": "telplatform_result_t result = telplatform_gnss_get_time(&time);"
+        }
+      ],
+      "total_references": 6,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_gnss_get_time_uncertainty",
+      "qualified_name": "telplatform_gnss_get_time_uncertainty",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 503,
+        "signature": "telplatform_result_t telplatform_gnss_get_time_uncertainty(int64_t* uncertainty_ns)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_gnss.h",
+          "line": 275,
+          "snippet": "telplatform_result_t telplatform_gnss_get_time_uncertainty(int64_t* uncertainty_ns);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 503,
+          "snippet": "telplatform_result_t telplatform_gnss_get_time_uncertainty(int64_t* uncertainty_ns) {"
+        }
+      ],
+      "total_references": 2,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_gnss_get_utc_time",
+      "qualified_name": "telplatform_gnss_get_utc_time",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 446,
+        "signature": "telplatform_result_t telplatform_gnss_get_utc_time(telplatform_utc_time_t* utc)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_gnss.h",
+          "line": 236,
+          "snippet": "telplatform_result_t telplatform_gnss_get_utc_time(telplatform_utc_time_t* utc);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_gnss.c",
+          "line": 121,
+          "snippet": "telplatform_result_t result = telplatform_gnss_get_utc_time(&utc);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 446,
+          "snippet": "telplatform_result_t telplatform_gnss_get_utc_time(telplatform_utc_time_t* utc) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 121,
+          "snippet": "telplatform_result_t result = telplatform_gnss_get_utc_time(&utc);"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_gnss_gps_to_unix",
+      "qualified_name": "telplatform_gnss_gps_to_unix",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 522,
+        "signature": "telplatform_result_t telplatform_gnss_gps_to_unix(\n    uint16_t gps_week, \n    uint32_t gps_tow_ms, \n    int64_t* unix_time\n)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_gnss.h",
+          "line": 285,
+          "snippet": "telplatform_result_t telplatform_gnss_gps_to_unix("
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_gnss.c",
+          "line": 174,
+          "snippet": "telplatform_result_t result = telplatform_gnss_gps_to_unix(week, tow_ms, &unix_time);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 522,
+          "snippet": "telplatform_result_t telplatform_gnss_gps_to_unix("
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 174,
+          "snippet": "telplatform_result_t result = telplatform_gnss_gps_to_unix(week, tow_ms, &unix_time);"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_gnss_init",
+      "qualified_name": "telplatform_gnss_init",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 231,
+        "signature": "telplatform_result_t telplatform_gnss_init(const telplatform_gnss_config_t* config)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_gnss.h",
+          "line": 135,
+          "snippet": "telplatform_result_t telplatform_gnss_init(const telplatform_gnss_config_t* config);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_gnss.c",
+          "line": 57,
+          "snippet": "telplatform_result_t result = telplatform_gnss_init(&config);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 231,
+          "snippet": "telplatform_result_t telplatform_gnss_init(const telplatform_gnss_config_t* config) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 57,
+          "snippet": "telplatform_result_t result = telplatform_gnss_init(&config);"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_gnss_is_running",
+      "qualified_name": "telplatform_gnss_is_running",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 397,
+        "signature": "bool telplatform_gnss_is_running(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_gnss.h",
+          "line": 211,
+          "snippet": "bool telplatform_gnss_is_running(void);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_gnss.c",
+          "line": 67,
+          "snippet": "ASSERT_TRUE(telplatform_gnss_is_running());"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_gnss.c",
+          "line": 71,
+          "snippet": "ASSERT_TRUE(!telplatform_gnss_is_running());"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 397,
+          "snippet": "bool telplatform_gnss_is_running(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 67,
+          "snippet": "ASSERT_TRUE(telplatform_gnss_is_running());"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 71,
+          "snippet": "ASSERT_TRUE(!telplatform_gnss_is_running());"
+        }
+      ],
+      "total_references": 6,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_gnss_register_callback",
+      "qualified_name": "telplatform_gnss_register_callback",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 353,
+        "signature": "telplatform_result_t telplatform_gnss_register_callback(telplatform_gnss_callback_t callback, void* user_data)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_gnss.h",
+          "line": 189,
+          "snippet": "telplatform_result_t telplatform_gnss_register_callback(telplatform_gnss_callback_t callback, void* user_data);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 353,
+          "snippet": "telplatform_result_t telplatform_gnss_register_callback(telplatform_gnss_callback_t callback, void* user_data) {"
+        }
+      ],
+      "total_references": 2,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_gnss_set_update_rate",
+      "qualified_name": "telplatform_gnss_set_update_rate",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 385,
+        "signature": "telplatform_result_t telplatform_gnss_set_update_rate(uint32_t rate_ms)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_gnss.h",
+          "line": 204,
+          "snippet": "telplatform_result_t telplatform_gnss_set_update_rate(uint32_t rate_ms);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_gnss.c",
+          "line": 77,
+          "snippet": "telplatform_result_t result = telplatform_gnss_set_update_rate(500);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 385,
+          "snippet": "telplatform_result_t telplatform_gnss_set_update_rate(uint32_t rate_ms) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 77,
+          "snippet": "telplatform_result_t result = telplatform_gnss_set_update_rate(500);"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_gnss_start",
+      "qualified_name": "telplatform_gnss_start",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 261,
+        "signature": "telplatform_result_t telplatform_gnss_start(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_gnss.h",
+          "line": 149,
+          "snippet": "telplatform_result_t telplatform_gnss_start(void);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_gnss.c",
+          "line": 65,
+          "snippet": "result = telplatform_gnss_start();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_gnss.c",
+          "line": 91,
+          "snippet": "telplatform_gnss_start();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_gnss.c",
+          "line": 118,
+          "snippet": "telplatform_gnss_start();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_gnss.c",
+          "line": 135,
+          "snippet": "telplatform_gnss_start();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 261,
+          "snippet": "telplatform_result_t telplatform_gnss_start(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 65,
+          "snippet": "result = telplatform_gnss_start();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 91,
+          "snippet": "telplatform_gnss_start();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 118,
+          "snippet": "telplatform_gnss_start();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 135,
+          "snippet": "telplatform_gnss_start();"
+        }
+      ],
+      "total_references": 10,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_gnss_stop",
+      "qualified_name": "telplatform_gnss_stop",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 269,
+        "signature": "telplatform_result_t telplatform_gnss_stop(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_gnss.h",
+          "line": 156,
+          "snippet": "telplatform_result_t telplatform_gnss_stop(void);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_gnss.c",
+          "line": 69,
+          "snippet": "result = telplatform_gnss_stop();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_gnss.c",
+          "line": 113,
+          "snippet": "telplatform_gnss_stop();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_gnss.c",
+          "line": 130,
+          "snippet": "telplatform_gnss_stop();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_gnss.c",
+          "line": 150,
+          "snippet": "telplatform_gnss_stop();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 269,
+          "snippet": "telplatform_result_t telplatform_gnss_stop(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 69,
+          "snippet": "result = telplatform_gnss_stop();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 113,
+          "snippet": "telplatform_gnss_stop();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 130,
+          "snippet": "telplatform_gnss_stop();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 150,
+          "snippet": "telplatform_gnss_stop();"
+        }
+      ],
+      "total_references": 10,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_gnss_unix_to_gps",
+      "qualified_name": "telplatform_gnss_unix_to_gps",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 537,
+        "signature": "telplatform_result_t telplatform_gnss_unix_to_gps(\n    int64_t unix_time, \n    uint16_t* gps_week, \n    uint32_t* gps_tow_ms\n)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_gnss.h",
+          "line": 299,
+          "snippet": "telplatform_result_t telplatform_gnss_unix_to_gps("
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_gnss.c",
+          "line": 180,
+          "snippet": "result = telplatform_gnss_unix_to_gps(unix_time, &week_back, &tow_back);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 537,
+          "snippet": "telplatform_result_t telplatform_gnss_unix_to_gps("
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 180,
+          "snippet": "result = telplatform_gnss_unix_to_gps(unix_time, &week_back, &tow_back);"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_gnss_unregister_callback",
+      "qualified_name": "telplatform_gnss_unregister_callback",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 373,
+        "signature": "telplatform_result_t telplatform_gnss_unregister_callback(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_gnss.h",
+          "line": 196,
+          "snippet": "telplatform_result_t telplatform_gnss_unregister_callback(void);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 373,
+          "snippet": "telplatform_result_t telplatform_gnss_unregister_callback(void) {"
+        }
+      ],
+      "total_references": 2,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_init",
+      "qualified_name": "telplatform_init",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 125,
+        "signature": "int telplatform_init(const char* config_path)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform.h",
+          "line": 46,
+          "snippet": "int telplatform_init(const char* config_path);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 179,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 210,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 250,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 286,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 360,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 394,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 419,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 89,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 112,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 146,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 171,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 201,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 235,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 262,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 285,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 347,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_gnss.c",
+          "line": 41,
+          "snippet": "int result = telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_modem.c",
+          "line": 41,
+          "snippet": "int result = telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_sms.c",
+          "line": 41,
+          "snippet": "int result = telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 125,
+          "snippet": "int telplatform_init(const char* config_path) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 179,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 210,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 250,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 286,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 360,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 394,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 419,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 89,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 112,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 146,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 171,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 201,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 235,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 262,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 285,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 347,
+          "snippet": "telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 41,
+          "snippet": "int result = telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_modem.cpp",
+          "line": 41,
+          "snippet": "int result = telplatform_init(NULL);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_sms.cpp",
+          "line": 41,
+          "snippet": "int result = telplatform_init(NULL);"
+        }
+      ],
+      "total_references": 40,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_is_initialized",
+      "qualified_name": "telplatform_is_initialized",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 223,
+        "signature": "bool telplatform_is_initialized(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform.h",
+          "line": 78,
+          "snippet": "bool telplatform_is_initialized(void);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_gnss.c",
+          "line": 43,
+          "snippet": "ASSERT_TRUE(telplatform_is_initialized());"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_gnss.c",
+          "line": 203,
+          "snippet": "ASSERT_TRUE(!telplatform_is_initialized());"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 223,
+          "snippet": "bool telplatform_is_initialized(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 43,
+          "snippet": "ASSERT_TRUE(telplatform_is_initialized());"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 203,
+          "snippet": "ASSERT_TRUE(!telplatform_is_initialized());"
+        }
+      ],
+      "total_references": 6,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_modem_deinit",
+      "qualified_name": "telplatform_modem_deinit",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 575,
+        "signature": "int telplatform_modem_deinit(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_modem.h",
+          "line": 113,
+          "snippet": "int telplatform_modem_deinit(void);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_modem.c",
+          "line": 111,
+          "snippet": "int result = telplatform_modem_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 575,
+          "snippet": "int telplatform_modem_deinit(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_modem.cpp",
+          "line": 111,
+          "snippet": "int result = telplatform_modem_deinit();"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_modem_get_data_session",
+      "qualified_name": "telplatform_modem_get_data_session",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 688,
+        "signature": "int telplatform_modem_get_data_session(telplatform_data_session_t* session)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_modem.h",
+          "line": 168,
+          "snippet": "int telplatform_modem_get_data_session(telplatform_data_session_t* session);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_modem.c",
+          "line": 93,
+          "snippet": "result = telplatform_modem_get_data_session(&session);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 688,
+          "snippet": "int telplatform_modem_get_data_session(telplatform_data_session_t* session) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_modem.cpp",
+          "line": 93,
+          "snippet": "result = telplatform_modem_get_data_session(&session);"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_modem_get_info",
+      "qualified_name": "telplatform_modem_get_info",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 626,
+        "signature": "int telplatform_modem_get_info(telplatform_modem_info_t* info)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_modem.h",
+          "line": 137,
+          "snippet": "int telplatform_modem_get_info(telplatform_modem_info_t* info);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_modem.c",
+          "line": 54,
+          "snippet": "int result = telplatform_modem_get_info(&info);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 626,
+          "snippet": "int telplatform_modem_get_info(telplatform_modem_info_t* info) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_modem.cpp",
+          "line": 54,
+          "snippet": "int result = telplatform_modem_get_info(&info);"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_modem_get_network_info",
+      "qualified_name": "telplatform_modem_get_network_info",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 604,
+        "signature": "int telplatform_modem_get_network_info(telplatform_network_info_t* info)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_modem.h",
+          "line": 129,
+          "snippet": "int telplatform_modem_get_network_info(telplatform_network_info_t* info);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_modem.c",
+          "line": 77,
+          "snippet": "int result = telplatform_modem_get_network_info(&info);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 604,
+          "snippet": "int telplatform_modem_get_network_info(telplatform_network_info_t* info) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_modem.cpp",
+          "line": 77,
+          "snippet": "int result = telplatform_modem_get_network_info(&info);"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_modem_get_signal",
+      "qualified_name": "telplatform_modem_get_signal",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 583,
+        "signature": "int telplatform_modem_get_signal(telplatform_signal_info_t* signal)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_modem.h",
+          "line": 121,
+          "snippet": "int telplatform_modem_get_signal(telplatform_signal_info_t* signal);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_modem.c",
+          "line": 69,
+          "snippet": "int result = telplatform_modem_get_signal(&signal);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 583,
+          "snippet": "int telplatform_modem_get_signal(telplatform_signal_info_t* signal) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_modem.cpp",
+          "line": 69,
+          "snippet": "int result = telplatform_modem_get_signal(&signal);"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_modem_get_sim_info",
+      "qualified_name": "telplatform_modem_get_sim_info",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 645,
+        "signature": "int telplatform_modem_get_sim_info(telplatform_sim_info_t* info)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_modem.h",
+          "line": 145,
+          "snippet": "int telplatform_modem_get_sim_info(telplatform_sim_info_t* info);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_modem.c",
+          "line": 62,
+          "snippet": "int result = telplatform_modem_get_sim_info(&info);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 645,
+          "snippet": "int telplatform_modem_get_sim_info(telplatform_sim_info_t* info) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_modem.cpp",
+          "line": 62,
+          "snippet": "int result = telplatform_modem_get_sim_info(&info);"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_modem_init",
+      "qualified_name": "telplatform_modem_init",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 562,
+        "signature": "int telplatform_modem_init(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_modem.h",
+          "line": 106,
+          "snippet": "int telplatform_modem_init(void);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_modem.c",
+          "line": 47,
+          "snippet": "int result = telplatform_modem_init();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 562,
+          "snippet": "int telplatform_modem_init(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_modem.cpp",
+          "line": 47,
+          "snippet": "int result = telplatform_modem_init();"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_modem_register_data_callback",
+      "qualified_name": "telplatform_modem_register_data_callback",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 709,
+        "signature": "int telplatform_modem_register_data_callback(telplatform_data_callback_t callback, void* user_data)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_modem.h",
+          "line": 177,
+          "snippet": "int telplatform_modem_register_data_callback(telplatform_data_callback_t callback, void* user_data);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 709,
+          "snippet": "int telplatform_modem_register_data_callback(telplatform_data_callback_t callback, void* user_data) {"
+        }
+      ],
+      "total_references": 2,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_modem_register_signal_callback",
+      "qualified_name": "telplatform_modem_register_signal_callback",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 729,
+        "signature": "int telplatform_modem_register_signal_callback(telplatform_signal_callback_t callback, void* user_data)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_modem.h",
+          "line": 186,
+          "snippet": "int telplatform_modem_register_signal_callback(telplatform_signal_callback_t callback, void* user_data);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 729,
+          "snippet": "int telplatform_modem_register_signal_callback(telplatform_signal_callback_t callback, void* user_data) {"
+        }
+      ],
+      "total_references": 2,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_modem_send_at",
+      "qualified_name": "telplatform_modem_send_at",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 735,
+        "signature": "int telplatform_modem_send_at(const char* command, char* response, size_t response_size, uint32_t timeout_ms)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_modem.h",
+          "line": 197,
+          "snippet": "int telplatform_modem_send_at(const char* command, char* response, size_t response_size, uint32_t timeout_ms);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_modem.c",
+          "line": 105,
+          "snippet": "int result = telplatform_modem_send_at(\"AT\", response, sizeof(response), 1000);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 735,
+          "snippet": "int telplatform_modem_send_at(const char* command, char* response, size_t response_size, uint32_t timeout_ms) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_modem.cpp",
+          "line": 105,
+          "snippet": "int result = telplatform_modem_send_at(\"AT\", response, sizeof(response), 1000);"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_modem_start_data",
+      "qualified_name": "telplatform_modem_start_data",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 663,
+        "signature": "int telplatform_modem_start_data(const telplatform_apn_config_t* apn)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_modem.h",
+          "line": 153,
+          "snippet": "int telplatform_modem_start_data(const telplatform_apn_config_t* apn);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_modem.c",
+          "line": 89,
+          "snippet": "int result = telplatform_modem_start_data(&apn);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 663,
+          "snippet": "int telplatform_modem_start_data(const telplatform_apn_config_t* apn) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_modem.cpp",
+          "line": 89,
+          "snippet": "int result = telplatform_modem_start_data(&apn);"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_modem_stop_data",
+      "qualified_name": "telplatform_modem_stop_data",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 680,
+        "signature": "int telplatform_modem_stop_data(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_modem.h",
+          "line": 160,
+          "snippet": "int telplatform_modem_stop_data(void);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_modem.c",
+          "line": 97,
+          "snippet": "result = telplatform_modem_stop_data();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 680,
+          "snippet": "int telplatform_modem_stop_data(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_modem.cpp",
+          "line": 97,
+          "snippet": "result = telplatform_modem_stop_data();"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_sms_deinit",
+      "qualified_name": "telplatform_sms_deinit",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 764,
+        "signature": "int telplatform_sms_deinit(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_sms.h",
+          "line": 76,
+          "snippet": "int telplatform_sms_deinit(void);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_sms.c",
+          "line": 87,
+          "snippet": "int result = telplatform_sms_deinit();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 764,
+          "snippet": "int telplatform_sms_deinit(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_sms.cpp",
+          "line": 87,
+          "snippet": "int result = telplatform_sms_deinit();"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_sms_delete_all",
+      "qualified_name": "telplatform_sms_delete_all",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 828,
+        "signature": "int telplatform_sms_delete_all(telplatform_sms_status_t status)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_sms.h",
+          "line": 121,
+          "snippet": "int telplatform_sms_delete_all(telplatform_sms_status_t status);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_sms.c",
+          "line": 81,
+          "snippet": "int result = telplatform_sms_delete_all(TELPLATFORM_SMS_STATUS_READ);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 828,
+          "snippet": "int telplatform_sms_delete_all(telplatform_sms_status_t status) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_sms.cpp",
+          "line": 81,
+          "snippet": "int result = telplatform_sms_delete_all(TELPLATFORM_SMS_STATUS_READ);"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_sms_delete_message",
+      "qualified_name": "telplatform_sms_delete_message",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 820,
+        "signature": "int telplatform_sms_delete_message(uint32_t index)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_sms.h",
+          "line": 113,
+          "snippet": "int telplatform_sms_delete_message(uint32_t index);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 820,
+          "snippet": "int telplatform_sms_delete_message(uint32_t index) {"
+        }
+      ],
+      "total_references": 2,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_sms_get_smsc",
+      "qualified_name": "telplatform_sms_get_smsc",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 863,
+        "signature": "int telplatform_sms_get_smsc(char* smsc, size_t size)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_sms.h",
+          "line": 146,
+          "snippet": "int telplatform_sms_get_smsc(char* smsc, size_t size);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_sms.c",
+          "line": 73,
+          "snippet": "result = telplatform_sms_get_smsc(smsc, sizeof(smsc));"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 863,
+          "snippet": "int telplatform_sms_get_smsc(char* smsc, size_t size) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_sms.cpp",
+          "line": 73,
+          "snippet": "result = telplatform_sms_get_smsc(smsc, sizeof(smsc));"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_sms_get_storage_info",
+      "qualified_name": "telplatform_sms_get_storage_info",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 836,
+        "signature": "int telplatform_sms_get_storage_info(telplatform_sms_storage_t* storage)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_sms.h",
+          "line": 129,
+          "snippet": "int telplatform_sms_get_storage_info(telplatform_sms_storage_t* storage);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_sms.c",
+          "line": 62,
+          "snippet": "int result = telplatform_sms_get_storage_info(&storage);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 836,
+          "snippet": "int telplatform_sms_get_storage_info(telplatform_sms_storage_t* storage) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_sms.cpp",
+          "line": 62,
+          "snippet": "int result = telplatform_sms_get_storage_info(&storage);"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_sms_init",
+      "qualified_name": "telplatform_sms_init",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 751,
+        "signature": "int telplatform_sms_init(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_sms.h",
+          "line": 69,
+          "snippet": "int telplatform_sms_init(void);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_sms.c",
+          "line": 47,
+          "snippet": "int result = telplatform_sms_init();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 751,
+          "snippet": "int telplatform_sms_init(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_sms.cpp",
+          "line": 47,
+          "snippet": "int result = telplatform_sms_init();"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_sms_read_message",
+      "qualified_name": "telplatform_sms_read_message",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 792,
+        "signature": "int telplatform_sms_read_message(uint32_t index, telplatform_sms_message_t* message)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_sms.h",
+          "line": 105,
+          "snippet": "int telplatform_sms_read_message(uint32_t index, telplatform_sms_message_t* message);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 792,
+          "snippet": "int telplatform_sms_read_message(uint32_t index, telplatform_sms_message_t* message) {"
+        }
+      ],
+      "total_references": 2,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_sms_register_rx_callback",
+      "qualified_name": "telplatform_sms_register_rx_callback",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 873,
+        "signature": "int telplatform_sms_register_rx_callback(telplatform_sms_rx_callback_t callback, void* user_data)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_sms.h",
+          "line": 155,
+          "snippet": "int telplatform_sms_register_rx_callback(telplatform_sms_rx_callback_t callback, void* user_data);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 873,
+          "snippet": "int telplatform_sms_register_rx_callback(telplatform_sms_rx_callback_t callback, void* user_data) {"
+        }
+      ],
+      "total_references": 2,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_sms_register_tx_callback",
+      "qualified_name": "telplatform_sms_register_tx_callback",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 893,
+        "signature": "int telplatform_sms_register_tx_callback(telplatform_sms_tx_callback_t callback, void* user_data)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_sms.h",
+          "line": 164,
+          "snippet": "int telplatform_sms_register_tx_callback(telplatform_sms_tx_callback_t callback, void* user_data);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 893,
+          "snippet": "int telplatform_sms_register_tx_callback(telplatform_sms_tx_callback_t callback, void* user_data) {"
+        }
+      ],
+      "total_references": 2,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_sms_send_pdu",
+      "qualified_name": "telplatform_sms_send_pdu",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 782,
+        "signature": "int telplatform_sms_send_pdu(const uint8_t* pdu, size_t pdu_len, uint32_t* message_id)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_sms.h",
+          "line": 96,
+          "snippet": "int telplatform_sms_send_pdu(const uint8_t* pdu, size_t pdu_len, uint32_t* message_id);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 782,
+          "snippet": "int telplatform_sms_send_pdu(const uint8_t* pdu, size_t pdu_len, uint32_t* message_id) {"
+        }
+      ],
+      "total_references": 2,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_sms_send_text",
+      "qualified_name": "telplatform_sms_send_text",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 772,
+        "signature": "int telplatform_sms_send_text(const char* destination, const char* text, uint32_t* message_id)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_sms.h",
+          "line": 86,
+          "snippet": "int telplatform_sms_send_text(const char* destination, const char* text, uint32_t* message_id);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_sms.c",
+          "line": 54,
+          "snippet": "int result = telplatform_sms_send_text(\"+15551234567\", \"Test message\", &message_id);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 772,
+          "snippet": "int telplatform_sms_send_text(const char* destination, const char* text, uint32_t* message_id) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_sms.cpp",
+          "line": 54,
+          "snippet": "int result = telplatform_sms_send_text(\"+15551234567\", \"Test message\", &message_id);"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_sms_set_smsc",
+      "qualified_name": "telplatform_sms_set_smsc",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 853,
+        "signature": "int telplatform_sms_set_smsc(const char* smsc)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_sms.h",
+          "line": 137,
+          "snippet": "int telplatform_sms_set_smsc(const char* smsc);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_sms.c",
+          "line": 69,
+          "snippet": "int result = telplatform_sms_set_smsc(\"+15559876543\");"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 853,
+          "snippet": "int telplatform_sms_set_smsc(const char* smsc) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_sms.cpp",
+          "line": 69,
+          "snippet": "int result = telplatform_sms_set_smsc(\"+15559876543\");"
+        }
+      ],
+      "total_references": 4,
+      "is_integration_point": false
+    },
+    {
+      "name": "telplatform_sms_unregister_callbacks",
+      "qualified_name": "telplatform_sms_unregister_callbacks",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/api/telplatform.c",
+        "line": 899,
+        "signature": "int telplatform_sms_unregister_callbacks(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/api/telplatform_sms.h",
+          "line": 171,
+          "snippet": "int telplatform_sms_unregister_callbacks(void);"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/telplatform.cpp",
+          "line": 899,
+          "snippet": "int telplatform_sms_unregister_callbacks(void) {"
+        }
+      ],
+      "total_references": 2,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_boot_status",
+      "qualified_name": "test_boot_status",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_fwupdate.c",
+        "line": 143,
+        "signature": "static int test_boot_status(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 430,
+          "snippet": "test_boot_status();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 143,
+          "snippet": "static int test_boot_status(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 430,
+          "snippet": "test_boot_status();"
+        }
+      ],
+      "total_references": 3,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_calibration",
+      "qualified_name": "test_calibration",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_dead_reckoning.c",
+        "line": 357,
+        "signature": "static int test_calibration(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 474,
+          "snippet": "test_calibration();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 357,
+          "snippet": "static int test_calibration(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 474,
+          "snippet": "test_calibration();"
+        }
+      ],
+      "total_references": 3,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_check_update",
+      "qualified_name": "test_check_update",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_fwupdate.c",
+        "line": 168,
+        "signature": "static int test_check_update(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 431,
+          "snippet": "test_check_update();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 168,
+          "snippet": "static int test_check_update(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 431,
+          "snippet": "test_check_update();"
+        }
+      ],
+      "total_references": 3,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_config_defaults",
+      "qualified_name": "test_config_defaults",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_dead_reckoning.c",
+        "line": 132,
+        "signature": "static int test_config_defaults(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 468,
+          "snippet": "test_config_defaults();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 132,
+          "snippet": "static int test_config_defaults(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 468,
+          "snippet": "test_config_defaults();"
+        }
+      ],
+      "total_references": 3,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_gnss_deinit",
+      "qualified_name": "test_gnss_deinit",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_gnss.c",
+        "line": 194,
+        "signature": "static int test_gnss_deinit(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 194,
+          "snippet": "static int test_gnss_deinit(void) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_gnss_get_gps_time",
+      "qualified_name": "test_gnss_get_gps_time",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_gnss.c",
+        "line": 134,
+        "signature": "static int test_gnss_get_gps_time(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 134,
+          "snippet": "static int test_gnss_get_gps_time(void) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_gnss_get_leap_seconds",
+      "qualified_name": "test_gnss_get_leap_seconds",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_gnss.c",
+        "line": 154,
+        "signature": "static int test_gnss_get_leap_seconds(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 154,
+          "snippet": "static int test_gnss_get_leap_seconds(void) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_gnss_get_position_no_fix",
+      "qualified_name": "test_gnss_get_position_no_fix",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_gnss.c",
+        "line": 82,
+        "signature": "static int test_gnss_get_position_no_fix(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 82,
+          "snippet": "static int test_gnss_get_position_no_fix(void) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_gnss_get_time",
+      "qualified_name": "test_gnss_get_time",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_gnss.c",
+        "line": 89,
+        "signature": "static int test_gnss_get_time(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 89,
+          "snippet": "static int test_gnss_get_time(void) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_gnss_get_utc_time",
+      "qualified_name": "test_gnss_get_utc_time",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_gnss.c",
+        "line": 117,
+        "signature": "static int test_gnss_get_utc_time(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 117,
+          "snippet": "static int test_gnss_get_utc_time(void) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_gnss_init",
+      "qualified_name": "test_gnss_init",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_gnss.c",
+        "line": 47,
+        "signature": "static int test_gnss_init(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 47,
+          "snippet": "static int test_gnss_init(void) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_gnss_injection",
+      "qualified_name": "test_gnss_injection",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_dead_reckoning.c",
+        "line": 247,
+        "signature": "static int test_gnss_injection(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 472,
+          "snippet": "test_gnss_injection();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 247,
+          "snippet": "static int test_gnss_injection(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 472,
+          "snippet": "test_gnss_injection();"
+        }
+      ],
+      "total_references": 3,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_gnss_outage",
+      "qualified_name": "test_gnss_outage",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_dead_reckoning.c",
+        "line": 283,
+        "signature": "static int test_gnss_outage(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 473,
+          "snippet": "test_gnss_outage();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 283,
+          "snippet": "static int test_gnss_outage(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 473,
+          "snippet": "test_gnss_outage();"
+        }
+      ],
+      "total_references": 3,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_gnss_set_update_rate",
+      "qualified_name": "test_gnss_set_update_rate",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_gnss.c",
+        "line": 76,
+        "signature": "static int test_gnss_set_update_rate(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 76,
+          "snippet": "static int test_gnss_set_update_rate(void) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_gnss_start_stop",
+      "qualified_name": "test_gnss_start_stop",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_gnss.c",
+        "line": 62,
+        "signature": "static int test_gnss_start_stop(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 62,
+          "snippet": "static int test_gnss_start_stop(void) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_gnss_time_conversion",
+      "qualified_name": "test_gnss_time_conversion",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_gnss.c",
+        "line": 168,
+        "signature": "static int test_gnss_time_conversion(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 168,
+          "snippet": "static int test_gnss_time_conversion(void) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_hal_init",
+      "qualified_name": "test_hal_init",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_dead_reckoning.c",
+        "line": 151,
+        "signature": "static int test_hal_init(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 469,
+          "snippet": "test_hal_init();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 151,
+          "snippet": "static int test_hal_init(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 469,
+          "snippet": "test_hal_init();"
+        }
+      ],
+      "total_references": 3,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_manager_init",
+      "qualified_name": "test_manager_init",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_dead_reckoning.c",
+        "line": 176,
+        "signature": "static int test_manager_init(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 470,
+          "snippet": "test_manager_init();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 86,
+          "snippet": "static int test_manager_init(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 428,
+          "snippet": "test_manager_init();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 176,
+          "snippet": "static int test_manager_init(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 470,
+          "snippet": "test_manager_init();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 86,
+          "snippet": "static int test_manager_init(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 428,
+          "snippet": "test_manager_init();"
+        }
+      ],
+      "total_references": 7,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_mark_boot_successful",
+      "qualified_name": "test_mark_boot_successful",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_fwupdate.c",
+        "line": 232,
+        "signature": "static int test_mark_boot_successful(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 433,
+          "snippet": "test_mark_boot_successful();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 232,
+          "snippet": "static int test_mark_boot_successful(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 433,
+          "snippet": "test_mark_boot_successful();"
+        }
+      ],
+      "total_references": 3,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_mode_switching",
+      "qualified_name": "test_mode_switching",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_dead_reckoning.c",
+        "line": 391,
+        "signature": "static int test_mode_switching(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 475,
+          "snippet": "test_mode_switching();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 391,
+          "snippet": "static int test_mode_switching(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 475,
+          "snippet": "test_mode_switching();"
+        }
+      ],
+      "total_references": 3,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_modem_data_session",
+      "qualified_name": "test_modem_data_session",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_modem.c",
+        "line": 82,
+        "signature": "static int test_modem_data_session(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_modem.cpp",
+          "line": 82,
+          "snippet": "static int test_modem_data_session(void) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_modem_deinit",
+      "qualified_name": "test_modem_deinit",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_modem.c",
+        "line": 110,
+        "signature": "static int test_modem_deinit(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_modem.cpp",
+          "line": 110,
+          "snippet": "static int test_modem_deinit(void) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_modem_get_info",
+      "qualified_name": "test_modem_get_info",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_modem.c",
+        "line": 52,
+        "signature": "static int test_modem_get_info(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_modem.cpp",
+          "line": 52,
+          "snippet": "static int test_modem_get_info(void) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_modem_get_network_info",
+      "qualified_name": "test_modem_get_network_info",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_modem.c",
+        "line": 75,
+        "signature": "static int test_modem_get_network_info(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_modem.cpp",
+          "line": 75,
+          "snippet": "static int test_modem_get_network_info(void) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_modem_get_signal",
+      "qualified_name": "test_modem_get_signal",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_modem.c",
+        "line": 67,
+        "signature": "static int test_modem_get_signal(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_modem.cpp",
+          "line": 67,
+          "snippet": "static int test_modem_get_signal(void) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_modem_get_sim_info",
+      "qualified_name": "test_modem_get_sim_info",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_modem.c",
+        "line": 60,
+        "signature": "static int test_modem_get_sim_info(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_modem.cpp",
+          "line": 60,
+          "snippet": "static int test_modem_get_sim_info(void) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_modem_init",
+      "qualified_name": "test_modem_init",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_modem.c",
+        "line": 46,
+        "signature": "static int test_modem_init(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_modem.cpp",
+          "line": 46,
+          "snippet": "static int test_modem_init(void) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_modem_send_at",
+      "qualified_name": "test_modem_send_at",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_modem.c",
+        "line": 103,
+        "signature": "static int test_modem_send_at(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_modem.cpp",
+          "line": 103,
+          "snippet": "static int test_modem_send_at(void) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_platform_deinit",
+      "qualified_name": "test_platform_deinit",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_gnss.c",
+        "line": 200,
+        "signature": "static int test_platform_deinit(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_modem.c",
+          "line": 116,
+          "snippet": "static int test_platform_deinit(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_sms.c",
+          "line": 92,
+          "snippet": "static int test_platform_deinit(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 200,
+          "snippet": "static int test_platform_deinit(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_modem.cpp",
+          "line": 116,
+          "snippet": "static int test_platform_deinit(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_sms.cpp",
+          "line": 92,
+          "snippet": "static int test_platform_deinit(void) {"
+        }
+      ],
+      "total_references": 5,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_platform_init",
+      "qualified_name": "test_platform_init",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_gnss.c",
+        "line": 40,
+        "signature": "static int test_platform_init(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_modem.c",
+          "line": 40,
+          "snippet": "static int test_platform_init(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_sms.c",
+          "line": 40,
+          "snippet": "static int test_platform_init(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_gnss.cpp",
+          "line": 40,
+          "snippet": "static int test_platform_init(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_modem.cpp",
+          "line": 40,
+          "snippet": "static int test_platform_init(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_sms.cpp",
+          "line": 40,
+          "snippet": "static int test_platform_init(void) {"
+        }
+      ],
+      "total_references": 5,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_rollback_check",
+      "qualified_name": "test_rollback_check",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_fwupdate.c",
+        "line": 259,
+        "signature": "static int test_rollback_check(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 434,
+          "snippet": "test_rollback_check();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 259,
+          "snippet": "static int test_rollback_check(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 434,
+          "snippet": "test_rollback_check();"
+        }
+      ],
+      "total_references": 3,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_rollback_simulation",
+      "qualified_name": "test_rollback_simulation",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_fwupdate.c",
+        "line": 344,
+        "signature": "static int test_rollback_simulation(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 436,
+          "snippet": "test_rollback_simulation();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 344,
+          "snippet": "static int test_rollback_simulation(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 436,
+          "snippet": "test_rollback_simulation();"
+        }
+      ],
+      "total_references": 3,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_sensor_injection",
+      "qualified_name": "test_sensor_injection",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_dead_reckoning.c",
+        "line": 207,
+        "signature": "static int test_sensor_injection(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 471,
+          "snippet": "test_sensor_injection();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 207,
+          "snippet": "static int test_sensor_injection(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 471,
+          "snippet": "test_sensor_injection();"
+        }
+      ],
+      "total_references": 3,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_slot_info",
+      "qualified_name": "test_slot_info",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_fwupdate.c",
+        "line": 109,
+        "signature": "static int test_slot_info(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 429,
+          "snippet": "test_slot_info();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 109,
+          "snippet": "static int test_slot_info(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 429,
+          "snippet": "test_slot_info();"
+        }
+      ],
+      "total_references": 3,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_slot_switching",
+      "qualified_name": "test_slot_switching",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_fwupdate.c",
+        "line": 198,
+        "signature": "static int test_slot_switching(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 432,
+          "snippet": "test_slot_switching();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 198,
+          "snippet": "static int test_slot_switching(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 432,
+          "snippet": "test_slot_switching();"
+        }
+      ],
+      "total_references": 3,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_sms_deinit",
+      "qualified_name": "test_sms_deinit",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_sms.c",
+        "line": 86,
+        "signature": "static int test_sms_deinit(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_sms.cpp",
+          "line": 86,
+          "snippet": "static int test_sms_deinit(void) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_sms_delete_all",
+      "qualified_name": "test_sms_delete_all",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_sms.c",
+        "line": 80,
+        "signature": "static int test_sms_delete_all(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_sms.cpp",
+          "line": 80,
+          "snippet": "static int test_sms_delete_all(void) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_sms_init",
+      "qualified_name": "test_sms_init",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_sms.c",
+        "line": 46,
+        "signature": "static int test_sms_init(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_sms.cpp",
+          "line": 46,
+          "snippet": "static int test_sms_init(void) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_sms_send_text",
+      "qualified_name": "test_sms_send_text",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_sms.c",
+        "line": 52,
+        "signature": "static int test_sms_send_text(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_sms.cpp",
+          "line": 52,
+          "snippet": "static int test_sms_send_text(void) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_sms_smsc",
+      "qualified_name": "test_sms_smsc",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_sms.c",
+        "line": 68,
+        "signature": "static int test_sms_smsc(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_sms.cpp",
+          "line": 68,
+          "snippet": "static int test_sms_smsc(void) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_sms_storage_info",
+      "qualified_name": "test_sms_storage_info",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_sms.c",
+        "line": 60,
+        "signature": "static int test_sms_storage_info(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_sms.cpp",
+          "line": 60,
+          "snippet": "static int test_sms_storage_info(void) {"
+        }
+      ],
+      "total_references": 1,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_string_conversions",
+      "qualified_name": "test_string_conversions",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_dead_reckoning.c",
+        "line": 439,
+        "signature": "static int test_string_conversions(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 477,
+          "snippet": "test_string_conversions();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 393,
+          "snippet": "static int test_string_conversions(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 438,
+          "snippet": "test_string_conversions();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 439,
+          "snippet": "static int test_string_conversions(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 477,
+          "snippet": "test_string_conversions();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 393,
+          "snippet": "static int test_string_conversions(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 438,
+          "snippet": "test_string_conversions();"
+        }
+      ],
+      "total_references": 7,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_update_simulation",
+      "qualified_name": "test_update_simulation",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_fwupdate.c",
+        "line": 282,
+        "signature": "static int test_update_simulation(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 435,
+          "snippet": "test_update_simulation();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 282,
+          "snippet": "static int test_update_simulation(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 435,
+          "snippet": "test_update_simulation();"
+        }
+      ],
+      "total_references": 3,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_vehicle_configuration",
+      "qualified_name": "test_vehicle_configuration",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_dead_reckoning.c",
+        "line": 416,
+        "signature": "static int test_vehicle_configuration(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_dead_reckoning.c",
+          "line": 476,
+          "snippet": "test_vehicle_configuration();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 416,
+          "snippet": "static int test_vehicle_configuration(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_dead_reckoning.cpp",
+          "line": 476,
+          "snippet": "test_vehicle_configuration();"
+        }
+      ],
+      "total_references": 3,
+      "is_integration_point": false
+    },
+    {
+      "name": "test_version_comparison",
+      "qualified_name": "test_version_comparison",
+      "defined_in": {
+        "module": "seeds",
+        "file": "telplatform/tests/test_fwupdate.c",
+        "line": 377,
+        "signature": "static int test_version_comparison(void)"
+      },
+      "also_defined_in": [],
+      "cross_module_references": [],
+      "same_module_references": [
+        {
+          "module": "seeds",
+          "file": "telplatform/tests/test_fwupdate.c",
+          "line": 437,
+          "snippet": "test_version_comparison();"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 377,
+          "snippet": "static int test_version_comparison(void) {"
+        },
+        {
+          "module": "seeds",
+          "file": "telplatform_cpp/test_fwupdate.cpp",
+          "line": 437,
+          "snippet": "test_version_comparison();"
+        }
+      ],
+      "total_references": 3,
+      "is_integration_point": false
+    }
+  ]
+}

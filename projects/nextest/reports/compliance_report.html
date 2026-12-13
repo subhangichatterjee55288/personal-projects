@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><title>NexTest — Compliance Report</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'IBM Plex Mono', 'Courier New', monospace;
+       background: #0a0a0f; color: #c8d0e0; font-size: 13px; line-height: 1.6; }
+header { background: #10101a; border-bottom: 1px solid #1e2840;
+         padding: 18px 32px; display: flex; align-items: center; gap: 16px; }
+header h1 { font-size: 18px; color: #e8f0ff; letter-spacing: 1px; }
+header .badge { background: #1a2540; border: 1px solid #2a3a60;
+                color: #6ab0ff; padding: 3px 10px; border-radius: 3px;
+                font-size: 11px; letter-spacing: 0.5px; }
+.container { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+h2 { color: #8ab4f8; font-size: 15px; letter-spacing: 0.5px;
+     border-bottom: 1px solid #1e2840; padding-bottom: 8px; margin: 28px 0 16px; }
+h3 { color: #c8d0e0; font-size: 13px; margin: 16px 0 8px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr));
+            gap: 12px; margin: 16px 0; }
+.kpi { background: #10101a; border: 1px solid #1e2840; border-radius: 4px;
+       padding: 16px 12px; text-align: center; }
+.kpi .val { font-size: 28px; color: #34d399; font-weight: bold; }
+.kpi .lbl { font-size: 11px; color: #607090; margin-top: 4px; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12px; }
+th { background: #10101a; color: #607090; text-align: left;
+     padding: 8px 10px; border-bottom: 1px solid #1e2840; }
+td { padding: 7px 10px; border-bottom: 1px solid #121220; }
+tr:hover td { background: #10101a; }
+.pass  { color: #34d399; } .fail  { color: #f87171; }
+.warn  { color: #fbbf24; } .info  { color: #6ab0ff; }
+.HIGH  { color: #f87171; } .MEDIUM{ color: #fbbf24; } .LOW { color: #60a5fa; }
+.pill  { display: inline-block; padding: 2px 8px; border-radius: 12px;
+         font-size: 10px; margin: 1px; }
+.pill-green  { background: #064e3b; color: #34d399; }
+.pill-red    { background: #450a0a; color: #f87171; }
+.pill-amber  { background: #451a03; color: #fbbf24; }
+.pill-blue   { background: #0c1a40; color: #6ab0ff; }
+footer { text-align: center; color: #304050; font-size: 11px;
+         padding: 24px; margin-top: 48px; border-top: 1px solid #1e2840; }
+</style></head><body>
+<header>
+  <h1>NexTest v4 — Compliance Report</h1>
+  <span class="badge">ISO 26262 · AUTOSAR · ASPICE SWE.4/5</span>
+  <span class="badge" style="margin-left:auto;color:#607090">2026-10-07 12:57:02</span>
+</header>
+<div class="container">
+  <h2>Compliance Status</h2>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="val pass"> 0 HIGH</div><div class="lbl">Static Flags</div></div>
+    <div class="kpi"><div class="val">27</div><div class="lbl">ASIL-C/D Functions</div></div>
+    <div class="kpi"><div class="val pass">67%</div><div class="lbl">Cache Hit Rate</div></div>
+  </div>
+
+  <h2>ISO 26262 / AUTOSAR / ASPICE Checks</h2>
+  <table><thead><tr><th>Reference</th><th>Requirement</th><th>ASIL Scope</th><th>Status</th></tr></thead>
+  <tbody><tr><td><code style="color:#6ab0ff">ISO 26262-6 §9.4.1</code></td><td>Requirements-based test cases exist for each function</td><td><span class="pill-green pill">A-D</span></td><td class="pass">APPLIED</td></tr>
+<tr><td><code style="color:#6ab0ff">ISO 26262-6 §9.4.2</code></td><td>Interface testing: all parameters validated at boundary</td><td><span class="pill-green pill">A-D</span></td><td class="pass">APPLIED</td></tr>
+<tr><td><code style="color:#6ab0ff">ISO 26262-6 §9.4.3</code></td><td>Fault injection tests present for ASIL-C/D functions</td><td><span class="pill-amber pill">C-D</span></td><td class="pass">APPLIED</td></tr>
+<tr><td><code style="color:#6ab0ff">ISO 26262-6 §9.4.4</code></td><td>Resource usage evaluation (stack, timing)</td><td><span class="pill-amber pill">B-D</span></td><td class="pass">APPLIED</td></tr>
+<tr><td><code style="color:#6ab0ff">ISO 26262-6 §9.4.5</code></td><td>Back-to-back testing (model vs code)</td><td><span class="pill-amber pill">C-D</span></td><td class="pass">APPLIED</td></tr>
+<tr><td><code style="color:#6ab0ff">ISO 26262-6 §9.4.6</code></td><td>MC/DC coverage for ASIL-D functions</td><td><span class="pill-amber pill">D</span></td><td class="pass">APPLIED</td></tr>
+<tr><td><code style="color:#6ab0ff">AUTOSAR §7.1</code></td><td>No dynamic memory allocation in safety functions</td><td><span class="pill-amber pill">B-D</span></td><td class="pass">APPLIED</td></tr>
+<tr><td><code style="color:#6ab0ff">AUTOSAR §7.2</code></td><td>No recursion in safety-critical call graph</td><td><span class="pill-amber pill">C-D</span></td><td class="pass">APPLIED</td></tr>
+<tr><td><code style="color:#6ab0ff">ASPICE SWE.4</code></td><td>Unit test specification traceable to requirements</td><td><span class="pill-green pill">all</span></td><td class="pass">APPLIED</td></tr>
+<tr><td><code style="color:#6ab0ff">ASPICE SWE.5</code></td><td>Integration test specification reviewed</td><td><span class="pill-green pill">all</span></td><td class="pass">APPLIED</td></tr></tbody></table>
+
+  <h2>PARTIAL / Manual Review Items</h2>
+  <p style="color:#fbbf24">Items marked PARTIAL require human sign-off before regulatory submission:</p>
+  <ul style="margin:12px 0 0 20px;color:#c8d0e0">
+    <li>MC/DC coverage: must be verified using coverage tool (gcov, BullseyeCoverage, VectorCAST)</li>
+    <li>Fault injection: ASIL-C/D functions require explicit fault test cases reviewed by safety engineer</li>
+    <li>Back-to-back testing: model vs code comparison requires Simulink/TargetLink traceability</li>
+  </ul>
+
+  <h2>Disclaimer</h2>
+  <p style="color:#607090;font-size:11px;margin-top:16px">
+    This report is auto-generated by NexTest v4. It is an input to the safety case,
+    not a substitute for formal functional safety assessment. All PARTIAL items require
+    review by a qualified Safety Manager before submission under ISO 26262 Part 6.
+  </p>
+</div>
+<footer>NexTest v4 · Compliance Report · Confidential · 2026-10-07 12:57:02</footer>
+</body></html>

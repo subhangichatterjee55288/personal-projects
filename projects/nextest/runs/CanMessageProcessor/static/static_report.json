@@ -1,0 +1,239 @@
+{
+  "meta": {
+    "source_file": "C:\\Users\\EE215338\\Downloads\\CanMessageProcessor.cpp",
+    "timestamp": "2026-08-05 01:24:45",
+    "fn_count": 7,
+    "total_loc": 51
+  },
+  "summary": {
+    "avg_complexity": 1.9,
+    "max_complexity": 4,
+    "avg_halstead_effort": 975.0,
+    "total_flags": 1,
+    "flag_counts": {
+      "MAGIC_NUM": 1
+    },
+    "global_vars_count": 10,
+    "quality_score": 63
+  },
+  "global_vars": [
+    "static constexpr uint32_t ENGINE_STAT_ID = 0x1A0;",
+    "static constexpr uint32_t WHEEL_SPEED_ID = 0x242;",
+    "uint8_t fl_speed = frame.data[0];",
+    "uint8_t fr_speed = frame.data[1];",
+    "float m_current_rpm;",
+    "float m_vehicle_speed_kph;",
+    "VehicleFaultStatus m_fault;",
+    "CanMessageProcessor processor;",
+    "CanFrame engine_frame;",
+    "CanFrame speed_frame;"
+  ],
+  "functions": [
+    {
+      "name": "processIncomingFrame",
+      "loc": 16,
+      "comment_pct": 0.0,
+      "complexity": 4,
+      "halstead": {
+        "volume": 106.2,
+        "difficulty": 1.4,
+        "effort": 143.7,
+        "n1": 2,
+        "n2": 17,
+        "N1": 2,
+        "N2": 23
+      },
+      "max_nesting": 1,
+      "fan_out": 2,
+      "fan_in": 1,
+      "calls": [
+        "parseEngineStatus",
+        "parseWheelSpeeds"
+      ],
+      "magic_numbers": [],
+      "missing_null": [],
+      "flags": [],
+      "technique": [
+        "Decision Table",
+        "Boundary Value Analysis"
+      ],
+      "test_type": "Black-Box (spec-driven)"
+    },
+    {
+      "name": "getEngineRpm",
+      "loc": 1,
+      "comment_pct": 0.0,
+      "complexity": 1,
+      "halstead": {
+        "volume": 3.2,
+        "difficulty": 0.5,
+        "effort": 1.6,
+        "n1": 1,
+        "n2": 2,
+        "N1": 0,
+        "N2": 2
+      },
+      "max_nesting": 0,
+      "fan_out": 0,
+      "fan_in": 1,
+      "calls": [],
+      "magic_numbers": [],
+      "missing_null": [],
+      "flags": [],
+      "technique": [
+        "Equivalence Partitioning"
+      ],
+      "test_type": "Black-Box (spec-driven)"
+    },
+    {
+      "name": "getVehicleSpeedKph",
+      "loc": 1,
+      "comment_pct": 0.0,
+      "complexity": 1,
+      "halstead": {
+        "volume": 3.2,
+        "difficulty": 0.5,
+        "effort": 1.6,
+        "n1": 1,
+        "n2": 2,
+        "N1": 0,
+        "N2": 2
+      },
+      "max_nesting": 0,
+      "fan_out": 0,
+      "fan_in": 1,
+      "calls": [],
+      "magic_numbers": [],
+      "missing_null": [],
+      "flags": [],
+      "technique": [
+        "Equivalence Partitioning"
+      ],
+      "test_type": "Black-Box (spec-driven)"
+    },
+    {
+      "name": "getFaultStatus",
+      "loc": 1,
+      "comment_pct": 0.0,
+      "complexity": 1,
+      "halstead": {
+        "volume": 3.2,
+        "difficulty": 0.5,
+        "effort": 1.6,
+        "n1": 1,
+        "n2": 2,
+        "N1": 0,
+        "N2": 2
+      },
+      "max_nesting": 0,
+      "fan_out": 0,
+      "fan_in": 1,
+      "calls": [],
+      "magic_numbers": [],
+      "missing_null": [],
+      "flags": [],
+      "technique": [
+        "Equivalence Partitioning"
+      ],
+      "test_type": "Black-Box (spec-driven)"
+    },
+    {
+      "name": "parseEngineStatus",
+      "loc": 5,
+      "comment_pct": 0.0,
+      "complexity": 2,
+      "halstead": {
+        "volume": 140.6,
+        "difficulty": 4.4,
+        "effort": 618.4,
+        "n1": 6,
+        "n2": 15,
+        "N1": 10,
+        "N2": 22
+      },
+      "max_nesting": 0,
+      "fan_out": 0,
+      "fan_in": 1,
+      "calls": [],
+      "magic_numbers": [],
+      "missing_null": [],
+      "flags": [],
+      "technique": [
+        "Decision Table"
+      ],
+      "test_type": "Black-Box (spec-driven)"
+    },
+    {
+      "name": "parseWheelSpeeds",
+      "loc": 9,
+      "comment_pct": 0.0,
+      "complexity": 3,
+      "halstead": {
+        "volume": 218.7,
+        "difficulty": 4.7,
+        "effort": 1031.1,
+        "n1": 6,
+        "n2": 21,
+        "N1": 13,
+        "N2": 33
+      },
+      "max_nesting": 1,
+      "fan_out": 1,
+      "fan_in": 1,
+      "calls": [
+        "abs"
+      ],
+      "magic_numbers": [
+        "30"
+      ],
+      "missing_null": [],
+      "flags": [
+        {
+          "code": "MAGIC_NUM",
+          "severity": "LOW",
+          "msg": "Magic numbers: ['30']"
+        }
+      ],
+      "technique": [
+        "Decision Table"
+      ],
+      "test_type": "Black-Box (spec-driven)"
+    },
+    {
+      "name": "main",
+      "loc": 18,
+      "comment_pct": 0.0,
+      "complexity": 1,
+      "halstead": {
+        "volume": 711.1,
+        "difficulty": 7.1,
+        "effort": 5029.6,
+        "n1": 7,
+        "n2": 48,
+        "N1": 26,
+        "N2": 97
+      },
+      "max_nesting": 1,
+      "fan_out": 4,
+      "fan_in": 0,
+      "calls": [
+        "getEngineRpm",
+        "getFaultStatus",
+        "getVehicleSpeedKph",
+        "processIncomingFrame"
+      ],
+      "magic_numbers": [],
+      "missing_null": [],
+      "flags": [],
+      "technique": [
+        "Equivalence Partitioning"
+      ],
+      "test_type": "Black-Box (spec-driven)"
+    }
+  ],
+  "flag_severity": {
+    "HIGH": 0,
+    "MEDIUM": 0,
+    "LOW": 1
+  }
+}

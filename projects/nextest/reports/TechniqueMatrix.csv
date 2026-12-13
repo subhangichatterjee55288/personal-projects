@@ -1,0 +1,8 @@
+"Function","ASIL","EP","BVA","Decision","Total"
+"processIncomingFrame","unknown","2","3","1","6"
+"getEngineRpm","unknown","2","3","1","6"
+"getVehicleSpeedKph","unknown","2","3","1","6"
+"getFaultStatus","D","2","3","1","6"
+"parseEngineStatus","B","2","3","1","6"
+"parseWheelSpeeds","B","2","3","1","6"
+"main","unknown","2","3","1","6"

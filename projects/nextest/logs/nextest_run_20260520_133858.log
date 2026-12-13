@@ -1,0 +1,10 @@
+13:38:58 [INFO] ============================================================
+13:38:58 [INFO] NexTest Auto Test Generator v5.0 — DoIP/AUTOSAR C++
+13:38:58 [INFO] ============================================================
+13:38:58 [INFO] Source      : ..\src\doip_socket.cpp
+13:38:58 [INFO] ASIL        : auto-detect
+13:38:58 [INFO] Sprint days : 10
+13:38:58 [INFO] Nextest dir : C:\Users\te000694\Downloads\DoIP\DoIP\nextest
+13:38:58 [INFO] Parsing: C:\Users\te000694\Downloads\DoIP\DoIP\src\doip_socket.cpp
+13:38:58 [INFO]   -> 0 functions extracted
+13:38:58 [INFO] --dry-run: stopping after enrichment.

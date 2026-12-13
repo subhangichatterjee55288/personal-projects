@@ -1,0 +1,2052 @@
+{
+  "summary": {
+    "functions_analysed": 7,
+    "total_ep_classes": 14,
+    "total_bva_points": 21,
+    "total_stt_tests": 43,
+    "total_statements": 40,
+    "total_branches": 10,
+    "mcdc_required_fns": [
+      "getFaultStatus"
+    ],
+    "coverage_note": "Static estimate \u2014 gcov integration needed for live %"
+  },
+  "functions": [
+    {
+      "fn_name": "processIncomingFrame",
+      "asil": "unknown",
+      "param_type": "generic",
+      "ep": [
+        {
+          "id": "EP_VALID",
+          "desc": "Valid nominal",
+          "value": "valid_obj",
+          "valid": true
+        },
+        {
+          "id": "EP_INV",
+          "desc": "Invalid/null",
+          "value": "nullptr",
+          "valid": false
+        }
+      ],
+      "bva": [
+        {
+          "label": "min",
+          "value": "min_val",
+          "boundary": "lower"
+        },
+        {
+          "label": "nominal",
+          "value": "nom_val",
+          "boundary": "nominal"
+        },
+        {
+          "label": "max",
+          "value": "max_val",
+          "boundary": "upper"
+        }
+      ],
+      "decision_table": {
+        "conditions": [
+          "C1: frame.dlc > 8"
+        ],
+        "actions": [
+          "Return success"
+        ],
+        "rules": [
+          {
+            "C1": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "expected": "success"
+          }
+        ],
+        "fn_name": "processIncomingFrame",
+        "complexity": 4,
+        "asil": "unknown",
+        "note": "2 rules covering 1 conditions"
+      },
+      "state_transition": {
+        "fn_name": "processIncomingFrame",
+        "model_type": "DoIP",
+        "states": [
+          "INITIAL",
+          "VEHICLE_ID_REQ",
+          "ROUTING_ACTIVE",
+          "DIAG_ACTIVE",
+          "FINAL"
+        ],
+        "transitions": [
+          {
+            "from": "INITIAL",
+            "event": "VehicleIdentRequest",
+            "to": "VEHICLE_ID_REQ",
+            "action": "broadcast UDP"
+          },
+          {
+            "from": "VEHICLE_ID_REQ",
+            "event": "VehicleIdentResponse",
+            "to": "ROUTING_ACTIVE",
+            "action": "open TCP"
+          },
+          {
+            "from": "ROUTING_ACTIVE",
+            "event": "RoutingActivationReq",
+            "to": "DIAG_ACTIVE",
+            "action": "activate routing"
+          },
+          {
+            "from": "ROUTING_ACTIVE",
+            "event": "activation_rejected",
+            "to": "FINAL",
+            "action": "close TCP"
+          },
+          {
+            "from": "DIAG_ACTIVE",
+            "event": "DiagnosticMessage",
+            "to": "DIAG_ACTIVE",
+            "action": "forward to ECU"
+          },
+          {
+            "from": "DIAG_ACTIVE",
+            "event": "connection_lost",
+            "to": "INITIAL",
+            "action": "reset"
+          },
+          {
+            "from": "DIAG_ACTIVE",
+            "event": "close()",
+            "to": "FINAL",
+            "action": "teardown"
+          }
+        ],
+        "test_cases": [
+          {
+            "id": "ST_DOI_01",
+            "precond": "State == INITIAL",
+            "event": "VehicleIdentRequest",
+            "postcond": "State == VEHICLE_ID_REQ",
+            "action": "broadcast UDP"
+          },
+          {
+            "id": "ST_DOI_02",
+            "precond": "State == VEHICLE_ID_REQ",
+            "event": "VehicleIdentResponse",
+            "postcond": "State == ROUTING_ACTIVE",
+            "action": "open TCP"
+          },
+          {
+            "id": "ST_DOI_03",
+            "precond": "State == ROUTING_ACTIVE",
+            "event": "RoutingActivationReq",
+            "postcond": "State == DIAG_ACTIVE",
+            "action": "activate routing"
+          },
+          {
+            "id": "ST_DOI_04",
+            "precond": "State == ROUTING_ACTIVE",
+            "event": "activation_rejected",
+            "postcond": "State == FINAL",
+            "action": "close TCP"
+          },
+          {
+            "id": "ST_DOI_05",
+            "precond": "State == DIAG_ACTIVE",
+            "event": "DiagnosticMessage",
+            "postcond": "State == DIAG_ACTIVE",
+            "action": "forward to ECU"
+          },
+          {
+            "id": "ST_DOI_06",
+            "precond": "State == DIAG_ACTIVE",
+            "event": "connection_lost",
+            "postcond": "State == INITIAL",
+            "action": "reset"
+          },
+          {
+            "id": "ST_DOI_07",
+            "precond": "State == DIAG_ACTIVE",
+            "event": "close()",
+            "postcond": "State == FINAL",
+            "action": "teardown"
+          }
+        ],
+        "note": "7 transition tests covering 5 states"
+      },
+      "cfg": {
+        "fn_name": "processIncomingFrame",
+        "nodes": [
+          {
+            "id": 0,
+            "label": "ENTRY: processIncomingFrame",
+            "edges": [
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "label": "if: if (frame.dlc > 8) {",
+            "edges": [
+              2,
+              3
+            ]
+          },
+          {
+            "id": 2,
+            "label": "TRUE branch",
+            "edges": [
+              4
+            ]
+          },
+          {
+            "id": 3,
+            "label": "FALSE branch",
+            "edges": [
+              4
+            ]
+          },
+          {
+            "id": 4,
+            "label": "STMT: m_fault = VehicleFaultStatus::CRITICAL_ERROR;",
+            "edges": [
+              5
+            ]
+          },
+          {
+            "id": 5,
+            "label": "RETURN: return;",
+            "edges": []
+          },
+          {
+            "id": 6,
+            "label": "switch: switch (frame.id) {",
+            "edges": [
+              7,
+              8
+            ]
+          },
+          {
+            "id": 7,
+            "label": "TRUE branch",
+            "edges": [
+              9
+            ]
+          },
+          {
+            "id": 8,
+            "label": "FALSE branch",
+            "edges": [
+              9
+            ]
+          },
+          {
+            "id": 9,
+            "label": "case: case ENGINE_STAT_ID:",
+            "edges": [
+              10
+            ]
+          },
+          {
+            "id": 10,
+            "label": "STMT: parseEngineStatus(frame);",
+            "edges": [
+              11
+            ]
+          },
+          {
+            "id": 11,
+            "label": "break: break;",
+            "edges": [
+              12
+            ]
+          },
+          {
+            "id": 12,
+            "label": "case: case WHEEL_SPEED_ID:",
+            "edges": [
+              13
+            ]
+          },
+          {
+            "id": 13,
+            "label": "STMT: parseWheelSpeeds(frame);",
+            "edges": [
+              14
+            ]
+          },
+          {
+            "id": 14,
+            "label": "break: break;",
+            "edges": [
+              15
+            ]
+          },
+          {
+            "id": 15,
+            "label": "STMT: default:",
+            "edges": [
+              16
+            ]
+          },
+          {
+            "id": 16,
+            "label": "break: break;",
+            "edges": [
+              17
+            ]
+          },
+          {
+            "id": 17,
+            "label": "EXIT",
+            "edges": []
+          }
+        ],
+        "node_count": 18,
+        "edge_count": 18,
+        "branch_count": 2,
+        "statement_count": 12,
+        "cyclomatic": 2,
+        "mcdc_required": false
+      },
+      "statement_coverage": {
+        "total_statements": 12,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "statements": [
+          {
+            "line": 3,
+            "code": "if (frame.dlc > 8) {",
+            "covered": false
+          },
+          {
+            "line": 4,
+            "code": "m_fault = VehicleFaultStatus::CRITICAL_ERROR;",
+            "covered": false
+          },
+          {
+            "line": 5,
+            "code": "return;",
+            "covered": false
+          },
+          {
+            "line": 8,
+            "code": "switch (frame.id) {",
+            "covered": false
+          },
+          {
+            "line": 9,
+            "code": "case ENGINE_STAT_ID:",
+            "covered": false
+          },
+          {
+            "line": 10,
+            "code": "parseEngineStatus(frame);",
+            "covered": false
+          },
+          {
+            "line": 11,
+            "code": "break;",
+            "covered": false
+          },
+          {
+            "line": 12,
+            "code": "case WHEEL_SPEED_ID:",
+            "covered": false
+          },
+          {
+            "line": 13,
+            "code": "parseWheelSpeeds(frame);",
+            "covered": false
+          },
+          {
+            "line": 14,
+            "code": "break;",
+            "covered": false
+          },
+          {
+            "line": 15,
+            "code": "default:",
+            "covered": false
+          },
+          {
+            "line": 17,
+            "code": "break;",
+            "covered": false
+          }
+        ],
+        "note": "Static estimate \u2014 connect gcov for live coverage"
+      },
+      "branch_coverage": {
+        "branch_pairs": [
+          {
+            "node": "if: if (frame.dlc > 8) {",
+            "true_branch": "TRUE branch",
+            "false_branch": "FALSE branch",
+            "true_covered": false,
+            "false_covered": false
+          },
+          {
+            "node": "switch: switch (frame.id) {",
+            "true_branch": "TRUE branch",
+            "false_branch": "FALSE branch",
+            "true_covered": false,
+            "false_covered": false
+          }
+        ],
+        "total_branches": 4,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "mcdc_required": false,
+        "note": "Connect gcov/llvm-cov for live branch coverage"
+      },
+      "mcdc": null,
+      "ep_classes": 2,
+      "bva_points": 3,
+      "branch_pairs": 2,
+      "stt_tests": 7
+    },
+    {
+      "fn_name": "getEngineRpm",
+      "asil": "unknown",
+      "param_type": "generic",
+      "ep": [
+        {
+          "id": "EP_VALID",
+          "desc": "Valid nominal",
+          "value": "valid_obj",
+          "valid": true
+        },
+        {
+          "id": "EP_INV",
+          "desc": "Invalid/null",
+          "value": "nullptr",
+          "valid": false
+        }
+      ],
+      "bva": [
+        {
+          "label": "min",
+          "value": "min_val",
+          "boundary": "lower"
+        },
+        {
+          "label": "nominal",
+          "value": "nom_val",
+          "boundary": "nominal"
+        },
+        {
+          "label": "max",
+          "value": "max_val",
+          "boundary": "upper"
+        }
+      ],
+      "decision_table": {
+        "conditions": [
+          "C1: input_valid",
+          "C2: socket_connected"
+        ],
+        "actions": [
+          "Return success"
+        ],
+        "rules": [
+          {
+            "C1": "F",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "F",
+            "C2": "T",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "T",
+            "expected": "success"
+          }
+        ],
+        "fn_name": "getEngineRpm",
+        "complexity": 1,
+        "asil": "unknown",
+        "note": "4 rules covering 2 conditions"
+      },
+      "state_transition": {
+        "fn_name": "getEngineRpm",
+        "model_type": "Generic",
+        "states": [
+          "IDLE",
+          "PROCESSING",
+          "DONE",
+          "ERROR"
+        ],
+        "transitions": [
+          {
+            "from": "IDLE",
+            "event": "start()",
+            "to": "PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "success",
+            "to": "DONE",
+            "action": "store result"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "failure",
+            "to": "ERROR",
+            "action": "log error"
+          },
+          {
+            "from": "ERROR",
+            "event": "retry()",
+            "to": "PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "from": "DONE",
+            "event": "reset()",
+            "to": "IDLE",
+            "action": "clear state"
+          }
+        ],
+        "test_cases": [
+          {
+            "id": "ST_GEN_01",
+            "precond": "State == IDLE",
+            "event": "start()",
+            "postcond": "State == PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "id": "ST_GEN_02",
+            "precond": "State == PROCESSING",
+            "event": "success",
+            "postcond": "State == DONE",
+            "action": "store result"
+          },
+          {
+            "id": "ST_GEN_03",
+            "precond": "State == PROCESSING",
+            "event": "failure",
+            "postcond": "State == ERROR",
+            "action": "log error"
+          },
+          {
+            "id": "ST_GEN_04",
+            "precond": "State == ERROR",
+            "event": "retry()",
+            "postcond": "State == PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "id": "ST_GEN_05",
+            "precond": "State == DONE",
+            "event": "reset()",
+            "postcond": "State == IDLE",
+            "action": "clear state"
+          }
+        ],
+        "note": "5 transition tests covering 4 states"
+      },
+      "cfg": {
+        "fn_name": "getEngineRpm",
+        "nodes": [
+          {
+            "id": 0,
+            "label": "ENTRY: getEngineRpm",
+            "edges": [
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "label": "RETURN: { return m_current_rpm; }",
+            "edges": []
+          },
+          {
+            "id": 2,
+            "label": "EXIT",
+            "edges": []
+          }
+        ],
+        "node_count": 3,
+        "edge_count": 1,
+        "branch_count": 0,
+        "statement_count": 1,
+        "cyclomatic": 0,
+        "mcdc_required": false
+      },
+      "statement_coverage": {
+        "total_statements": 1,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "statements": [
+          {
+            "line": 1,
+            "code": "{ return m_current_rpm; }",
+            "covered": false
+          }
+        ],
+        "note": "Static estimate \u2014 connect gcov for live coverage"
+      },
+      "branch_coverage": {
+        "branch_pairs": [],
+        "total_branches": 0,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "mcdc_required": false,
+        "note": "Connect gcov/llvm-cov for live branch coverage"
+      },
+      "mcdc": null,
+      "ep_classes": 2,
+      "bva_points": 3,
+      "branch_pairs": 0,
+      "stt_tests": 5
+    },
+    {
+      "fn_name": "getVehicleSpeedKph",
+      "asil": "unknown",
+      "param_type": "generic",
+      "ep": [
+        {
+          "id": "EP_VALID",
+          "desc": "Valid nominal",
+          "value": "valid_obj",
+          "valid": true
+        },
+        {
+          "id": "EP_INV",
+          "desc": "Invalid/null",
+          "value": "nullptr",
+          "valid": false
+        }
+      ],
+      "bva": [
+        {
+          "label": "min",
+          "value": "min_val",
+          "boundary": "lower"
+        },
+        {
+          "label": "nominal",
+          "value": "nom_val",
+          "boundary": "nominal"
+        },
+        {
+          "label": "max",
+          "value": "max_val",
+          "boundary": "upper"
+        }
+      ],
+      "decision_table": {
+        "conditions": [
+          "C1: input_valid",
+          "C2: socket_connected"
+        ],
+        "actions": [
+          "Return success"
+        ],
+        "rules": [
+          {
+            "C1": "F",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "F",
+            "C2": "T",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "T",
+            "expected": "success"
+          }
+        ],
+        "fn_name": "getVehicleSpeedKph",
+        "complexity": 1,
+        "asil": "unknown",
+        "note": "4 rules covering 2 conditions"
+      },
+      "state_transition": {
+        "fn_name": "getVehicleSpeedKph",
+        "model_type": "DoIP",
+        "states": [
+          "INITIAL",
+          "VEHICLE_ID_REQ",
+          "ROUTING_ACTIVE",
+          "DIAG_ACTIVE",
+          "FINAL"
+        ],
+        "transitions": [
+          {
+            "from": "INITIAL",
+            "event": "VehicleIdentRequest",
+            "to": "VEHICLE_ID_REQ",
+            "action": "broadcast UDP"
+          },
+          {
+            "from": "VEHICLE_ID_REQ",
+            "event": "VehicleIdentResponse",
+            "to": "ROUTING_ACTIVE",
+            "action": "open TCP"
+          },
+          {
+            "from": "ROUTING_ACTIVE",
+            "event": "RoutingActivationReq",
+            "to": "DIAG_ACTIVE",
+            "action": "activate routing"
+          },
+          {
+            "from": "ROUTING_ACTIVE",
+            "event": "activation_rejected",
+            "to": "FINAL",
+            "action": "close TCP"
+          },
+          {
+            "from": "DIAG_ACTIVE",
+            "event": "DiagnosticMessage",
+            "to": "DIAG_ACTIVE",
+            "action": "forward to ECU"
+          },
+          {
+            "from": "DIAG_ACTIVE",
+            "event": "connection_lost",
+            "to": "INITIAL",
+            "action": "reset"
+          },
+          {
+            "from": "DIAG_ACTIVE",
+            "event": "close()",
+            "to": "FINAL",
+            "action": "teardown"
+          }
+        ],
+        "test_cases": [
+          {
+            "id": "ST_DOI_01",
+            "precond": "State == INITIAL",
+            "event": "VehicleIdentRequest",
+            "postcond": "State == VEHICLE_ID_REQ",
+            "action": "broadcast UDP"
+          },
+          {
+            "id": "ST_DOI_02",
+            "precond": "State == VEHICLE_ID_REQ",
+            "event": "VehicleIdentResponse",
+            "postcond": "State == ROUTING_ACTIVE",
+            "action": "open TCP"
+          },
+          {
+            "id": "ST_DOI_03",
+            "precond": "State == ROUTING_ACTIVE",
+            "event": "RoutingActivationReq",
+            "postcond": "State == DIAG_ACTIVE",
+            "action": "activate routing"
+          },
+          {
+            "id": "ST_DOI_04",
+            "precond": "State == ROUTING_ACTIVE",
+            "event": "activation_rejected",
+            "postcond": "State == FINAL",
+            "action": "close TCP"
+          },
+          {
+            "id": "ST_DOI_05",
+            "precond": "State == DIAG_ACTIVE",
+            "event": "DiagnosticMessage",
+            "postcond": "State == DIAG_ACTIVE",
+            "action": "forward to ECU"
+          },
+          {
+            "id": "ST_DOI_06",
+            "precond": "State == DIAG_ACTIVE",
+            "event": "connection_lost",
+            "postcond": "State == INITIAL",
+            "action": "reset"
+          },
+          {
+            "id": "ST_DOI_07",
+            "precond": "State == DIAG_ACTIVE",
+            "event": "close()",
+            "postcond": "State == FINAL",
+            "action": "teardown"
+          }
+        ],
+        "note": "7 transition tests covering 5 states"
+      },
+      "cfg": {
+        "fn_name": "getVehicleSpeedKph",
+        "nodes": [
+          {
+            "id": 0,
+            "label": "ENTRY: getVehicleSpeedKph",
+            "edges": [
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "label": "RETURN: { return m_vehicle_speed_kph; }",
+            "edges": []
+          },
+          {
+            "id": 2,
+            "label": "EXIT",
+            "edges": []
+          }
+        ],
+        "node_count": 3,
+        "edge_count": 1,
+        "branch_count": 0,
+        "statement_count": 1,
+        "cyclomatic": 0,
+        "mcdc_required": false
+      },
+      "statement_coverage": {
+        "total_statements": 1,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "statements": [
+          {
+            "line": 1,
+            "code": "{ return m_vehicle_speed_kph; }",
+            "covered": false
+          }
+        ],
+        "note": "Static estimate \u2014 connect gcov for live coverage"
+      },
+      "branch_coverage": {
+        "branch_pairs": [],
+        "total_branches": 0,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "mcdc_required": false,
+        "note": "Connect gcov/llvm-cov for live branch coverage"
+      },
+      "mcdc": null,
+      "ep_classes": 2,
+      "bva_points": 3,
+      "branch_pairs": 0,
+      "stt_tests": 7
+    },
+    {
+      "fn_name": "getFaultStatus",
+      "asil": "D",
+      "param_type": "generic",
+      "ep": [
+        {
+          "id": "EP_VALID",
+          "desc": "Valid nominal",
+          "value": "valid_obj",
+          "valid": true
+        },
+        {
+          "id": "EP_INV",
+          "desc": "Invalid/null",
+          "value": "nullptr",
+          "valid": false
+        }
+      ],
+      "bva": [
+        {
+          "label": "min",
+          "value": "min_val",
+          "boundary": "lower"
+        },
+        {
+          "label": "nominal",
+          "value": "nom_val",
+          "boundary": "nominal"
+        },
+        {
+          "label": "max",
+          "value": "max_val",
+          "boundary": "upper"
+        }
+      ],
+      "decision_table": {
+        "conditions": [
+          "C1: input_valid",
+          "C2: socket_connected"
+        ],
+        "actions": [
+          "Return success"
+        ],
+        "rules": [
+          {
+            "C1": "F",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "F",
+            "C2": "T",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "T",
+            "expected": "success"
+          }
+        ],
+        "fn_name": "getFaultStatus",
+        "complexity": 1,
+        "asil": "D",
+        "note": "4 rules covering 2 conditions"
+      },
+      "state_transition": {
+        "fn_name": "getFaultStatus",
+        "model_type": "Generic",
+        "states": [
+          "IDLE",
+          "PROCESSING",
+          "DONE",
+          "ERROR"
+        ],
+        "transitions": [
+          {
+            "from": "IDLE",
+            "event": "start()",
+            "to": "PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "success",
+            "to": "DONE",
+            "action": "store result"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "failure",
+            "to": "ERROR",
+            "action": "log error"
+          },
+          {
+            "from": "ERROR",
+            "event": "retry()",
+            "to": "PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "from": "DONE",
+            "event": "reset()",
+            "to": "IDLE",
+            "action": "clear state"
+          }
+        ],
+        "test_cases": [
+          {
+            "id": "ST_GEN_01",
+            "precond": "State == IDLE",
+            "event": "start()",
+            "postcond": "State == PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "id": "ST_GEN_02",
+            "precond": "State == PROCESSING",
+            "event": "success",
+            "postcond": "State == DONE",
+            "action": "store result"
+          },
+          {
+            "id": "ST_GEN_03",
+            "precond": "State == PROCESSING",
+            "event": "failure",
+            "postcond": "State == ERROR",
+            "action": "log error"
+          },
+          {
+            "id": "ST_GEN_04",
+            "precond": "State == ERROR",
+            "event": "retry()",
+            "postcond": "State == PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "id": "ST_GEN_05",
+            "precond": "State == DONE",
+            "event": "reset()",
+            "postcond": "State == IDLE",
+            "action": "clear state"
+          }
+        ],
+        "note": "5 transition tests covering 4 states"
+      },
+      "cfg": {
+        "fn_name": "getFaultStatus",
+        "nodes": [
+          {
+            "id": 0,
+            "label": "ENTRY: getFaultStatus",
+            "edges": [
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "label": "RETURN: { return m_fault; }",
+            "edges": []
+          },
+          {
+            "id": 2,
+            "label": "EXIT",
+            "edges": []
+          }
+        ],
+        "node_count": 3,
+        "edge_count": 1,
+        "branch_count": 0,
+        "statement_count": 1,
+        "cyclomatic": 0,
+        "mcdc_required": false
+      },
+      "statement_coverage": {
+        "total_statements": 1,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "statements": [
+          {
+            "line": 1,
+            "code": "{ return m_fault; }",
+            "covered": false
+          }
+        ],
+        "note": "Static estimate \u2014 connect gcov for live coverage"
+      },
+      "branch_coverage": {
+        "branch_pairs": [],
+        "total_branches": 0,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "mcdc_required": false,
+        "note": "Connect gcov/llvm-cov for live branch coverage"
+      },
+      "mcdc": {
+        "fn_name": "getFaultStatus",
+        "conditions": [],
+        "pairs": [],
+        "required": false,
+        "note": "MC/DC mandatory for ASIL-D per ISO 26262-6"
+      },
+      "ep_classes": 2,
+      "bva_points": 3,
+      "branch_pairs": 0,
+      "stt_tests": 5
+    },
+    {
+      "fn_name": "parseEngineStatus",
+      "asil": "B",
+      "param_type": "generic",
+      "ep": [
+        {
+          "id": "EP_VALID",
+          "desc": "Valid nominal",
+          "value": "valid_obj",
+          "valid": true
+        },
+        {
+          "id": "EP_INV",
+          "desc": "Invalid/null",
+          "value": "nullptr",
+          "valid": false
+        }
+      ],
+      "bva": [
+        {
+          "label": "min",
+          "value": "min_val",
+          "boundary": "lower"
+        },
+        {
+          "label": "nominal",
+          "value": "nom_val",
+          "boundary": "nominal"
+        },
+        {
+          "label": "max",
+          "value": "max_val",
+          "boundary": "upper"
+        }
+      ],
+      "decision_table": {
+        "conditions": [
+          "C1: frame.dlc < 2"
+        ],
+        "actions": [
+          "Return success"
+        ],
+        "rules": [
+          {
+            "C1": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "expected": "success"
+          }
+        ],
+        "fn_name": "parseEngineStatus",
+        "complexity": 2,
+        "asil": "B",
+        "note": "2 rules covering 1 conditions"
+      },
+      "state_transition": {
+        "fn_name": "parseEngineStatus",
+        "model_type": "Generic",
+        "states": [
+          "IDLE",
+          "PROCESSING",
+          "DONE",
+          "ERROR"
+        ],
+        "transitions": [
+          {
+            "from": "IDLE",
+            "event": "start()",
+            "to": "PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "success",
+            "to": "DONE",
+            "action": "store result"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "failure",
+            "to": "ERROR",
+            "action": "log error"
+          },
+          {
+            "from": "ERROR",
+            "event": "retry()",
+            "to": "PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "from": "DONE",
+            "event": "reset()",
+            "to": "IDLE",
+            "action": "clear state"
+          }
+        ],
+        "test_cases": [
+          {
+            "id": "ST_GEN_01",
+            "precond": "State == IDLE",
+            "event": "start()",
+            "postcond": "State == PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "id": "ST_GEN_02",
+            "precond": "State == PROCESSING",
+            "event": "success",
+            "postcond": "State == DONE",
+            "action": "store result"
+          },
+          {
+            "id": "ST_GEN_03",
+            "precond": "State == PROCESSING",
+            "event": "failure",
+            "postcond": "State == ERROR",
+            "action": "log error"
+          },
+          {
+            "id": "ST_GEN_04",
+            "precond": "State == ERROR",
+            "event": "retry()",
+            "postcond": "State == PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "id": "ST_GEN_05",
+            "precond": "State == DONE",
+            "event": "reset()",
+            "postcond": "State == IDLE",
+            "action": "clear state"
+          }
+        ],
+        "note": "5 transition tests covering 4 states"
+      },
+      "cfg": {
+        "fn_name": "parseEngineStatus",
+        "nodes": [
+          {
+            "id": 0,
+            "label": "ENTRY: parseEngineStatus",
+            "edges": [
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "label": "if: if (frame.dlc < 2) return;",
+            "edges": [
+              2,
+              3
+            ]
+          },
+          {
+            "id": 2,
+            "label": "TRUE branch",
+            "edges": [
+              4
+            ]
+          },
+          {
+            "id": 3,
+            "label": "FALSE branch",
+            "edges": [
+              4
+            ]
+          },
+          {
+            "id": 4,
+            "label": "STMT: uint16_t raw_rpm = (static_cast<uint16_t>(frame.da",
+            "edges": [
+              5
+            ]
+          },
+          {
+            "id": 5,
+            "label": "STMT: m_current_rpm = static_cast<float>(raw_rpm) * 0.25",
+            "edges": [
+              6
+            ]
+          },
+          {
+            "id": 6,
+            "label": "EXIT",
+            "edges": []
+          }
+        ],
+        "node_count": 7,
+        "edge_count": 7,
+        "branch_count": 1,
+        "statement_count": 3,
+        "cyclomatic": 2,
+        "mcdc_required": false
+      },
+      "statement_coverage": {
+        "total_statements": 3,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "statements": [
+          {
+            "line": 2,
+            "code": "if (frame.dlc < 2) return;",
+            "covered": false
+          },
+          {
+            "line": 5,
+            "code": "uint16_t raw_rpm = (static_cast<uint16_t>(frame.data[0]) << 8) | frame.data[1];",
+            "covered": false
+          },
+          {
+            "line": 8,
+            "code": "m_current_rpm = static_cast<float>(raw_rpm) * 0.25f;",
+            "covered": false
+          }
+        ],
+        "note": "Static estimate \u2014 connect gcov for live coverage"
+      },
+      "branch_coverage": {
+        "branch_pairs": [
+          {
+            "node": "if: if (frame.dlc < 2) return;",
+            "true_branch": "TRUE branch",
+            "false_branch": "FALSE branch",
+            "true_covered": false,
+            "false_covered": false
+          }
+        ],
+        "total_branches": 2,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "mcdc_required": false,
+        "note": "Connect gcov/llvm-cov for live branch coverage"
+      },
+      "mcdc": null,
+      "ep_classes": 2,
+      "bva_points": 3,
+      "branch_pairs": 1,
+      "stt_tests": 5
+    },
+    {
+      "fn_name": "parseWheelSpeeds",
+      "asil": "B",
+      "param_type": "generic",
+      "ep": [
+        {
+          "id": "EP_VALID",
+          "desc": "Valid nominal",
+          "value": "valid_obj",
+          "valid": true
+        },
+        {
+          "id": "EP_INV",
+          "desc": "Invalid/null",
+          "value": "nullptr",
+          "valid": false
+        }
+      ],
+      "bva": [
+        {
+          "label": "min",
+          "value": "min_val",
+          "boundary": "lower"
+        },
+        {
+          "label": "nominal",
+          "value": "nom_val",
+          "boundary": "nominal"
+        },
+        {
+          "label": "max",
+          "value": "max_val",
+          "boundary": "upper"
+        }
+      ],
+      "decision_table": {
+        "conditions": [
+          "C1: frame.dlc < 2",
+          "C2: std::abs(fl_speed - fr_speed"
+        ],
+        "actions": [
+          "Return success"
+        ],
+        "rules": [
+          {
+            "C1": "F",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "F",
+            "C2": "T",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "T",
+            "expected": "success"
+          }
+        ],
+        "fn_name": "parseWheelSpeeds",
+        "complexity": 3,
+        "asil": "B",
+        "note": "4 rules covering 2 conditions"
+      },
+      "state_transition": {
+        "fn_name": "parseWheelSpeeds",
+        "model_type": "DoIP",
+        "states": [
+          "INITIAL",
+          "VEHICLE_ID_REQ",
+          "ROUTING_ACTIVE",
+          "DIAG_ACTIVE",
+          "FINAL"
+        ],
+        "transitions": [
+          {
+            "from": "INITIAL",
+            "event": "VehicleIdentRequest",
+            "to": "VEHICLE_ID_REQ",
+            "action": "broadcast UDP"
+          },
+          {
+            "from": "VEHICLE_ID_REQ",
+            "event": "VehicleIdentResponse",
+            "to": "ROUTING_ACTIVE",
+            "action": "open TCP"
+          },
+          {
+            "from": "ROUTING_ACTIVE",
+            "event": "RoutingActivationReq",
+            "to": "DIAG_ACTIVE",
+            "action": "activate routing"
+          },
+          {
+            "from": "ROUTING_ACTIVE",
+            "event": "activation_rejected",
+            "to": "FINAL",
+            "action": "close TCP"
+          },
+          {
+            "from": "DIAG_ACTIVE",
+            "event": "DiagnosticMessage",
+            "to": "DIAG_ACTIVE",
+            "action": "forward to ECU"
+          },
+          {
+            "from": "DIAG_ACTIVE",
+            "event": "connection_lost",
+            "to": "INITIAL",
+            "action": "reset"
+          },
+          {
+            "from": "DIAG_ACTIVE",
+            "event": "close()",
+            "to": "FINAL",
+            "action": "teardown"
+          }
+        ],
+        "test_cases": [
+          {
+            "id": "ST_DOI_01",
+            "precond": "State == INITIAL",
+            "event": "VehicleIdentRequest",
+            "postcond": "State == VEHICLE_ID_REQ",
+            "action": "broadcast UDP"
+          },
+          {
+            "id": "ST_DOI_02",
+            "precond": "State == VEHICLE_ID_REQ",
+            "event": "VehicleIdentResponse",
+            "postcond": "State == ROUTING_ACTIVE",
+            "action": "open TCP"
+          },
+          {
+            "id": "ST_DOI_03",
+            "precond": "State == ROUTING_ACTIVE",
+            "event": "RoutingActivationReq",
+            "postcond": "State == DIAG_ACTIVE",
+            "action": "activate routing"
+          },
+          {
+            "id": "ST_DOI_04",
+            "precond": "State == ROUTING_ACTIVE",
+            "event": "activation_rejected",
+            "postcond": "State == FINAL",
+            "action": "close TCP"
+          },
+          {
+            "id": "ST_DOI_05",
+            "precond": "State == DIAG_ACTIVE",
+            "event": "DiagnosticMessage",
+            "postcond": "State == DIAG_ACTIVE",
+            "action": "forward to ECU"
+          },
+          {
+            "id": "ST_DOI_06",
+            "precond": "State == DIAG_ACTIVE",
+            "event": "connection_lost",
+            "postcond": "State == INITIAL",
+            "action": "reset"
+          },
+          {
+            "id": "ST_DOI_07",
+            "precond": "State == DIAG_ACTIVE",
+            "event": "close()",
+            "postcond": "State == FINAL",
+            "action": "teardown"
+          }
+        ],
+        "note": "7 transition tests covering 5 states"
+      },
+      "cfg": {
+        "fn_name": "parseWheelSpeeds",
+        "nodes": [
+          {
+            "id": 0,
+            "label": "ENTRY: parseWheelSpeeds",
+            "edges": [
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "label": "if: if (frame.dlc < 2) return;",
+            "edges": [
+              2,
+              3
+            ]
+          },
+          {
+            "id": 2,
+            "label": "TRUE branch",
+            "edges": [
+              4
+            ]
+          },
+          {
+            "id": 3,
+            "label": "FALSE branch",
+            "edges": [
+              4
+            ]
+          },
+          {
+            "id": 4,
+            "label": "STMT: uint8_t fl_speed = frame.data[0];",
+            "edges": [
+              5
+            ]
+          },
+          {
+            "id": 5,
+            "label": "STMT: uint8_t fr_speed = frame.data[1];",
+            "edges": [
+              6
+            ]
+          },
+          {
+            "id": 6,
+            "label": "if: if (std::abs(fl_speed - fr_speed) > 30) {",
+            "edges": [
+              7,
+              8
+            ]
+          },
+          {
+            "id": 7,
+            "label": "TRUE branch",
+            "edges": [
+              9
+            ]
+          },
+          {
+            "id": 8,
+            "label": "FALSE branch",
+            "edges": [
+              9
+            ]
+          },
+          {
+            "id": 9,
+            "label": "STMT: m_fault = VehicleFaultStatus::SPEED_MISMATCH;",
+            "edges": [
+              10
+            ]
+          },
+          {
+            "id": 10,
+            "label": "STMT: m_vehicle_speed_kph = (static_cast<float>(fl_speed",
+            "edges": [
+              11
+            ]
+          },
+          {
+            "id": 11,
+            "label": "EXIT",
+            "edges": []
+          }
+        ],
+        "node_count": 12,
+        "edge_count": 13,
+        "branch_count": 2,
+        "statement_count": 6,
+        "cyclomatic": 3,
+        "mcdc_required": false
+      },
+      "statement_coverage": {
+        "total_statements": 6,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "statements": [
+          {
+            "line": 2,
+            "code": "if (frame.dlc < 2) return;",
+            "covered": false
+          },
+          {
+            "line": 4,
+            "code": "uint8_t fl_speed = frame.data[0];",
+            "covered": false
+          },
+          {
+            "line": 5,
+            "code": "uint8_t fr_speed = frame.data[1];",
+            "covered": false
+          },
+          {
+            "line": 8,
+            "code": "if (std::abs(fl_speed - fr_speed) > 30) {",
+            "covered": false
+          },
+          {
+            "line": 9,
+            "code": "m_fault = VehicleFaultStatus::SPEED_MISMATCH;",
+            "covered": false
+          },
+          {
+            "line": 13,
+            "code": "m_vehicle_speed_kph = (static_cast<float>(fl_speed) + static_cast<float>(fr_spee",
+            "covered": false
+          }
+        ],
+        "note": "Static estimate \u2014 connect gcov for live coverage"
+      },
+      "branch_coverage": {
+        "branch_pairs": [
+          {
+            "node": "if: if (frame.dlc < 2) return;",
+            "true_branch": "TRUE branch",
+            "false_branch": "FALSE branch",
+            "true_covered": false,
+            "false_covered": false
+          },
+          {
+            "node": "if: if (std::abs(fl_speed - fr_speed) > 30) {",
+            "true_branch": "TRUE branch",
+            "false_branch": "FALSE branch",
+            "true_covered": false,
+            "false_covered": false
+          }
+        ],
+        "total_branches": 4,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "mcdc_required": false,
+        "note": "Connect gcov/llvm-cov for live branch coverage"
+      },
+      "mcdc": null,
+      "ep_classes": 2,
+      "bva_points": 3,
+      "branch_pairs": 2,
+      "stt_tests": 7
+    },
+    {
+      "fn_name": "main",
+      "asil": "unknown",
+      "param_type": "generic",
+      "ep": [
+        {
+          "id": "EP_VALID",
+          "desc": "Valid nominal",
+          "value": "valid_obj",
+          "valid": true
+        },
+        {
+          "id": "EP_INV",
+          "desc": "Invalid/null",
+          "value": "nullptr",
+          "valid": false
+        }
+      ],
+      "bva": [
+        {
+          "label": "min",
+          "value": "min_val",
+          "boundary": "lower"
+        },
+        {
+          "label": "nominal",
+          "value": "nom_val",
+          "boundary": "nominal"
+        },
+        {
+          "label": "max",
+          "value": "max_val",
+          "boundary": "upper"
+        }
+      ],
+      "decision_table": {
+        "conditions": [
+          "C1: input_valid",
+          "C2: socket_connected"
+        ],
+        "actions": [
+          "Return success"
+        ],
+        "rules": [
+          {
+            "C1": "F",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "F",
+            "C2": "T",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "T",
+            "expected": "success"
+          }
+        ],
+        "fn_name": "main",
+        "complexity": 1,
+        "asil": "unknown",
+        "note": "4 rules covering 2 conditions"
+      },
+      "state_transition": {
+        "fn_name": "main",
+        "model_type": "DoIP",
+        "states": [
+          "INITIAL",
+          "VEHICLE_ID_REQ",
+          "ROUTING_ACTIVE",
+          "DIAG_ACTIVE",
+          "FINAL"
+        ],
+        "transitions": [
+          {
+            "from": "INITIAL",
+            "event": "VehicleIdentRequest",
+            "to": "VEHICLE_ID_REQ",
+            "action": "broadcast UDP"
+          },
+          {
+            "from": "VEHICLE_ID_REQ",
+            "event": "VehicleIdentResponse",
+            "to": "ROUTING_ACTIVE",
+            "action": "open TCP"
+          },
+          {
+            "from": "ROUTING_ACTIVE",
+            "event": "RoutingActivationReq",
+            "to": "DIAG_ACTIVE",
+            "action": "activate routing"
+          },
+          {
+            "from": "ROUTING_ACTIVE",
+            "event": "activation_rejected",
+            "to": "FINAL",
+            "action": "close TCP"
+          },
+          {
+            "from": "DIAG_ACTIVE",
+            "event": "DiagnosticMessage",
+            "to": "DIAG_ACTIVE",
+            "action": "forward to ECU"
+          },
+          {
+            "from": "DIAG_ACTIVE",
+            "event": "connection_lost",
+            "to": "INITIAL",
+            "action": "reset"
+          },
+          {
+            "from": "DIAG_ACTIVE",
+            "event": "close()",
+            "to": "FINAL",
+            "action": "teardown"
+          }
+        ],
+        "test_cases": [
+          {
+            "id": "ST_DOI_01",
+            "precond": "State == INITIAL",
+            "event": "VehicleIdentRequest",
+            "postcond": "State == VEHICLE_ID_REQ",
+            "action": "broadcast UDP"
+          },
+          {
+            "id": "ST_DOI_02",
+            "precond": "State == VEHICLE_ID_REQ",
+            "event": "VehicleIdentResponse",
+            "postcond": "State == ROUTING_ACTIVE",
+            "action": "open TCP"
+          },
+          {
+            "id": "ST_DOI_03",
+            "precond": "State == ROUTING_ACTIVE",
+            "event": "RoutingActivationReq",
+            "postcond": "State == DIAG_ACTIVE",
+            "action": "activate routing"
+          },
+          {
+            "id": "ST_DOI_04",
+            "precond": "State == ROUTING_ACTIVE",
+            "event": "activation_rejected",
+            "postcond": "State == FINAL",
+            "action": "close TCP"
+          },
+          {
+            "id": "ST_DOI_05",
+            "precond": "State == DIAG_ACTIVE",
+            "event": "DiagnosticMessage",
+            "postcond": "State == DIAG_ACTIVE",
+            "action": "forward to ECU"
+          },
+          {
+            "id": "ST_DOI_06",
+            "precond": "State == DIAG_ACTIVE",
+            "event": "connection_lost",
+            "postcond": "State == INITIAL",
+            "action": "reset"
+          },
+          {
+            "id": "ST_DOI_07",
+            "precond": "State == DIAG_ACTIVE",
+            "event": "close()",
+            "postcond": "State == FINAL",
+            "action": "teardown"
+          }
+        ],
+        "note": "7 transition tests covering 5 states"
+      },
+      "cfg": {
+        "fn_name": "main",
+        "nodes": [
+          {
+            "id": 0,
+            "label": "ENTRY: main",
+            "edges": [
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "label": "STMT: CanMessageProcessor processor;",
+            "edges": [
+              2
+            ]
+          },
+          {
+            "id": 2,
+            "label": "STMT: std::cout << \"--- Initializing Automotive CAN ECU ",
+            "edges": [
+              3
+            ]
+          },
+          {
+            "id": 3,
+            "label": "STMT: CanFrame engine_frame;",
+            "edges": [
+              4
+            ]
+          },
+          {
+            "id": 4,
+            "label": "STMT: engine_frame.id = CanMessageProcessor::ENGINE_STAT",
+            "edges": [
+              5
+            ]
+          },
+          {
+            "id": 5,
+            "label": "STMT: engine_frame.dlc = 2;",
+            "edges": [
+              6
+            ]
+          },
+          {
+            "id": 6,
+            "label": "STMT: engine_frame.data = {0x3A, 0x98, 0x00, 0x00, 0x00,",
+            "edges": [
+              7
+            ]
+          },
+          {
+            "id": 7,
+            "label": "STMT: processor.processIncomingFrame(engine_frame);",
+            "edges": [
+              8
+            ]
+          },
+          {
+            "id": 8,
+            "label": "STMT: std::cout << \"Processed Frame 0x1A0 -> Calculated ",
+            "edges": [
+              9
+            ]
+          },
+          {
+            "id": 9,
+            "label": "STMT: CanFrame speed_frame;",
+            "edges": [
+              10
+            ]
+          },
+          {
+            "id": 10,
+            "label": "STMT: speed_frame.id = CanMessageProcessor::WHEEL_SPEED_",
+            "edges": [
+              11
+            ]
+          },
+          {
+            "id": 11,
+            "label": "STMT: speed_frame.dlc = 2;",
+            "edges": [
+              12
+            ]
+          },
+          {
+            "id": 12,
+            "label": "STMT: speed_frame.data = {0x50, 0x54, 0x00, 0x00, 0x00, ",
+            "edges": [
+              13
+            ]
+          },
+          {
+            "id": 13,
+            "label": "STMT: processor.processIncomingFrame(speed_frame);",
+            "edges": [
+              14
+            ]
+          },
+          {
+            "id": 14,
+            "label": "STMT: std::cout << \"Processed Frame 0x242 -> Averaged Ve",
+            "edges": [
+              15
+            ]
+          },
+          {
+            "id": 15,
+            "label": "STMT: std::cout << \"Diagnostic ECU Fault Status Code: \" ",
+            "edges": [
+              16
+            ]
+          },
+          {
+            "id": 16,
+            "label": "RETURN: return 0;",
+            "edges": []
+          },
+          {
+            "id": 17,
+            "label": "EXIT",
+            "edges": []
+          }
+        ],
+        "node_count": 18,
+        "edge_count": 16,
+        "branch_count": 0,
+        "statement_count": 16,
+        "cyclomatic": 0,
+        "mcdc_required": false
+      },
+      "statement_coverage": {
+        "total_statements": 16,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "statements": [
+          {
+            "line": 2,
+            "code": "CanMessageProcessor processor;",
+            "covered": false
+          },
+          {
+            "line": 4,
+            "code": "std::cout << \"--- Initializing Automotive CAN ECU Processor ---\" << std::endl;",
+            "covered": false
+          },
+          {
+            "line": 7,
+            "code": "CanFrame engine_frame;",
+            "covered": false
+          },
+          {
+            "line": 8,
+            "code": "engine_frame.id = CanMessageProcessor::ENGINE_STAT_ID;",
+            "covered": false
+          },
+          {
+            "line": 9,
+            "code": "engine_frame.dlc = 2;",
+            "covered": false
+          },
+          {
+            "line": 10,
+            "code": "engine_frame.data = {0x3A, 0x98, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};",
+            "covered": false
+          },
+          {
+            "line": 12,
+            "code": "processor.processIncomingFrame(engine_frame);",
+            "covered": false
+          },
+          {
+            "line": 13,
+            "code": "std::cout << \"Processed Frame 0x1A0 -> Calculated Engine RPM: \" << processor.get",
+            "covered": false
+          },
+          {
+            "line": 16,
+            "code": "CanFrame speed_frame;",
+            "covered": false
+          },
+          {
+            "line": 17,
+            "code": "speed_frame.id = CanMessageProcessor::WHEEL_SPEED_ID;",
+            "covered": false
+          },
+          {
+            "line": 18,
+            "code": "speed_frame.dlc = 2;",
+            "covered": false
+          },
+          {
+            "line": 19,
+            "code": "speed_frame.data = {0x50, 0x54, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};",
+            "covered": false
+          },
+          {
+            "line": 21,
+            "code": "processor.processIncomingFrame(speed_frame);",
+            "covered": false
+          },
+          {
+            "line": 22,
+            "code": "std::cout << \"Processed Frame 0x242 -> Averaged Vehicle Speed: \" << processor.ge",
+            "covered": false
+          },
+          {
+            "line": 23,
+            "code": "std::cout << \"Diagnostic ECU Fault Status Code: \" << static_cast<int>(processor.",
+            "covered": false
+          },
+          {
+            "line": 25,
+            "code": "return 0;",
+            "covered": false
+          }
+        ],
+        "note": "Static estimate \u2014 connect gcov for live coverage"
+      },
+      "branch_coverage": {
+        "branch_pairs": [],
+        "total_branches": 0,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "mcdc_required": false,
+        "note": "Connect gcov/llvm-cov for live branch coverage"
+      },
+      "mcdc": null,
+      "ep_classes": 2,
+      "bva_points": 3,
+      "branch_pairs": 0,
+      "stt_tests": 7
+    }
+  ]
+}

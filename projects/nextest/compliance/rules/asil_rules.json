@@ -1,0 +1,34 @@
+[
+  {
+    "keyword": "ecall",
+    "asil": "D"
+  },
+  {
+    "keyword": "airbag",
+    "asil": "D"
+  },
+  {
+    "keyword": "crash",
+    "asil": "D"
+  },
+  {
+    "keyword": "brake",
+    "asil": "D"
+  },
+  {
+    "keyword": "speed",
+    "asil": "C"
+  },
+  {
+    "keyword": "gnss",
+    "asil": "B"
+  },
+  {
+    "keyword": "routing",
+    "asil": "B"
+  },
+  {
+    "keyword": "diagnostic",
+    "asil": "B"
+  }
+]

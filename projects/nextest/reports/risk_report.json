@@ -1,0 +1,244 @@
+{
+  "summary": {
+    "total_risks": 10,
+    "critical": 2
+  },
+  "metrics": {
+    "total": 10,
+    "by_level": {
+      "LOW": 0,
+      "MEDIUM": 5,
+      "HIGH": 3,
+      "CRITICAL": 2
+    },
+    "by_category": {
+      "project": 5,
+      "product": 5
+    },
+    "open_high_critical": 5,
+    "critical": 2,
+    "heatmap": [
+      {
+        "likelihood": 4,
+        "impact": 4,
+        "count": 1,
+        "refs": [
+          "NX-RISK-20260520-009"
+        ]
+      },
+      {
+        "likelihood": 3,
+        "impact": 5,
+        "count": 1,
+        "refs": [
+          "NX-RISK-20260520-006"
+        ]
+      },
+      {
+        "likelihood": 3,
+        "impact": 4,
+        "count": 1,
+        "refs": [
+          "NX-RISK-20260520-008"
+        ]
+      },
+      {
+        "likelihood": 2,
+        "impact": 5,
+        "count": 2,
+        "refs": [
+          "NX-RISK-20260520-005",
+          "NX-RISK-20260520-007"
+        ]
+      },
+      {
+        "likelihood": 3,
+        "impact": 3,
+        "count": 2,
+        "refs": [
+          "NX-RISK-20260520-001",
+          "NX-RISK-20260520-010"
+        ]
+      },
+      {
+        "likelihood": 2,
+        "impact": 4,
+        "count": 1,
+        "refs": [
+          "NX-RISK-20260520-003"
+        ]
+      },
+      {
+        "likelihood": 4,
+        "impact": 2,
+        "count": 1,
+        "refs": [
+          "NX-RISK-20260520-004"
+        ]
+      },
+      {
+        "likelihood": 3,
+        "impact": 2,
+        "count": 1,
+        "refs": [
+          "NX-RISK-20260520-002"
+        ]
+      }
+    ]
+  },
+  "heatmap": [
+    {
+      "likelihood": 4,
+      "impact": 4,
+      "count": 1,
+      "refs": [
+        "NX-RISK-20260520-009"
+      ]
+    },
+    {
+      "likelihood": 3,
+      "impact": 5,
+      "count": 1,
+      "refs": [
+        "NX-RISK-20260520-006"
+      ]
+    },
+    {
+      "likelihood": 3,
+      "impact": 4,
+      "count": 1,
+      "refs": [
+        "NX-RISK-20260520-008"
+      ]
+    },
+    {
+      "likelihood": 2,
+      "impact": 5,
+      "count": 2,
+      "refs": [
+        "NX-RISK-20260520-005",
+        "NX-RISK-20260520-007"
+      ]
+    },
+    {
+      "likelihood": 3,
+      "impact": 3,
+      "count": 2,
+      "refs": [
+        "NX-RISK-20260520-001",
+        "NX-RISK-20260520-010"
+      ]
+    },
+    {
+      "likelihood": 2,
+      "impact": 4,
+      "count": 1,
+      "refs": [
+        "NX-RISK-20260520-003"
+      ]
+    },
+    {
+      "likelihood": 4,
+      "impact": 2,
+      "count": 1,
+      "refs": [
+        "NX-RISK-20260520-004"
+      ]
+    },
+    {
+      "likelihood": 3,
+      "impact": 2,
+      "count": 1,
+      "refs": [
+        "NX-RISK-20260520-002"
+      ]
+    }
+  ],
+  "report_card": {
+    "report_type": "Risk Summary (ISO 31000)",
+    "date": "2026-11-02",
+    "total_risks": 10,
+    "critical": 2,
+    "open_high_critical": 5,
+    "by_level": {
+      "LOW": 0,
+      "MEDIUM": 5,
+      "HIGH": 3,
+      "CRITICAL": 2
+    },
+    "by_category": {
+      "project": 5,
+      "product": 5
+    },
+    "gate_pass": false,
+    "gate_note": "2 CRITICAL risk(s) \u2014 escalate",
+    "heatmap": [
+      {
+        "likelihood": 4,
+        "impact": 4,
+        "count": 1,
+        "refs": [
+          "NX-RISK-20260520-009"
+        ]
+      },
+      {
+        "likelihood": 3,
+        "impact": 5,
+        "count": 1,
+        "refs": [
+          "NX-RISK-20260520-006"
+        ]
+      },
+      {
+        "likelihood": 3,
+        "impact": 4,
+        "count": 1,
+        "refs": [
+          "NX-RISK-20260520-008"
+        ]
+      },
+      {
+        "likelihood": 2,
+        "impact": 5,
+        "count": 2,
+        "refs": [
+          "NX-RISK-20260520-005",
+          "NX-RISK-20260520-007"
+        ]
+      },
+      {
+        "likelihood": 3,
+        "impact": 3,
+        "count": 2,
+        "refs": [
+          "NX-RISK-20260520-001",
+          "NX-RISK-20260520-010"
+        ]
+      },
+      {
+        "likelihood": 2,
+        "impact": 4,
+        "count": 1,
+        "refs": [
+          "NX-RISK-20260520-003"
+        ]
+      },
+      {
+        "likelihood": 4,
+        "impact": 2,
+        "count": 1,
+        "refs": [
+          "NX-RISK-20260520-004"
+        ]
+      },
+      {
+        "likelihood": 3,
+        "impact": 2,
+        "count": 1,
+        "refs": [
+          "NX-RISK-20260520-002"
+        ]
+      }
+    ]
+  }
+}

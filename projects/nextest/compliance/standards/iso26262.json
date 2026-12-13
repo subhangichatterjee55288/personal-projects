@@ -1,0 +1,32 @@
+[
+  {
+    "id": "ISO26262-6-UT",
+    "title": "Unit Testing",
+    "weight": 5,
+    "evidence": ["generated_tests"]
+  },
+  {
+    "id": "ISO26262-6-COVERAGE",
+    "title": "Structural Coverage",
+    "weight": 5,
+    "evidence": ["coverage_report"]
+  },
+  {
+    "id": "ISO26262-8-RISK",
+    "title": "Risk Analysis",
+    "weight": 4,
+    "evidence": ["risk_report"]
+  },
+  {
+    "id": "ISO26262-8-CONFIG",
+    "title": "Configuration Management",
+    "weight": 3,
+    "evidence": ["version_control"]
+  },
+  {
+    "id": "ISO26262-6-REVIEW",
+    "title": "Code Review Evidence",
+    "weight": 3,
+    "evidence": ["review_report"]
+  }
+]

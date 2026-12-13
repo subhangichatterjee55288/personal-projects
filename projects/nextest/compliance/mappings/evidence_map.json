@@ -1,0 +1,7 @@
+{
+  "coverage_report": "reports/coverage_report.json",
+  "risk_report": "reports/risk_report.json",
+  "checklist_report": "reports/checklists/checklist_report.json",
+  "stories_report": "reports/stories/stories_report.json",
+  "generation_report": "generated/generation_report.json"
+}

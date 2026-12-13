@@ -1,0 +1,22 @@
+[
+  {
+    "rule_id": "CERT-EXP34",
+    "name": "Null Pointer Dereference",
+    "severity": "HIGH"
+  },
+  {
+    "rule_id": "CERT-STR31",
+    "name": "Unsafe String Copy",
+    "severity": "HIGH"
+  },
+  {
+    "rule_id": "CERT-INT32",
+    "name": "Integer Overflow",
+    "severity": "MEDIUM"
+  },
+  {
+    "rule_id": "CERT-MEM35",
+    "name": "Memory Allocation Check",
+    "severity": "HIGH"
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "timestamp": "2026-08-05 01:24:45",
+  "files": 1,
+  "total_tests": 10,
+  "assert_count": 25,
+  "boundary_tests": 3,
+  "fault_tests": 5,
+  "estimated_branch_coverage": 18.5,
+  "compile_results": [
+    {
+      "file": "CanMessageProcessor_generated_tests.cpp",
+      "ok": null,
+      "errors": []
+    }
+  ],
+  "coverage_gaps": [],
+  "pyramid": {
+    "unit": 10,
+    "integration": 0,
+    "system": 0,
+    "acceptance": 0
+  },
+  "per_file": [
+    {
+      "test_file": "runs\\CanMessageProcessor\\generated\\CanMessageProcessor_generated_tests.cpp",
+      "total_tests": 10,
+      "assert_count": 25,
+      "asserts_per_test": 2.5,
+      "suite_count": 2,
+      "nominal_tests": 1,
+      "boundary_tests": 3,
+      "fault_tests": 5,
+      "regression_tests": 0,
+      "estimated_branch_coverage": 18.5,
+      "coverage_gaps": [],
+      "pyramid": {
+        "unit": 10,
+        "integration": 0,
+        "system": 0,
+        "acceptance": 0
+      },
+      "suites": {
+        "getFaultStatus": 5,
+        "Main": 5
+      },
+      "compile": {
+        "ok": null,
+        "errors": [],
+        "warnings": [
+          "g++ not found \u2014 compile check skipped"
+        ],
+        "compiler": null
+      }
+    }
+  ],
+  "compile_pass_rate": null
+}

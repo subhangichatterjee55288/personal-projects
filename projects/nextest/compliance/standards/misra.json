@@ -1,0 +1,32 @@
+[
+  {
+    "rule_id": "MISRA-001",
+    "name": "Magic Numbers",
+    "severity": "MEDIUM"
+  },
+  {
+    "rule_id": "MISRA-002",
+    "name": "Function Too Long",
+    "severity": "MEDIUM"
+  },
+  {
+    "rule_id": "MISRA-003",
+    "name": "Deep Nesting",
+    "severity": "HIGH"
+  },
+  {
+    "rule_id": "MISRA-004",
+    "name": "Too Many Parameters",
+    "severity": "MEDIUM"
+  },
+  {
+    "rule_id": "MISRA-005",
+    "name": "Goto Usage",
+    "severity": "HIGH"
+  },
+  {
+    "rule_id": "MISRA-006",
+    "name": "Recursion",
+    "severity": "HIGH"
+  }
+]

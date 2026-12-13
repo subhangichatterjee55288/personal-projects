@@ -1,0 +1,31 @@
+[
+  {
+    "from": "FN_interactive_mode",
+    "to": "ASIL_D",
+    "relation": "classified_as"
+  },
+
+  {
+    "from": "FN_interactive_mode",
+    "to": "MISRA_001",
+    "relation": "violates"
+  },
+
+  {
+    "from": "MISRA_001",
+    "to": "ISO26262",
+    "relation": "supports"
+  },
+
+  {
+    "from": "CoverageReport",
+    "to": "ISO26262",
+    "relation": "provides_evidence"
+  },
+
+  {
+    "from": "CoverageReport",
+    "to": "ASPICE",
+    "relation": "provides_evidence"
+  }
+]

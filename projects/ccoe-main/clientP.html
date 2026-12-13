@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/style_client.css">
+    <title>CreaBoost</title>
+</head>
+<body>
+    <div class="container">
+        <!-- Logo Section -->
+        <div class="logo">
+            <img src="creaImage.jpg" alt="Creaboost Logo" class="logo">
+        </div>
+
+        <h1>CreaBoost</h1>
+
+        <!-- Client Participation Section -->
+        <div class="section-box">
+            <h2>Client Participation</h2>
+
+            <form id="clientForm">
+                <label for="clientId">Client ID (User Address):</label>
+                <input type="text" id="clientId" placeholder="Enter Client ID (User Address)" required><br><br>
+
+                <label for="adCategory">Select Ad Category:</label>
+                <select id="adCategory" name="adCategory">
+                    <option value="fashion">Fashion</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="home_goods">Home Goods</option>
+                    <option value="sports_fitness">Sports & Fitness</option>
+                    <option value="entertainment">Entertainment</option>
+                    <option value="travel">Travel</option>
+                    <option value="health_beauty">Health & Beauty</option>
+                </select><br><br>
+
+                <label for="platform">Select a platform:</label>
+                <select id="platform" name="platform" required>
+                    <option value="">-- Choose Platform --</option>
+                    <option value="youtube">YouTube</option>
+                    <option value="facebook">Facebook</option>
+                    <option value="linkedin">LinkedIn</option>
+                </select><br><br>
+
+                <input type="url" id="platformUrl" placeholder="Enter URL" required><br><br>
+                <input type="number" id="views" placeholder="Number of Views" min="0" step="1" required><br><br>
+                <input type="number" id="likes" placeholder="Number of Likes" min="0" step="1" required><br><br>
+                <input type="number" id="shares" placeholder="Number of Shares" min="0" step="1" required><br><br>
+
+                <button id="submitBtn" type="button">Submit Model</button>
+            </form>
+
+            <div id="submissionCount">Submissions: 0</div>
+            <div id="aggregationCount">Aggregations: 0</div>
+
+            <p id="errorMessage" style="color: red; display: none;">Invalid URL! Please enter a valid YouTube, Facebook, or LinkedIn URL.</p>
+            <div id="message"></div>
+        </div>
+
+        <!-- Update Preferences Section -->
+        <div class="section-box">
+            <h2>Update Ad Preferences</h2>
+            <p>This will take time. Wait till you get the transaction hash.</p>
+            <form id="preferenceForm">
+                <label for="privateKey">Private Key:</label>
+                <input type="password" id="privateKey" placeholder="Enter Private Key" required><br><br>
+                <button type="button" id="updatePreferenceBtn" onclick="submitPreference()" disabled>Update Preference</button>
+            </form>
+        </div>
+
+        <!-- Get Preferences Section -->
+        <div class="section-box">
+            <h2>Get User Preferences</h2>
+            <form id="preferencesForm">
+                <button type="button" id="getPreferencesBtn" onclick="getUserPreferences()" disabled>Get Preferences</button>
+            </form>
+            <p id="preferencesResult"></p>
+        </div>
+
+        <!-- Get Rewards Section -->
+        <div class="section-box">
+            <h2>Get User Rewards</h2>
+            <form id="rewardsForm">
+                <button type="button" id="getRewardsBtn" onclick="getUserRewards()" disabled>Get Rewards</button>
+            </form>
+            <p id="rewardsResult"></p>
+        </div>
+
+        <!-- Logout Button -->
+        <div class="button-container">
+            <button class="logoutButton" id="logoutButton">Logout</button>
+        </div>
+
+        <footer>
+            <p>Copyright © 2025 CreaBoost. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Pop-up Modal -->
+    <div id="popupModal">
+        <div class="popup-content">
+            <p id="popupMessage">Your message here.</p>
+            <button onclick="closePopup()">Close</button>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="spinner"></div>
+
+    <div id="submissionPopup" class="popup-msg">Submission count updated!</div>
+    <div id="aggregationPopup" class="popup-msg">Aggregation count updated!</div>
+
+    <script src="scripts/main.js"></script>
+    <script>
+        const logoutButton = document.getElementById('logoutButton');
+        if (logoutButton) {
+            logoutButton.addEventListener('click', async () => {
+                try {
+                    const response = await fetch('/logout', { method: 'POST' });
+                    const data = await response.json();
+                    if (data.success) {
+                        alert('You have logged out!');
+                        window.location.href = '/login';
+                    } else {
+                        alert(data.error || 'Logout failed.');
+                    }
+                } catch (error) {
+                    console.error('Error during logout:', error);
+                    alert('An error occurred during logout.');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

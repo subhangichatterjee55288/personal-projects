@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Update Subscription</title>
+  <link rel="stylesheet" href="update.css">
+</head>
+<body>
+  <div class="container-wrapper">
+    <div class="container">
+      <img src="/assets_sounds/icons8-subscription-100.png" class="form-icon" alt="Subscription Icon">
+      <h2>Update User Subscription</h2>
+      <form id="subscription-form" method="POST" action="{{ url_for('update_subscription') }}">
+        <div class="form-group">
+          <label for="email">User Email:</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email..." required>
+        </div>
+
+        <div class="form-group">
+          <label for="has_subscription">Has Subscription:</label>
+          <select name="has_subscription" id="has_subscription">
+            <option value="True">Yes</option>
+            <option value="False">No</option>
+          </select>
+        </div>
+
+        <button type="submit" id="submit-button">Update Subscription</button>
+      </form>
+    </div>
+  </div>
+  <script src="scripts/main.js"></script>
+</body>
+</html>

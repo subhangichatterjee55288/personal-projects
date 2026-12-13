@@ -1,0 +1,98 @@
+/* General styles */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #27548A, #183B4E);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    color: #F5EEDC;
+  }
+  
+  /* Glassmorphism Container */
+  .container.glass {
+    background: rgba(245, 238, 220, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 0 20px rgba(221, 168, 83, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+    width: 90%;
+    max-width: 450px;
+  }
+  
+  h2 {
+    margin-bottom: 20px;
+    color: #DDA853;
+    font-size: 28px;
+    text-shadow: 0 0 10px rgba(221, 168, 83, 0.6);
+  }
+  
+  label {
+    display: block;
+    margin: 15px 0 5px;
+    font-weight: 500;
+    color: #F5EEDC;
+  }
+  
+  input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #DDA853;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #F5EEDC;
+    font-size: 16px;
+    margin-bottom: 20px;
+    transition: border-color 0.3s ease;
+  }
+  
+  input[type="text"]:focus {
+    border-color: #F5EEDC;
+    outline: none;
+  }
+  
+  /* Button styles */
+  button {
+    background-color: #DDA853;
+    color: #183B4E;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(221, 168, 83, 0.8);
+  }
+  
+  /* Error Message */
+  .error {
+    margin-top: 20px;
+    color: #ff4d4d;
+    font-weight: bold;
+    animation: shake 0.4s ease-in-out;
+  }
+  
+  /* Info Paragraph */
+  .info {
+    color: #F5EEDC;
+    margin-bottom: 20px;
+  }
+  
+  /* Animation */
+  @keyframes shake {
+    0% { transform: translateX(-4px); }
+    25% { transform: translateX(4px); }
+    50% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+    100% { transform: translateX(0); }
+  }
+  

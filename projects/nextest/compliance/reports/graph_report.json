@@ -1,0 +1,230 @@
+{
+  "summary": {
+    "compliance_score": 87,
+    "functions_analysed": 12,
+    "misra_count": 3,
+    "cert_count": 0
+  },
+  "complexity": [
+    {
+      "function": "printf",
+      "cyclomatic": 1
+    },
+    {
+      "function": "test_platform_init",
+      "cyclomatic": 2
+    },
+    {
+      "function": "test_modem_init",
+      "cyclomatic": 2
+    },
+    {
+      "function": "test_modem_get_info",
+      "cyclomatic": 3
+    },
+    {
+      "function": "test_modem_get_sim_info",
+      "cyclomatic": 3
+    },
+    {
+      "function": "test_modem_get_signal",
+      "cyclomatic": 3
+    },
+    {
+      "function": "test_modem_get_network_info",
+      "cyclomatic": 3
+    },
+    {
+      "function": "test_modem_data_session",
+      "cyclomatic": 6
+    },
+    {
+      "function": "test_modem_send_at",
+      "cyclomatic": 2
+    },
+    {
+      "function": "test_modem_deinit",
+      "cyclomatic": 2
+    },
+    {
+      "function": "test_platform_deinit",
+      "cyclomatic": 2
+    },
+    {
+      "function": "main",
+      "cyclomatic": 3
+    }
+  ],
+  "asil": [
+    {
+      "function": "printf",
+      "asil": "A"
+    },
+    {
+      "function": "test_platform_init",
+      "asil": "A"
+    },
+    {
+      "function": "test_modem_init",
+      "asil": "A"
+    },
+    {
+      "function": "test_modem_get_info",
+      "asil": "A"
+    },
+    {
+      "function": "test_modem_get_sim_info",
+      "asil": "A"
+    },
+    {
+      "function": "test_modem_get_signal",
+      "asil": "A"
+    },
+    {
+      "function": "test_modem_get_network_info",
+      "asil": "A"
+    },
+    {
+      "function": "test_modem_data_session",
+      "asil": "A"
+    },
+    {
+      "function": "test_modem_send_at",
+      "asil": "A"
+    },
+    {
+      "function": "test_modem_deinit",
+      "asil": "A"
+    },
+    {
+      "function": "test_platform_deinit",
+      "asil": "A"
+    },
+    {
+      "function": "main",
+      "asil": "A"
+    }
+  ],
+  "misra": [
+    {
+      "function": "printf",
+      "violations": []
+    },
+    {
+      "function": "test_platform_init",
+      "violations": []
+    },
+    {
+      "function": "test_modem_init",
+      "violations": []
+    },
+    {
+      "function": "test_modem_get_info",
+      "violations": [
+        "MISRA_M01"
+      ]
+    },
+    {
+      "function": "test_modem_get_sim_info",
+      "violations": []
+    },
+    {
+      "function": "test_modem_get_signal",
+      "violations": []
+    },
+    {
+      "function": "test_modem_get_network_info",
+      "violations": []
+    },
+    {
+      "function": "test_modem_data_session",
+      "violations": []
+    },
+    {
+      "function": "test_modem_send_at",
+      "violations": [
+        "MISRA_M01"
+      ]
+    },
+    {
+      "function": "test_modem_deinit",
+      "violations": []
+    },
+    {
+      "function": "test_platform_deinit",
+      "violations": []
+    },
+    {
+      "function": "main",
+      "violations": [
+        "MISRA_M01"
+      ]
+    }
+  ],
+  "cert": [
+    {
+      "function": "printf",
+      "violations": []
+    },
+    {
+      "function": "test_platform_init",
+      "violations": []
+    },
+    {
+      "function": "test_modem_init",
+      "violations": []
+    },
+    {
+      "function": "test_modem_get_info",
+      "violations": []
+    },
+    {
+      "function": "test_modem_get_sim_info",
+      "violations": []
+    },
+    {
+      "function": "test_modem_get_signal",
+      "violations": []
+    },
+    {
+      "function": "test_modem_get_network_info",
+      "violations": []
+    },
+    {
+      "function": "test_modem_data_session",
+      "violations": []
+    },
+    {
+      "function": "test_modem_send_at",
+      "violations": []
+    },
+    {
+      "function": "test_modem_deinit",
+      "violations": []
+    },
+    {
+      "function": "test_platform_deinit",
+      "violations": []
+    },
+    {
+      "function": "main",
+      "violations": []
+    }
+  ],
+  "iso26262": [
+    {
+      "control": "ISO26262-6-UT",
+      "status": "PASS"
+    },
+    {
+      "control": "ISO26262-6-COVERAGE",
+      "status": "PASS"
+    }
+  ],
+  "aspice": [
+    {
+      "process": "SWE.4",
+      "status": "PASS"
+    }
+  ]
+}

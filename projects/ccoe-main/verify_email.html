@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Email Verification</title>
+  <link rel="stylesheet" href="styles/verify_email.css" />
+</head>
+<body>
+  <div class="container glass">
+    <h2>Email Verification</h2>
+    <p class="info">A verification code has been sent to your email: <strong>{{ email }}</strong></p>
+
+    <form action="{{ url_for('verify_email', email=email) }}" method="POST">
+      <input type="hidden" name="email" value="{{ email }}" />
+      <label for="code">Enter the verification code:</label>
+      <input type="text" id="code" name="code" placeholder="Enter code" required />
+      <button type="submit">Verify Email</button>
+    </form>
+
+    <div id="error-message" style="display:none;" class="error">
+      <p>Invalid verification code. Please try again.</p>
+    </div>
+  </div>
+</body>
+</html>

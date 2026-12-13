@@ -1,0 +1,22 @@
+[
+  {
+    "rule": "MISRA-001",
+    "problem": "Magic Number",
+    "fix": "Replace literal with constexpr or constant"
+  },
+  {
+    "rule": "MISRA-003",
+    "problem": "Deep Nesting",
+    "fix": "Use guard clauses and early returns"
+  },
+  {
+    "rule": "CERT-STR31",
+    "problem": "Unsafe String Handling",
+    "fix": "Use snprintf or strncpy"
+  },
+  {
+    "rule": "CERT-EXP34",
+    "problem": "Null Pointer Risk",
+    "fix": "Add nullptr checks before dereference"
+  }
+]

@@ -1,0 +1,1704 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NexTest v4 — Automotive Test Dashboard</title>
+<style>
+  :root {
+    --bg:       #0d1117;
+    --surface:  #161b22;
+    --surface2: #21262d;
+    --border:   #30363d;
+    --accent:   #58a6ff;
+    --green:    #3fb950;
+    --yellow:   #d29922;
+    --red:      #f85149;
+    --orange:   #e06c00;
+    --text:     #c9d1d9;
+    --muted:    #8b949e;
+    --radius:   8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 14px; }
+
+  /* ── Header ── */
+  header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; align-items: center; gap: 16px; }
+  header h1 { font-size: 18px; font-weight: 700; color: var(--accent); }
+  header .badge { background: var(--surface2); border: 1px solid var(--border); border-radius: 20px; padding: 3px 10px; font-size: 11px; color: var(--muted); }
+  #file-controls { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  #file-controls input[type=file] { display: none; }
+  .btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+  .btn:hover { background: var(--border); }
+  .btn.primary { background: var(--accent); color: #000; border-color: var(--accent); }
+  .btn.primary:hover { opacity: .85; }
+
+  /* ── Tab Bar ── */
+  nav { background: var(--surface); border-bottom: 1px solid var(--border); display: flex; overflow-x: auto; gap: 2px; padding: 0 12px; }
+  nav button { background: none; border: none; border-bottom: 2px solid transparent; color: var(--muted); padding: 10px 14px; cursor: pointer; font-size: 13px; white-space: nowrap; transition: all .15s; }
+  nav button:hover { color: var(--text); }
+  nav button.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ── Layout ── */
+  main { padding: 20px 24px; max-width: 1400px; margin: 0 auto; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 16px; }
+
+  /* ── Cards ── */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+  .card h3 { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+  .card .big { font-size: 32px; font-weight: 700; line-height: 1; }
+  .card .sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .card-full { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
+  .card-full h2 { font-size: 14px; font-weight: 600; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+
+  /* ── Tables ── */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: var(--surface2); color: var(--muted); font-weight: 600; text-align: left; padding: 8px 10px; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+  td { padding: 8px 10px; border-top: 1px solid var(--border); vertical-align: top; }
+  tr:hover td { background: var(--surface2); }
+
+  /* ── Severity Badges ── */
+  .sev { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+  .sev-CRITICAL { background: #3d1515; color: var(--red); }
+  .sev-MAJOR    { background: #3d2500; color: var(--orange); }
+  .sev-MODERATE { background: #3d3400; color: var(--yellow); }
+  .sev-MINOR    { background: #1a2a1a; color: var(--green); }
+  .asil-D { color: var(--red); font-weight: 700; }
+  .asil-C { color: var(--orange); font-weight: 700; }
+  .asil-B { color: var(--yellow); font-weight: 700; }
+  .asil-A { color: var(--green); }
+
+  /* ── Progress / Bar ── */
+  .bar-wrap { background: var(--surface2); border-radius: 4px; height: 10px; overflow: hidden; }
+  .bar-fill  { height: 100%; border-radius: 4px; transition: width .4s; }
+  .green { background: var(--green); }
+  .yellow { background: var(--yellow); }
+  .red    { background: var(--red); }
+  .blue   { background: var(--accent); }
+
+  /* ── Risk Matrix ── */
+  #risk-matrix { display: grid; grid-template-columns: 30px repeat(5,1fr); grid-template-rows: repeat(5,1fr) 30px; gap: 3px; width: 340px; height: 340px; }
+  .rm-cell { border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; cursor: pointer; transition: opacity .15s; }
+  .rm-cell:hover { opacity: .75; }
+  .rm-1 { background:#1a3a1a; color:var(--green); }
+  .rm-2 { background:#2a3a00; color:var(--yellow); }
+  .rm-3 { background:#3a2500; color:var(--orange); }
+  .rm-4 { background:#3a1515; color:var(--red); }
+  .rm-label { display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:10px; }
+
+  /* ── Gherkin ── */
+  .gherkin { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; font-family: 'Consolas','Courier New',monospace; font-size: 12px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; max-height: 320px; overflow-y: auto; }
+  .g-tag    { color: #7ee787; }
+  .g-kw     { color: var(--accent); font-weight: 700; }
+  .g-step   { color: var(--text); }
+  .g-comment{ color: var(--muted); font-style: italic; }
+  .g-table  { color: var(--yellow); }
+
+  /* ── Burndown ── */
+  svg text { fill: var(--muted); font-family: inherit; }
+
+  /* ── Checklist ── */
+  .chk-item { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--border); }
+  .chk-item:first-child { border-top: none; }
+  .chk-box { width: 18px; height: 18px; border: 2px solid var(--border); border-radius: 4px; flex-shrink: 0; cursor: pointer; margin-top: 1px; display: flex; align-items: center; justify-content: center; }
+  .chk-box.done { background: var(--green); border-color: var(--green); }
+  .chk-box.done::after { content: '✓'; color: #000; font-size: 12px; font-weight: 700; }
+
+  /* ── Defect form ── */
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .form-row label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+  .form-row input, .form-row select, .form-row textarea {
+    background: var(--surface2); border: 1px solid var(--border); color: var(--text);
+    padding: 6px 10px; border-radius: 6px; font-size: 13px; outline: none;
+  }
+  .form-row input:focus, .form-row select:focus { border-color: var(--accent); }
+
+  /* ── Toast ── */
+  #toast { position: fixed; bottom: 24px; right: 24px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 18px; font-size: 13px; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  #toast.show { opacity: 1; }
+
+  /* ── Loading ── */
+  #loading { position: fixed; inset: 0; background: var(--bg); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; z-index: 999; }
+  #loading .spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .tag { display: inline-block; background: var(--surface2); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; font-size: 11px; color: var(--muted); margin: 1px; }
+  .tag.doip { color: var(--accent); border-color: var(--accent); }
+  .tag.asil_c, .tag.asil_d { color: var(--red); border-color: var(--red); }
+  .tag.smoke { color: var(--green); border-color: var(--green); }
+
+  .section-hdr { font-size: 13px; font-weight: 600; color: var(--muted); margin: 20px 0 10px; text-transform: uppercase; letter-spacing: .06em; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+  .pill-blue { background: #162032; color: var(--accent); }
+  .pill-green { background: #1a2e1a; color: var(--green); }
+  .pill-red { background: #2e1a1a; color: var(--red); }
+  .pill-yellow { background: #2e2a1a; color: var(--yellow); }
+</style>
+</head>
+<body>
+
+<div id="loading">
+  <div class="spinner"></div>
+  <span style="color:var(--muted)">Loading NexTest Dashboard…</span>
+</div>
+
+<header>
+  <h1>⚡ NexTest v4</h1>
+  <span class="badge">DoIP · AUTOSAR · ISO 26262</span>
+  <span class="badge" id="hdr-source">Loading live data…</span>
+  <div id="file-controls">
+    <label class="btn" for="json-upload">📂 Load Reports</label>
+    <input type="file" id="json-upload" multiple accept=".json,.html"/>
+    <button class="btn primary" onclick="exportSummary()">⬇ Export Summary</button>
+  </div>
+</header>
+
+<nav id="tab-bar">
+  <button class="active" data-tab="overview">Overview</button>
+  <button data-tab="techniques">Techniques</button>
+  <button data-tab="coverage">Coverage</button>
+  <button data-tab="risk">Risk Register</button>
+  <button data-tab="monitor">Monitor</button>
+  <button data-tab="plan">Sprint Plan</button>
+  <button data-tab="checklist">Checklist</button>
+  <button data-tab="stories">Stories</button>
+  <button data-tab="defects">Defects</button>
+   <button data-tab="compliance">Compliance</button>
+<!-- INTEGRATION_TAB_START --><button data-tab="integration">Integration Helper</button><!-- INTEGRATION_TAB_END -->
+
+</nav>
+
+<main>
+
+<!-- ══════════════════════════════════ OVERVIEW ══════════════════════════════ -->
+<div class="tab-panel active" id="tab-overview">
+  <div class="grid-4">
+    <div class="card"><h3>Functions</h3><div class="big" id="ov-fns">—</div><div class="sub">Extracted from source</div></div>
+    <div class="card"><h3>Test Cases</h3><div class="big" id="ov-tests">—</div><div class="sub">Generated (all techniques)</div></div>
+    <div class="card"><h3>Critical Items</h3><div class="big" style="color:var(--red)" id="ov-critical">—</div><div class="sub">Checklist + risk combined</div></div>
+    <div class="card"><h3>Story Points</h3><div class="big" style="color:var(--accent)" id="ov-pts">—</div><div class="sub">Sprint backlog total</div></div>
+  </div>
+  <div class="card-full" id="cur-exec-card" style="display:none">
+    <h2>Current Execution <span style="font-weight:400;color:var(--muted);font-size:11px" id="ce-timestamp"></span></h2>
+    <table>
+      <tbody>
+        <tr><td>File</td><td id="ce-file">—</td></tr>
+        <tr><td>Functions</td><td id="ce-functions">—</td></tr>
+        <tr><td>Exact Hits</td><td id="ce-exact">—</td></tr>
+        <tr><td>Pattern Hits</td><td id="ce-pattern">—</td></tr>
+        <tr><td>LLM Calls</td><td id="ce-llm">—</td></tr>
+        <tr><td>Failed</td><td id="ce-failed">—</td></tr>
+        <tr><td>Hit Rate</td><td id="ce-hitrate">—</td></tr>
+        <tr><td>Time Saved</td><td id="ce-timesaved">—</td></tr>
+        <tr><td>DB Entries</td><td id="ce-db">—</td></tr>
+        <tr><td>FAISS Vectors</td><td id="ce-faiss">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid-2">
+    <div class="card-full">
+      <h2>Module Status</h2>
+      <table>
+        <thead><tr><th>Module</th><th>Status</th><th>Key Metric</th></tr></thead>
+        <tbody id="ov-modules"></tbody>
+      </table>
+    </div>
+    <div class="card-full">
+      <h2>ASIL Distribution</h2>
+      <div id="ov-asil-bars"></div>
+    </div>
+  </div>
+  <div class="card-full">
+    <h2>Top Risk Functions</h2>
+    <table>
+      <thead><tr><th>Function</th><th>ASIL</th><th>Complexity</th><th>Risk Score</th><th>Priority</th></tr></thead>
+      <tbody id="ov-top-risk"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ TECHNIQUES ════════════════════════════════ -->
+<div class="tab-panel" id="tab-techniques">
+  <div class="grid-4">
+    <div class="card"><h3>Total Tests</h3><div class="big" id="tq-total">—</div></div>
+    <div class="card"><h3>EP Tests</h3><div class="big" id="tq-ep">—</div><div class="sub">Equivalence Partitioning</div></div>
+    <div class="card"><h3>BVA Tests</h3><div class="big" id="tq-bva">—</div><div class="sub">Boundary Value Analysis</div></div>
+    <div class="card"><h3>Decision Table</h3><div class="big" id="tq-dt">—</div><div class="sub">Rules generated</div></div>
+  </div>
+  <div class="card-full">
+    <h2>Function Technique Matrix</h2>
+    <table>
+      <thead><tr><th>Function</th><th>ASIL</th><th>EP</th><th>BVA</th><th>Decision</th><th>State Trans.</th><th>Total</th></tr></thead>
+      <tbody id="tq-table"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ COVERAGE ══════════════════════════════════ -->
+<div class="tab-panel" id="tab-coverage">
+  <div class="grid-3">
+    <div class="card">
+      <h3>Statement Coverage</h3>
+      <div class="big" id="cov-stmt">—</div>
+      <div style="margin-top:8px"><div class="bar-wrap"><div class="bar-fill green" id="cov-stmt-bar" style="width:0%"></div></div></div>
+    </div>
+    <div class="card">
+      <h3>Branch Coverage</h3>
+      <div class="big" id="cov-branch">—</div>
+      <div style="margin-top:8px"><div class="bar-wrap"><div class="bar-fill yellow" id="cov-branch-bar" style="width:0%"></div></div></div>
+    </div>
+    <div class="card">
+      <h3>MC/DC Coverage</h3>
+      <div class="big" id="cov-mcdc">—</div>
+      <div style="margin-top:8px"><div class="bar-wrap"><div class="bar-fill blue" id="cov-mcdc-bar" style="width:0%"></div></div></div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card-full">
+      <h2>ISO 26262 Coverage Requirements</h2>
+      <table>
+        <thead><tr><th>ASIL</th><th>Stmt</th><th>Branch</th><th>MC/DC</th><th>Status</th></tr></thead>
+        <tbody id="cov-iso-table"></tbody>
+      </table>
+    </div>
+    <div class="card-full">
+      <h2>Uncovered Functions</h2>
+      <table>
+        <thead><tr><th>Function</th><th>ASIL</th><th>Stmt%</th><th>Branch%</th><th>Gap</th></tr></thead>
+        <tbody id="cov-gaps"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ RISK ══════════════════════════════════════ -->
+<div class="tab-panel" id="tab-risk">
+  <div class="grid-4">
+    <div class="card"><h3>Total Risks</h3><div class="big" id="rk-total">—</div></div>
+    <div class="card"><h3>Critical</h3><div class="big" style="color:var(--red)" id="rk-critical">—</div></div>
+    <div class="card"><h3>High</h3><div class="big" style="color:var(--orange)" id="rk-high">—</div></div>
+    <div class="card"><h3><h3>OPEN HIGH / CRITICAL</h3></h3><div class="big" id="rk-avg">—</div><div class="sub">Likelihood × Impact</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card-full">
+      <h2>Risk Heat Map (Likelihood × Impact)</h2>
+      <div style="display:flex;gap:24px;align-items:flex-start">
+        <div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:6px;text-align:center">← Impact →</div>
+          <div id="risk-matrix"></div>
+          <div style="font-size:10px;color:var(--muted);margin-top:6px;text-align:center">↑ Likelihood ↑</div>
+        </div>
+        <div style="flex:1">
+          <div class="section-hdr">Legend</div>
+          <div style="display:grid;gap:6px">
+            <div><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#3a1515;vertical-align:middle;margin-right:6px"></span>Critical (score ≥ 16)</div>
+            <div><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#3a2500;vertical-align:middle;margin-right:6px"></span>High (score 9–15)</div>
+            <div><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#2a3a00;vertical-align:middle;margin-right:6px"></span>Medium (score 4–8)</div>
+            <div><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#1a3a1a;vertical-align:middle;margin-right:6px"></span>Low (score 1–3)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-full">
+      <h2>Top Risks</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Risk</th><th>Score</th><th>Mitigation</th></tr></thead>
+        <tbody id="rk-table"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ MONITOR ═══════════════════════════════════ -->
+<div class="tab-panel" id="tab-monitor">
+
+  <div class="grid-4">
+
+    <div class="card">
+      <h3>FUNCTIONS PROCESSED</h3>
+      <div class="big" id="mn-planned">—</div>
+      <div class="sub">Functions analysed in current run</div>
+    </div>
+
+    <div class="card">
+      <h3>EXACT HITS</h3>
+      <div class="big" style="color:var(--accent)" id="mn-executed">—</div>
+      <div class="sub">Layer 1 cache retrievals</div>
+    </div>
+
+    <div class="card">
+      <h3>REUSE RATE</h3>
+      <div class="big" style="color:var(--green)" id="mn-pass">—</div>
+      <div class="sub">Knowledge reuse efficiency</div>
+    </div>
+
+    <div class="card">
+      <h3>LLM CALLS</h3>
+      <div class="big" style="color:var(--yellow)" id="mn-density">—</div>
+      <div class="sub">Layer 3 fallback invocations</div>
+    </div>
+
+  </div>
+
+  <div class="grid-2">
+
+    <div class="card-full">
+      <h2>Current Run Summary</h2>
+
+      <table>
+        <tbody>
+          <tr><td>File</td><td id="mn-file">—</td></tr>
+          <tr><td>Functions</td><td id="mn-functions">—</td></tr>
+          <tr><td>Exact Hits</td><td id="mn-exact">—</td></tr>
+          <tr><td>Pattern Hits</td><td id="mn-pattern">—</td></tr>
+          <tr><td>LLM Calls</td><td id="mn-llm">—</td></tr>
+          <tr><td>Hit Rate</td><td id="mn-hitrate">—</td></tr>
+          <tr><td>Time Saved</td><td id="mn-timesaved">—</td></tr>
+          <tr><td>DB Entries</td><td id="mn-db">—</td></tr>
+          <tr><td>FAISS Vectors</td><td id="mn-faiss">—</td></tr>
+        </tbody>
+      </table>
+
+    </div>
+
+    <div class="card-full">
+
+      <h2>Retrieval Performance Metrics</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Value</th>
+            <th>Context</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody id="mn-metrics"></tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════ PLAN ══════════════════════════════════════ -->
+<div class="tab-panel" id="tab-plan">
+  <div class="grid-4">
+    <div class="card"><h3>Sprints Planned</h3><div class="big" id="pl-sprints">—</div></div>
+    <div class="card"><h3>Total Story Pts</h3><div class="big" style="color:var(--accent)" id="pl-pts">—</div></div>
+    <div class="card"><h3>Velocity (est.)</h3><div class="big" id="pl-vel">—</div><div class="sub">pts / sprint</div></div>
+    <div class="card"><h3>Unplanned Risk</h3><div class="big" style="color:var(--yellow)" id="pl-risk-buf">—</div><div class="sub">buffer days</div></div>
+  </div>
+  <div class="card-full">
+    <h2>Sprint Backlog</h2>
+    <table>
+      <thead><tr><th>Sprint</th><th>Functions</th><th>Story Pts</th><th>ASIL Focus</th><th>Capacity %</th></tr></thead>
+      <tbody id="pl-table"></tbody>
+    </table>
+  </div>
+  <div class="card-full">
+    <h2>Estimation Model</h2>
+    <div id="pl-est-bars"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ CHECKLIST ═════════════════════════════════ -->
+<div class="tab-panel" id="tab-checklist">
+  <div class="grid-4">
+    <div class="card"><h3>Checklist Items</h3><div class="big" id="ck-total">—</div></div>
+    <div class="card"><h3>Critical</h3><div class="big" style="color:var(--red)" id="ck-critical">—</div></div>
+    <div class="card"><h3>Error Guesses</h3><div class="big" style="color:var(--yellow)" id="ck-guesses">—</div></div>
+    <div class="card"><h3>Completed</h3><div class="big" style="color:var(--green)" id="ck-done">0</div><div class="sub">of <span id="ck-done-of">—</span></div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card-full">
+      <h2>DoIP Protocol Checklist</h2>
+      <div id="ck-doip-list"></div>
+    </div>
+    <div class="card-full">
+      <h2>AUTOSAR Safety Checklist</h2>
+      <div id="ck-autosar-list"></div>
+    </div>
+  </div>
+  <div class="card-full">
+    <h2>Error Guessing Patterns</h2>
+    <table>
+      <thead><tr><th>ID</th><th>Category</th><th>Pattern</th><th>Test Idea</th></tr></thead>
+      <tbody id="ck-eg-table"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ STORIES ═══════════════════════════════════ -->
+<div class="tab-panel" id="tab-stories">
+  <div class="grid-4">
+    <div class="card"><h3>User Stories</h3><div class="big" id="st-total">—</div></div>
+    <div class="card"><h3>Story Points</h3><div class="big" style="color:var(--accent)" id="st-pts">—</div></div>
+    <div class="card"><h3>Epics</h3><div class="big" id="st-epics">—</div></div>
+    <div class="card"><h3>Features Generated</h3><div class="big" style="color:var(--green)" id="st-features">—</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card-full">
+      <h2>Story Cards</h2>
+      <div id="st-cards"></div>
+    </div>
+    <div class="card-full">
+      <h2>Gherkin Feature Preview</h2>
+      <div style="margin-bottom:8px">
+        <select id="gherkin-select" class="form-row" style="width:100%;padding:6px;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:6px;font-size:13px"></select>
+      </div>
+      <div class="gherkin" id="gherkin-preview">Select a function above to preview its .feature file</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ DEFECTS ═══════════════════════════════════ -->
+
+<!-- ══════════════════════════════ INTEGRATION HELPER ════════════════════════ -->
+<div class="tab-panel" id="tab-integration">
+  <div class="grid-4">
+    <div class="card"><h3>Functions Indexed</h3><div class="big" id="ig-total">&mdash;</div></div>
+    <div class="card"><h3>Modules Scanned</h3><div class="big" style="color:var(--accent)" id="ig-modules">&mdash;</div></div>
+    <div class="card"><h3>Integration Points</h3><div class="big" style="color:var(--yellow)" id="ig-points">&mdash;</div><div class="sub">Functions used across module boundaries</div></div>
+    <div class="card"><h3>Unreferenced</h3><div class="big" style="color:var(--muted)" id="ig-unref">&mdash;</div><div class="sub">Defined but never called elsewhere</div></div>
+  </div>
+  <div class="card-full">
+    <h2>Cross-Module Function Index</h2>
+    <div style="margin-bottom:10px;display:flex;gap:8px;align-items:center">
+      <input id="ig-filter" type="text" placeholder="Filter by function name or module..."
+        style="flex:1;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:6px;font-size:13px" />
+      <label style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px">
+        <input type="checkbox" id="ig-only-cross" /> Integration points only
+      </label>
+    </div>
+    <table>
+      <thead><tr><th>Function</th><th>Defined In</th><th>Cross-Module Refs</th><th>Total Refs</th></tr></thead>
+      <tbody id="ig-table"></tbody>
+    </table>
+  </div>
+  <div class="card-full" id="ig-detail-card" style="display:none">
+    <h2 id="ig-detail-title">Function Detail</h2>
+    <div id="ig-detail-body"></div>
+  </div>
+</div>
+<div class="tab-panel" id="tab-compliance">
+
+  <div class="grid-4">
+
+    <div class="card">
+      <h3>Compliance Score</h3>
+      <div class="big" id="cmp-score">—</div>
+    </div>
+
+    <div class="card">
+      <h3>MISRA Findings</h3>
+      <div class="big" id="cmp-misra">—</div>
+    </div>
+
+    <div class="card">
+      <h3>CERT Findings</h3>
+      <div class="big" id="cmp-cert">—</div>
+    </div>
+
+    <div class="card">
+      <h3>Functions Analysed</h3>
+      <div class="big" id="cmp-functions">—</div>
+    </div>
+
+  </div>
+
+  <div class="card-full">
+
+    <h2>Complexity Analysis</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Function</th>
+          <th>Cyclomatic</th>
+        </tr>
+      </thead>
+
+      <tbody id="cmp-complexity"></tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+<div class="tab-panel" id="tab-defects">
+  <div class="grid-4">
+    <div class="card"><h3>Total Defects</h3><div class="big" id="df-total">0</div></div>
+    <div class="card"><h3>Open</h3><div class="big" style="color:var(--red)" id="df-open">0</div></div>
+    <div class="card"><h3>Resolved</h3><div class="big" style="color:var(--green)" id="df-resolved">0</div></div>
+    <div class="card"><h3>Critical</h3><div class="big" style="color:var(--orange)" id="df-critical">0</div></div>
+  </div>
+  <div class="card-full">
+    <h2>Log New Defect (ISO/IEC/IEEE 29119-3)</h2>
+    <div class="form-row">
+      <label>Title <input id="df-title" placeholder="Short defect description"/></label>
+      <label>Function <input id="df-fn" placeholder="e.g. DoIPSocket::connect"/></label>
+    </div>
+    <div class="form-row">
+      <label>Severity
+        <select id="df-sev"><option>CRITICAL</option><option>MAJOR</option><option>MODERATE</option><option>MINOR</option></select>
+      </label>
+      <label>ASIL
+        <select id="df-asil"><option>D</option><option>C</option><option>B</option><option>A</option><option>unknown</option></select>
+      </label>
+    </div>
+    <div class="form-row">
+      <label>Steps to Reproduce <textarea id="df-steps" rows="3" placeholder="1. Call connect() with null host&#10;2. Observe crash"></textarea></label>
+      <label>Expected vs Actual <textarea id="df-expect" rows="3" placeholder="Expected: error code returned&#10;Actual: segfault"></textarea></label>
+    </div>
+    <button class="btn primary" onclick="addDefect()">+ Log Defect</button>
+  </div>
+  <div class="card-full">
+    <h2>Defect Log</h2>
+    <table>
+      <thead><tr><th>ID</th><th>Title</th><th>Function</th><th>Severity</th><th>ASIL</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="df-table"></tbody>
+    </table>
+  </div>
+</div>
+
+</main>
+
+<div id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+// State
+// ═══════════════════════════════════════════════════════════════════
+let LIVE = null;
+//const STATE = {
+  //techniques: null, coverage: null, defect: null, risk: null,
+  //monitor: null, plan: null, checklist: null, stories: null,
+  //integration: null,
+const STATE = {
+  techniques: null,
+  coverage: null,
+  defect: null,
+  risk: null,
+  monitor: null,
+  plan: null,
+  checklist: null,
+  stories: null,
+  compliance: null,
+  integration: null,
+  defects: JSON.parse(localStorage.getItem('nextest_defects') || '[]'),
+  checkDone: JSON.parse(localStorage.getItem('nextest_checks') || '{}'),
+};
+
+let defectCounter = STATE.defects.length;
+
+// ═══════════════════════════════════════════════════════════════════
+// Tabs
+// ═══════════════════════════════════════════════════════════════════
+document.querySelectorAll('nav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ═══════════════════════════════════════════════════════════════════
+// File Upload
+// ═══════════════════════════════════════════════════════════════════
+document.getElementById('json-upload').addEventListener('change', async e => {
+  for (const file of e.target.files) {
+    try {
+      const text = await file.text();
+      const data = JSON.parse(text);
+      // Detect which report by keys
+      const name = file.name.replace('_report.json','').replace('nextest_','');
+      if (name.includes('technique'))  { STATE.techniques = data; }
+      else if (name.includes('cover')) { STATE.coverage   = data; }
+      else if (name.includes('defect')){ STATE.defect     = data; }
+      else if (name.includes('risk'))  { STATE.risk       = data; }
+      else if (name.includes('monitor')){ STATE.monitor   = data; }
+      else if (name.includes('plan'))  { STATE.plan       = data; }
+      else if (name.includes('check')) { STATE.checklist  = data; }
+      else if (name.includes('stor'))  { STATE.stories    = data; }
+      else if (name.includes('integration')) { STATE.integration = data; }
+    } catch(err) { toast('Error parsing ' + file.name); }
+  }
+  renderAll();
+  toast('Reports loaded ✓');
+  document.getElementById('hdr-source').textContent = `${e.target.files.length} report(s) loaded`;
+});
+
+// ═══════════════════════════════════════════════════════════════════
+// Demo Data (shown when no files loaded)
+// ═══════════════════════════════════════════════════════════════════
+
+
+// ═══════════════════════════════════════════════════════════════════
+// Render All
+// ═══════════════════════════════════════════════════════════════════
+function renderAll() {
+  renderIntegration();
+  renderOverview();
+  renderTechniques();
+  renderCoverage();
+  renderRisk();
+  renderMonitor();
+  renderPlan();
+  renderChecklist();
+  renderStories();
+  renderDefects();
+  renderCompliance();
+}
+
+// ─── Overview ────────────────────────────────────────────────────
+function renderOverview() {
+  const t  = STATE.techniques;
+const r  = STATE.risk;
+const s  = STATE.stories;
+const ck = STATE.checklist;
+const mn = STATE.monitor;
+
+const live = window.LIVE || {};
+
+const liveTests =
+    (live.exact_hits || 0) +
+    (live.pattern_hits || 0) +
+    (live.llm_calls || 0);
+
+set(
+    'ov-fns',
+    live.functions ??
+    t?.summary?.functions_analysed ??
+    '—'
+);
+
+set(
+    'ov-tests',
+    liveTests
+);
+
+const crit =
+    (r?.summary?.critical ?? 0) +
+    (ck?.summary?.critical_items ?? 0);
+
+set(
+    'ov-critical',
+    crit || '—'
+);
+
+set(
+    'ov-pts',
+    s?.summary?.total_story_points ?? '—'
+);
+  const modules = [
+    ['Techniques', t, t?.summary?.total_tests + ' tests'],
+    ['Coverage',   STATE.coverage, (STATE.coverage?.summary?.branch_pct??0).toFixed(1)+'% branch'],
+    ['Risk',       r, r?.summary?.total_risks + ' risks, ' + r?.summary?.critical + ' critical'],
+    ['Monitor',    mn, mn?.summary?.pass_rate + '% pass rate'],
+    ['Plan',       STATE.plan, STATE.plan?.summary?.sprints + ' sprints planned'],
+    ['Checklist',  ck, ck?.summary?.total_checklist_items + ' items, ' + ck?.summary?.critical_items + ' critical'],
+    ['Stories',    s, s?.summary?.total_stories + ' stories, ' + s?.summary?.total_story_points + ' pts'],
+    ['Defects',    {}, STATE.defects.length + ' logged'],
+  ];
+  const tb = document.getElementById('ov-modules');
+  tb.innerHTML = modules.map(([name, data, metric]) => `
+    <tr><td>${name}</td>
+    <td>${data ? `<span class="pill pill-green">✓ Loaded</span>` : `<span class="pill pill-red">✗ Not loaded</span>`}</td>
+    <td style="color:var(--muted)">${data ? metric : '—'}</td></tr>
+  `).join('');
+
+  // ASIL bars
+  const asils = { D:0, C:0, B:0, A:0, unknown:0 };
+  (t?.function_results||[]).forEach(f => { asils[f.asil] = (asils[f.asil]||0)+1; });
+  const total = Object.values(asils).reduce((a,b)=>a+b,0)||1;
+  const colors = { D:'var(--red)', C:'var(--orange)', B:'var(--yellow)', A:'var(--green)', unknown:'var(--muted)' };
+  document.getElementById('ov-asil-bars').innerHTML = Object.entries(asils).filter(([,v])=>v>0).map(([a,v])=>`
+    <div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <span class="asil-${a}">ASIL-${a}</span><span style="color:var(--muted)">${v} functions</span>
+      </div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:${(v/total*100).toFixed(1)}%;background:${colors[a]}"></div></div>
+    </div>
+  `).join('');
+
+  // Top risk functions
+  const fns = (t?.function_results||[]).map(f => ({
+    ...f, risk_score: (f.asil==='D'?5:f.asil==='C'?4:f.asil==='B'?3:2) * (f.total||1) / 10
+  })).sort((a,b)=>b.risk_score-a.risk_score).slice(0,5);
+  document.getElementById('ov-top-risk').innerHTML = fns.map(f=>`
+    <tr><td><code>${f.fn_name}</code></td>
+    <td><span class="asil-${f.asil}">${f.asil}</span></td>
+    <td>${f.total||'—'} tests</td>
+    <td>${f.risk_score.toFixed(1)}</td>
+    <td><span class="sev sev-${f.asil==='D'?'CRITICAL':f.asil==='C'?'MAJOR':'MODERATE'}">${f.asil==='D'?'HIGH':f.asil==='C'?'MEDIUM':'LOW'}</span></td></tr>
+  `).join('');
+}
+
+// ─── Techniques ──────────────────────────────────────────────────
+function renderTechniques() {
+
+  const t = STATE.techniques;
+
+  if (!t) return;
+
+  const s = t.summary || {};
+
+  set(
+    'tq-total',
+    s.functions_analysed ?? 0
+  );
+
+  set(
+    'tq-ep',
+    s.total_ep_classes ?? 0
+  );
+
+  set(
+    'tq-bva',
+    s.total_bva_points ?? 0
+  );
+
+  set(
+    'tq-dt',
+    s.total_stt_tests ?? 0
+  );
+
+  document.getElementById('tq-table').innerHTML =
+    (t.functions || []).map(f => {
+
+      const ep =
+        (f.ep || []).length;
+
+      const bva =
+        (f.bva || []).length;
+
+      const decision =
+        f.decision_table ? 1 : 0;
+
+      const state =
+        f.state_transition ? 1 : 0;
+
+      const total =
+        ep + bva + decision + state;
+
+      return `
+      <tr>
+        <td><code>${f.fn_name}</code></td>
+
+        <td>
+          <span class="asil-${f.asil}">
+            ${f.asil}
+          </span>
+        </td>
+
+        <td>${ep}</td>
+        <td>${bva}</td>
+        <td>${decision}</td>
+        <td>${state}</td>
+
+        <td>
+          <strong>${total}</strong>
+        </td>
+      </tr>
+      `;
+    }).join('');
+}
+
+// ─── Coverage ────────────────────────────────────────────────────
+function renderCoverage() {
+
+  const c = STATE.coverage;
+
+  if (!c) return;
+
+  const s = c.summary || {};
+
+  //
+  // Coverage percentages from nextest_gcov_demo.py
+  //
+  set(
+    'cov-stmt',
+    (s.statement_pct ?? 0).toFixed(1) + '%'
+  );
+
+  set(
+    'cov-branch',
+    (s.branch_pct ?? 0).toFixed(1) + '%'
+  );
+
+  set(
+    'cov-mcdc',
+    (s.mcdc_pct ?? 0).toFixed(1) + '%'
+  );
+
+  //
+  // Progress bars
+  //
+  document.getElementById('cov-stmt-bar').style.width =
+      (s.statement_pct ?? 0) + '%';
+
+  document.getElementById('cov-branch-bar').style.width =
+      (s.branch_pct ?? 0) + '%';
+
+  document.getElementById('cov-mcdc-bar').style.width =
+      (s.mcdc_pct ?? 0) + '%';
+
+  //
+  // ISO summary table (counts)
+  //
+  document.getElementById('cov-iso-table').innerHTML = `
+    <tr>
+      <td>Functions Analysed</td>
+      <td>${s.functions_analysed ?? 0}</td>
+    </tr>
+
+    <tr>
+      <td>Total Statements</td>
+      <td>${s.total_statements ?? 0}</td>
+    </tr>
+
+    <tr>
+      <td>Total Branches</td>
+      <td>${s.total_branches ?? 0}</td>
+    </tr>
+
+    <tr>
+      <td>MC/DC Required Functions</td>
+      <td>${(s.mcdc_required_fns || []).length}</td>
+    </tr>
+
+    <tr>
+      <td>Coverage Note</td>
+      <td>${s.coverage_note || '—'}</td>
+    </tr>
+  `;
+
+  //
+  // Per-function details
+  //
+  document.getElementById('cov-gaps').innerHTML =
+    (c.functions || []).map(f => {
+
+      const stmt =
+        f.statement_coverage?.coverage_pct ?? 0;
+
+      const branch =
+        f.branch_coverage?.coverage_pct ?? 0;
+
+      const gap =
+        (f.mcdc_coverage?.coverage_pct ?? 0).toFixed(1) + '%';
+
+      return `
+      <tr>
+
+        <td>
+          <code>${f.fn_name}</code>
+        </td>
+
+        <td>
+          ${f.asil}
+        </td>
+
+        <td>
+          ${stmt.toFixed(1)}%
+        </td>
+
+        <td>
+          ${branch.toFixed(1)}%
+        </td>
+
+        <td>
+          ${gap}
+        </td>
+
+      </tr>
+      `;
+    }).join('');
+}
+// ─── Risk ─────────────────────────────────────────────────────────
+function renderRisk() {
+
+  const r = STATE.risk;
+
+  if (!r) return;
+
+  const metrics = r.metrics || {};
+
+  set(
+    'rk-total',
+    r.summary?.total_risks ?? 0
+  );
+
+  set(
+    'rk-critical',
+    r.summary?.critical ?? 0
+  );
+
+  set(
+    'rk-high',
+    metrics.by_level?.HIGH ?? 0
+  );
+
+  set(
+    'rk-avg',
+    metrics.open_high_critical ?? 0
+  );
+
+  //
+  // Heat map
+  //
+  const m = document.getElementById('risk-matrix');
+
+  m.innerHTML = '';
+
+  const cls = [
+    '',
+    'rm-1',
+    'rm-2',
+    'rm-3',
+    'rm-4'
+  ];
+
+  for (let li = 4; li >= 0; li--) {
+
+    const ll = document.createElement('div');
+    ll.className = 'rm-label';
+    ll.textContent = li + 1;
+    m.appendChild(ll);
+
+    for (let im = 0; im < 5; im++) {
+
+      const score =
+          (li + 1) * (im + 1);
+
+      const lvl =
+          score >= 16 ? 4 :
+          score >= 9  ? 3 :
+          score >= 4  ? 2 :
+                        1;
+
+      const hit =
+          (r.heatmap || []).find(h =>
+              h.likelihood === (li + 1) &&
+              h.impact === (im + 1)
+          );
+
+      const count =
+          hit ? hit.count : 0;
+
+      const cell =
+          document.createElement('div');
+
+      cell.className =
+          `rm-cell ${cls[lvl]}`;
+
+      cell.textContent =
+          count > 0 ? count : score;
+
+      cell.title =
+          count > 0
+          ? `${count} risk(s)`
+          : `Score ${score}`;
+
+      m.appendChild(cell);
+    }
+  }
+
+  const bl = document.createElement('div');
+  bl.className = 'rm-label';
+  m.appendChild(bl);
+
+  for (let im = 0; im < 5; im++) {
+
+    const d = document.createElement('div');
+
+    d.className = 'rm-label';
+
+    d.textContent =
+        im + 1;
+
+    m.appendChild(d);
+  }
+
+  //
+  // Top Risks Table
+  //
+  document.getElementById('rk-table').innerHTML =
+      (r.heatmap || []).map(h => {
+
+        const score =
+            h.likelihood * h.impact;
+
+        const lvl =
+            score >= 16 ? 'CRITICAL' :
+            score >= 9  ? 'HIGH' :
+            score >= 4  ? 'MEDIUM' :
+                          'LOW';
+
+        return `
+        <tr>
+
+          <td>
+            <code>
+              ${(h.refs || []).join(', ')}
+            </code>
+          </td>
+
+          <td>
+            ${lvl}
+          </td>
+
+          <td>
+            <span class="sev sev-${lvl}">
+              ${score}
+            </span>
+          </td>
+
+          <td style="font-size:11px;color:var(--muted)">
+            Likelihood ${h.likelihood},
+            Impact ${h.impact}
+          </td>
+
+        </tr>
+        `;
+      }).join('');
+}
+
+// ─── Monitor ─────────────────────────────────────────────────────
+function renderMonitor() {
+
+  const live = window.LIVE || {};
+
+  const functions =
+      live.functions ?? 0;
+
+  const exact =
+      live.exact_hits ?? 0;
+
+  const pattern =
+      live.pattern_hits ?? 0;
+
+  const llm =
+      live.llm_calls ?? 0;
+
+  const hitRate =
+      live.hit_rate_pct ?? 0;
+
+  const timeSaved =
+      live.time_saved_min ?? 0;
+
+  const dbEntries =
+      live.db_entries ?? 0;
+
+  const faissVectors =
+      live.faiss_vectors ?? 0;
+
+  // Top cards
+  set('mn-planned', functions);
+
+  set('mn-executed', exact);
+
+  set(
+      'mn-pass',
+      hitRate.toFixed(1) + '%'
+  );
+
+  set(
+      'mn-density',
+      llm
+  );
+
+  // Current Run Summary
+  set('mn-file', live.file ?? '—');
+
+  set('mn-functions', functions);
+
+  set('mn-exact', exact);
+
+  set('mn-pattern', pattern);
+
+  set('mn-llm', llm);
+
+  set(
+      'mn-hitrate',
+      hitRate.toFixed(1) + '%'
+  );
+
+  set(
+      'mn-timesaved',
+      timeSaved + ' min'
+  );
+
+  set(
+      'mn-db',
+      dbEntries
+  );
+
+  set(
+      'mn-faiss',
+      faissVectors
+  );
+
+  // Metrics table
+  document.getElementById('mn-metrics').innerHTML = `
+    <tr>
+      <td>Functions Processed</td>
+      <td><strong>${functions}</strong></td>
+      <td>Input</td>
+      <td><span class="pill pill-green">✓</span></td>
+    </tr>
+
+    <tr>
+      <td>Exact Hits</td>
+      <td><strong>${exact}</strong></td>
+      <td>Layer 1</td>
+      <td><span class="pill pill-green">✓</span></td>
+    </tr>
+
+    <tr>
+      <td>Pattern Hits</td>
+      <td><strong>${pattern}</strong></td>
+      <td>Layer 2</td>
+      <td><span class="pill pill-green">✓</span></td>
+    </tr>
+
+    <tr>
+      <td>LLM Calls</td>
+      <td><strong>${llm}</strong></td>
+      <td>Layer 3</td>
+      <td><span class="pill pill-green">✓</span></td>
+    </tr>
+
+    <tr>
+      <td>Knowledge Reuse Rate</td>
+      <td><strong>${hitRate.toFixed(1)}%</strong></td>
+      <td>Retrieval</td>
+      <td><span class="pill pill-green">✓</span></td>
+    </tr>
+
+    <tr>
+      <td>Time Saved</td>
+      <td><strong>${timeSaved} min</strong></td>
+      <td>Efficiency</td>
+      <td><span class="pill pill-green">✓</span></td>
+    </tr>
+
+    <tr>
+      <td>DB Entries</td>
+      <td><strong>${dbEntries}</strong></td>
+      <td>Knowledge Base</td>
+      <td><span class="pill pill-green">✓</span></td>
+    </tr>
+
+    <tr>
+      <td>FAISS Vectors</td>
+      <td><strong>${faissVectors}</strong></td>
+      <td>Semantic Index</td>
+      <td><span class="pill pill-green">✓</span></td>
+    </tr>
+  `;
+
+  // Remove fake burndown usage
+  const svg = document.getElementById('burndown-svg');
+
+  if (svg) {
+      svg.innerHTML = `
+        <text x="20" y="40" font-size="16">
+          Current Run: ${live.file ?? 'N/A'}
+        </text>
+
+        <text x="20" y="80" font-size="14">
+          Functions: ${functions}
+        </text>
+
+        <text x="20" y="110" font-size="14">
+          Exact Hits: ${exact}
+        </text>
+
+        <text x="20" y="140" font-size="14">
+          Reuse Rate: ${hitRate.toFixed(1)}%
+        </text>
+
+        <text x="20" y="170" font-size="14">
+          LLM Calls: ${llm}
+        </text>
+      `;
+  }
+}
+// ─── Plan ─────────────────────────────────────────────────────────
+function renderPlan() {
+
+  const pl = STATE.plan;
+
+  if (!pl) return;
+
+  const s = pl.summary || {};
+
+  set(
+    'pl-sprints',
+    s.sprints ?? 0
+  );
+
+  set(
+    'pl-pts',
+    s.backlog_size ?? 0
+  );
+
+  set(
+    'pl-vel',
+    s.total_functions ?? 0
+  );
+
+  set(
+    'pl-risk-buf',
+    s.priority_P1 ?? 0
+  );
+
+  document.getElementById('pl-table').innerHTML =
+    (pl.backlog || []).slice(0, 20).map(f => {
+
+      return `
+      <tr>
+
+        <td>
+          <strong>${f.priority_rank ?? '-'}</strong>
+        </td>
+
+        <td>
+          <code>${f.name}</code>
+        </td>
+
+        <td>
+          ${f.priority_score ?? 0}
+        </td>
+
+        <td>
+          ${f.asil}
+        </td>
+
+        <td>
+          ${f.pyramid_tier}
+        </td>
+
+      </tr>
+      `;
+    }).join('');
+
+  document.getElementById('pl-est-bars').innerHTML =
+    (pl.backlog || []).slice(0, 10).map(f => {
+
+      const score =
+        Number(f.priority_score || 0);
+
+      return `
+      <div style="margin-bottom:12px">
+
+        <div style="
+          display:flex;
+          justify-content:space-between;
+          margin-bottom:4px">
+
+          <code>${f.name}</code>
+
+          <span style="
+            color:var(--accent);
+            font-weight:700">
+
+            ${score.toFixed(1)}
+          </span>
+
+        </div>
+
+        <div class="bar-wrap">
+          <div class="bar-fill blue"
+               style="width:${Math.min(score * 15, 100)}%">
+          </div>
+        </div>
+
+      </div>
+      `;
+    }).join('');
+}
+
+// ─── Checklist ────────────────────────────────────────────────────
+let totalCheckItems = 0;
+function renderChecklist() {
+  const ck = STATE.checklist;
+  if (!ck) return;
+  set('ck-total',   ck.summary.total_checklist_items);
+  set('ck-critical',ck.summary.critical_items);
+  set('ck-guesses', ck.summary.total_error_guesses);
+  set('ck-done-of', ck.summary.total_checklist_items);
+
+  function makeList(items, containerId) {
+    const el = document.getElementById(containerId);
+    el.innerHTML = items.map(item=>`
+      <div class="chk-item">
+        <div class="chk-box ${STATE.checkDone[item.id]?'done':''}" onclick="toggleCheck('${item.id}',this)"></div>
+        <div style="flex:1">
+          <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px">
+            <code style="font-size:11px;color:var(--muted)">${item.id}</code>
+            <span class="sev sev-${item.severity}">${item.severity}</span>
+            <span class="tag">${item.area}</span>
+          </div>
+          <div style="font-size:13px">${item.item}</div>
+          ${item.autosar?`<div style="font-size:10px;color:var(--muted);margin-top:2px">${item.autosar}</div>`:''}
+        </div>
+      </div>`).join('');
+  }
+
+  makeList(ck.master_checklists?.doip||[], 'ck-doip-list');
+  makeList(ck.master_checklists?.autosar||[], 'ck-autosar-list');
+  totalCheckItems = (ck.master_checklists?.doip?.length||0)+(ck.master_checklists?.autosar?.length||0);
+  updateCheckDone();
+
+  document.getElementById('ck-eg-table').innerHTML = (ck.error_guess_patterns||[]).map(p=>`
+    <tr><td><code>${p.id}</code></td>
+    <td><span class="tag">${p.category}</span></td>
+    <td style="font-size:12px">${p.pattern}</td>
+    <td style="font-size:12px;color:var(--muted)">${p.test_idea}</td></tr>`).join('');
+}
+
+function toggleCheck(id, el) {
+  STATE.checkDone[id] = !STATE.checkDone[id];
+  el.classList.toggle('done');
+  localStorage.setItem('nextest_checks', JSON.stringify(STATE.checkDone));
+  updateCheckDone();
+}
+function updateCheckDone() {
+  const done = Object.values(STATE.checkDone).filter(Boolean).length;
+  set('ck-done', done);
+}
+
+// ─── Stories ─────────────────────────────────────────────────────
+function renderStories() {
+  const s = STATE.stories;
+  if (!s) return;
+  set('st-total',    s.summary.total_stories);
+  set('st-pts',      s.summary.total_story_points);
+  set('st-epics',    s.summary.epics);
+  set('st-features', Object.keys(s.features_preview||{}).length);
+
+  document.getElementById('st-cards').innerHTML = (s.stories||[]).map(st=>`
+    <div style="border:1px solid var(--border);border-radius:6px;padding:12px;margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <code style="color:var(--accent)">${st.story_id}</code>
+        <div style="display:flex;gap:6px">
+          <span class="asil-${st.asil}">ASIL-${st.asil}</span>
+          <span class="pill pill-blue">${st.story_points} pts</span>
+        </div>
+      </div>
+      <div style="font-style:italic;color:var(--text);margin-bottom:8px;font-size:13px">"${st.statement}"</div>
+      <div style="font-size:11px;color:var(--muted)">
+        ${(st.acceptance_criteria||[]).slice(0,3).map(ac=>`<div>✓ ${ac}</div>`).join('')}
+        ${st.acceptance_criteria?.length>3?`<div style="color:var(--accent)">+${st.acceptance_criteria.length-3} more</div>`:''}
+      </div>
+    </div>`).join('');
+
+  // Gherkin picker
+  const sel = document.getElementById('gherkin-select');
+  sel.innerHTML = Object.keys(s.features_preview||{}).map(k=>`<option value="${k}">${k}</option>`).join('');
+  sel.onchange = () => renderGherkin(s.features_preview[sel.value]);
+  if (sel.options.length) renderGherkin(s.features_preview[sel.options[0].value]);
+}
+
+function renderGherkin(text) {
+  if (!text) return;
+  const html = text
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/(^|\n)(@[\w @_]+)/g, '$1<span class="g-tag">$2</span>')
+    .replace(/(Feature:|Background:|Scenario:|Scenario Outline:|Examples:)/g,'<span class="g-kw">$1</span>')
+    .replace(/(Given |When |Then |And |But )/g,'<span class="g-step">$1</span>')
+    .replace(/(#[^\n]*)/g,'<span class="g-comment">$1</span>')
+    .replace(/(\|[^|\n]+\|)/g,'<span class="g-table">$1</span>');
+  document.getElementById('gherkin-preview').innerHTML = html;
+}
+
+// ─── Defects ─────────────────────────────────────────────────────
+function addDefect() {
+  const title = document.getElementById('df-title').value.trim();
+  if (!title) { toast('Title is required'); return; }
+  defectCounter++;
+  STATE.defects.push({
+    id:       `DF-${String(defectCounter).padStart(4,'0')}`,
+    title,
+    fn:       document.getElementById('df-fn').value.trim(),
+    severity: document.getElementById('df-sev').value,
+    asil:     document.getElementById('df-asil').value,
+    steps:    document.getElementById('df-steps').value.trim(),
+    expected: document.getElementById('df-expect').value.trim(),
+    status:   'OPEN',
+    date:     new Date().toISOString().slice(0,10),
+  });
+  localStorage.setItem('nextest_defects', JSON.stringify(STATE.defects));
+  ['df-title','df-fn','df-steps','df-expect'].forEach(id=>document.getElementById(id).value='');
+  renderDefects();
+  toast('Defect logged ✓');
+}
+
+function resolveDefect(id) {
+  const d = STATE.defects.find(x=>x.id===id);
+  if (d) { d.status='RESOLVED'; localStorage.setItem('nextest_defects',JSON.stringify(STATE.defects)); renderDefects(); }
+}
+
+function renderDefects() {
+  const open = STATE.defects.filter(d=>d.status==='OPEN').length;
+  const res  = STATE.defects.filter(d=>d.status==='RESOLVED').length;
+  const crit = STATE.defects.filter(d=>d.severity==='CRITICAL').length;
+  set('df-total',    STATE.defects.length);
+  set('df-open',     open);
+  set('df-resolved', res);
+  set('df-critical', crit);
+  document.getElementById('df-table').innerHTML = STATE.defects.map(d=>`
+    <tr>
+      <td><code>${d.id}</code></td>
+      <td>${d.title}</td>
+      <td style="font-size:11px;color:var(--muted)">${d.fn||'—'}</td>
+      <td><span class="sev sev-${d.severity}">${d.severity}</span></td>
+      <td><span class="asil-${d.asil}">${d.asil}</span></td>
+      <td><span class="pill ${d.status==='OPEN'?'pill-red':'pill-green'}">${d.status}</span></td>
+      <td>${d.status==='OPEN'?`<button class="btn" onclick="resolveDefect('${d.id}')">Resolve</button>`:''}</td>
+    </tr>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// Export
+// ═══════════════════════════════════════════════════════════════════
+function exportSummary() {
+  const blob = new Blob([JSON.stringify({
+    exported: new Date().toISOString(),
+    defects: STATE.defects,
+    checklist_completed: STATE.checkDone,
+    modules_loaded: Object.fromEntries(
+      ['techniques','coverage','risk','monitor','plan','checklist','stories']
+        .map(k=>[k, !!STATE[k]])
+    )
+  }, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `nextest_summary_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  toast('Summary exported ✓');
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// Utils
+// ═══════════════════════════════════════════════════════════════════
+function set(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = val;
+}
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2500);
+}function renderIntegration() {
+  const ig = STATE.integration;
+  const tb = document.getElementById('ig-table');
+  if (!ig) {
+    set('ig-total', '—'); set('ig-modules', '—'); set('ig-points', '—'); set('ig-unref', '—');
+    if (tb) tb.innerHTML = '<tr><td colspan="4" style="color:var(--muted)">No integration report loaded. Run integration_helper.py then load integration_report.json via Load Reports.</td></tr>';
+    return;
+  }
+  const s = ig.summary || {};
+  set('ig-total', s.total_functions ?? '—');
+  set('ig-modules', s.total_modules ?? '—');
+  set('ig-points', s.integration_points ?? '—');
+  const fns = ig.functions || [];
+  const unref = fns.filter(f => (f.total_references||0) === 0).length;
+  set('ig-unref', unref);
+
+  function rowsFor(list) {
+    return list.map((f, idx) => {
+      const d = f.defined_in || {};
+      const crossCount = (f.cross_module_references||[]).length;
+      return `<tr style="cursor:pointer" onclick="showIntegrationDetail(${idx})" data-fnname="${f.name.toLowerCase()}" data-module="${(d.module||'').toLowerCase()}">
+        <td><code>${f.name}</code></td>
+        <td style="font-size:12px;color:var(--muted)">${d.module||'?'} <span style="color:var(--border)">/</span> ${d.file||'?'}:${d.line||'?'}</td>
+        <td>${crossCount>0 ? `<span class="pill pill-blue">${crossCount} module${crossCount>1?'s':''}</span>` : '<span style="color:var(--muted)">—</span>'}</td>
+        <td>${f.total_references ?? 0}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  window._igFunctions = fns;
+  tb.innerHTML = rowsFor(fns) || '<tr><td colspan="4" style="color:var(--muted)">No functions indexed.</td></tr>';
+
+  const filterInput = document.getElementById('ig-filter');
+  const crossOnly = document.getElementById('ig-only-cross');
+  function applyFilter() {
+    const q = (filterInput.value||'').toLowerCase();
+    const onlyCross = crossOnly.checked;
+    const filtered = fns.filter(f => {
+      const d = f.defined_in||{};
+      const matchesText = !q || f.name.toLowerCase().includes(q) || (d.module||'').toLowerCase().includes(q);
+      const matchesCross = !onlyCross || (f.cross_module_references||[]).length > 0;
+      return matchesText && matchesCross;
+    });
+    window._igFunctions = filtered;
+    tb.innerHTML = rowsFor(filtered) || '<tr><td colspan="4" style="color:var(--muted)">No matches.</td></tr>';
+  }
+  filterInput.oninput = applyFilter;
+  crossOnly.onchange = applyFilter;
+}
+
+function showIntegrationDetail(idx) {
+  const f = (window._igFunctions||[])[idx];
+  if (!f) return;
+  const card = document.getElementById('ig-detail-card');
+  card.style.display = 'block';
+  document.getElementById('ig-detail-title').textContent = f.name + '()';
+  const d = f.defined_in||{};
+  const crossRefs = f.cross_module_references||[];
+  const sameRefs = f.same_module_references||[];
+  const alsoDefs = f.also_defined_in||[];
+  document.getElementById('ig-detail-body').innerHTML = `
+    <div style="margin-bottom:14px">
+      <div class="section-hdr" style="margin-top:0">Definition</div>
+      <div style="font-size:13px"><span class="tag doip">${d.module||'?'}</span> <code>${d.file}:${d.line}</code></div>
+      <div class="gherkin" style="margin-top:8px;max-height:80px">${(d.signature||'').replace(/</g,'&lt;')}</div>
+      ${alsoDefs.length ? `<div style="margin-top:8px;color:var(--yellow);font-size:12px">⚠ Also defined in ${alsoDefs.length} other location(s) — check for name collision: ${alsoDefs.map(a=>a.module+':'+a.file+':'+a.line).join(', ')}</div>` : ''}
+    </div>
+    <div style="margin-bottom:14px">
+      <div class="section-hdr">Cross-Module References (${crossRefs.length})</div>
+      ${crossRefs.length ? `<table><thead><tr><th>Module</th><th>File</th><th>Line</th><th>Context</th></tr></thead><tbody>
+        ${crossRefs.map(r=>`<tr><td><span class="tag doip">${r.module}</span></td><td style="font-size:12px">${r.file}</td><td>${r.line}</td><td style="font-size:11px;color:var(--muted);font-family:monospace">${(r.snippet||'').replace(/</g,'&lt;')}</td></tr>`).join('')}
+      </tbody></table>` : '<div style="color:var(--muted);font-size:13px">No cross-module references found — this function is not currently used outside its own module.</div>'}
+    </div>
+    <div>
+      <div class="section-hdr">Same-Module References (${sameRefs.length})</div>
+      ${sameRefs.length ? `<table><thead><tr><th>File</th><th>Line</th><th>Context</th></tr></thead><tbody>
+        ${sameRefs.map(r=>`<tr><td style="font-size:12px">${r.file}</td><td>${r.line}</td><td style="font-size:11px;color:var(--muted);font-family:monospace">${(r.snippet||'').replace(/</g,'&lt;')}</td></tr>`).join('')}
+      </tbody></table>` : '<div style="color:var(--muted);font-size:13px">None.</div>'}
+    </div>
+  `;
+  card.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// Live Execution Status — reports/live_status.json
+// ═══════════════════════════════════════════════════════════════════
+async function fetchJSON(url) {
+  try {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch (e) {
+    return null;
+  }
+}
+function renderCompliance() {
+
+  const c = STATE.compliance;
+
+  if (!c)
+      return;
+
+  set(
+      'cmp-score',
+      c.summary?.compliance_score ?? 0
+  );
+
+  set(
+      'cmp-misra',
+      c.summary?.misra_count ?? 0
+  );
+
+  set(
+      'cmp-cert',
+      c.summary?.cert_count ?? 0
+  );
+
+  set(
+      'cmp-functions',
+      c.summary?.functions_analysed ?? 0
+  );
+
+  document
+    .getElementById('cmp-complexity')
+    .innerHTML =
+
+      (c.complexity || [])
+      .sort(
+        (a,b) =>
+        b.cyclomatic - a.cyclomatic
+      )
+      .slice(0,10)
+      .map(f => `
+      <tr>
+        <td>${f.function}</td>
+        <td>${f.cyclomatic}</td>
+        <td>${f.severity || '-'}</td>
+      </tr>
+      `)
+      .join('');
+}
+async function loadReal() {
+  const live = await fetchJSON('reports/live_status.json');
+  if (live) {
+    window.LIVE = live;
+    const generated = (live.exact_hits || 0) + (live.pattern_hits || 0) + (live.llm_calls || 0);
+    document.getElementById('hdr-source').textContent =
+        live.file ?? 'Current Run';
+
+    set('ce-file', live.file ?? '—');
+    set('ce-timestamp', live.timestamp ? `(${live.timestamp})` : '');
+    set('ce-functions', live.functions ?? '—');
+    set('ce-exact', live.exact_hits ?? '—');
+    set('ce-pattern', live.pattern_hits ?? '—');
+    set('ce-llm', live.llm_calls ?? '—');
+    set('ce-failed', live.failed ?? '—');
+    set('ce-hitrate', live.hit_rate_pct != null ? live.hit_rate_pct + '%' : '—');
+    set('ce-timesaved', live.time_saved_min != null ? live.time_saved_min + ' min' : '—');
+    set('ce-db', live.db_entries ?? '—');
+    set('ce-faiss', live.faiss_vectors ?? '—');
+    const card = document.getElementById('cur-exec-card');
+    if (card) card.style.display = '';
+  }
+
+  const [tech, coverage, risk, monitor, plan, checklist, stories, compliance] = await Promise.all([
+    fetchJSON('reports/techniques_report.json'),
+    fetchJSON('reports/coverage_report.json'),
+    fetchJSON('reports/risk_report.json'),
+    fetchJSON('reports/monitor_report.json'),
+    fetchJSON('reports/plan_report.json'),
+    //fetchJSON('reports/checklist_report.json'),
+    fetchJSON('reports/checklists/checklist_report.json'),
+    fetchJSON('reports/stories_report.json'),
+    fetchJSON('compliance/reports/graph_report.json'),
+  ]);
+
+  if (tech)      STATE.techniques = tech;
+  if (coverage)  STATE.coverage   = coverage;
+  if (risk)      STATE.risk       = risk;
+  if (monitor)   STATE.monitor    = monitor;
+  if (plan)      STATE.plan       = plan;
+  if (checklist) STATE.checklist  = checklist;
+  if (stories)   STATE.stories    = stories;
+  if (compliance) STATE.compliance = compliance;
+
+
+  renderAll();
+}
+
+loadReal();
+const _loadingEl = document.getElementById('loading');
+if (_loadingEl) _loadingEl.style.display = 'none';
+</script>
+
+</body>
+</html>
+

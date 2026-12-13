@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Verification Successful</title>
+  <link rel="stylesheet" href="styles/style.css" />
+  <script>
+    // Redirect to login page after 5 seconds
+    setTimeout(() => {
+      window.location.href = "/login";
+    }, 5000);
+  </script>
+</head>
+<body>
+  <div class="container glass success-box">
+    <h1>✅ Verification Successful!</h1>
+    <p class="message">Your email has been successfully verified.</p>
+    <p class="message">You will be redirected to the login page shortly.</p>
+    <p class="message small">If the page doesn't redirect automatically, <a href="/login">click here</a>.</p>
+  </div>
+</body>
+</html>

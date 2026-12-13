@@ -1,0 +1,6 @@
+13:38:27 [INFO] ============================================================
+13:38:27 [INFO] NexTest Auto Test Generator v5.0 — DoIP/AUTOSAR C++
+13:38:27 [INFO] ============================================================
+13:38:56 [INFO] Scanning regression candidates in C:\Users\te000694\Downloads\DoIP\DoIP\nextest\db\nextest_feedback.db...
+13:38:56 [WARNING] nextest_db.get_regression_candidates() not implemented yet.
+13:38:56 [INFO] Regression scan complete — 0 candidates found.

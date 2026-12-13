@@ -1,0 +1,12 @@
+13:44:49 [INFO] ============================================================
+13:44:49 [INFO] NexTest Auto Test Generator v5.0 — DoIP/AUTOSAR C++
+13:44:49 [INFO] ============================================================
+13:44:49 [INFO] Source      : ..\src\doip_socket.cpp
+13:44:49 [INFO] ASIL        : auto-detect
+13:44:49 [INFO] Sprint days : 10
+13:44:49 [INFO] Nextest dir : C:\Users\te000694\Downloads\DoIP\DoIP\nextest
+13:44:49 [INFO] Parsing: C:\Users\te000694\Downloads\DoIP\DoIP\src\doip_socket.cpp
+13:44:49 [INFO]   -> 25 functions extracted
+13:44:49 [INFO] ────────────────────────────────────────────────────────────
+13:44:49 [INFO] Phase 2 modules:
+13:44:49 [INFO]   [techniques]  EP / BVA / Decision Table / State Transition...

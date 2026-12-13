@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="utf-8">
+
+<title>NexTest Mission Control</title>
+
+<style>
+
+body {
+    background:#071225;
+    color:white;
+    font-family:'Segoe UI',sans-serif;
+    margin:0;
+}
+
+header {
+    background:#111827;
+    padding:20px;
+    border-bottom:1px solid #2d3748;
+}
+
+.container {
+    padding:20px;
+}
+
+h1 {
+    margin:0;
+}
+
+h2 {
+    margin-top:35px;
+    color:#60a5fa;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.card {
+    background:#13203b;
+    padding:20px;
+    border-radius:10px;
+    border:1px solid #23304f;
+}
+
+.big {
+    font-size:36px;
+    font-weight:bold;
+}
+
+.green {
+    color:#22c55e;
+}
+
+.orange {
+    color:#f59e0b;
+}
+
+.blue {
+    color:#60a5fa;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+th {
+    background:#1e293b;
+}
+
+th,td {
+    padding:12px;
+    border-bottom:1px solid #334155;
+    text-align:left;
+}
+
+tr:hover {
+    background:#172554;
+}
+
+.bar {
+    background:#334155;
+    height:12px;
+    border-radius:8px;
+    overflow:hidden;
+    margin-top:8px;
+}
+
+.fill-green {
+    background:#22c55e;
+    height:100%;
+}
+
+.fill-yellow {
+    background:#f59e0b;
+    height:100%;
+}
+
+.fill-blue {
+    background:#60a5fa;
+    height:100%;
+}
+
+.status-pass {
+    color:#22c55e;
+    font-weight:bold;
+}
+
+.status-fail {
+    color:#ef4444;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🚀 NexTest Mission Control</h1>
+
+<div>
+Generated: 2026-08-07 00:53:04.892317
+</div>
+
+</header>
+
+<div class="container">
+
+<!-- KPIs -->
+
+<div class="grid">
+
+<div class="card">
+<div>Functions Processed</div>
+<div class="big orange">7</div>
+</div>
+
+<div class="card">
+<div>Hit Rate</div>
+<div class="big green">100.0%</div>
+</div>
+
+<div class="card">
+<div>LLM Calls</div>
+<div class="big blue">0</div>
+</div>
+
+<div class="card">
+<div>Time Saved</div>
+<div class="big green">5 min</div>
+</div>
+
+</div>
+
+<br>
+
+<div class="grid">
+
+<div class="card">
+<div>DB Entries</div>
+<div class="big">400</div>
+</div>
+
+<div class="card">
+<div>FAISS Vectors</div>
+<div class="big">400</div>
+</div>
+
+<div class="card">
+<div>Cache Exact</div>
+<div class="big green">7</div>
+</div>
+
+<div class="card">
+<div>Cache Pattern</div>
+<div class="big blue">0</div>
+</div>
+
+</div>
+
+<br>
+
+<div class="grid">
+
+<div class="card">
+<div>Knowledge Growth</div>
+<div class="big green">+113</div>
+<div>287 → 400</div>
+<div>39.4% growth</div>
+</div>
+
+<div class="card">
+<div>Cost Avoided</div>
+<div class="big green">$1.90</div>
+<div>Metadata-only seeding</div>
+</div>
+
+<div class="card">
+<div>Reuse Ratio</div>
+<div class="big green">100.0%</div>
+<div>Generate Once → Reuse Forever</div>
+</div>
+
+<div class="card">
+<div>Functions Analysed</div>
+<div class="big">7</div>
+</div>
+
+</div>
+
+<!-- COVERAGE -->
+
+<h2>Coverage Dashboard</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<div>Statement Coverage</div>
+<div class="big green">80%</div>
+
+<div class="bar">
+<div
+class="fill-green"
+style="width:80%">
+</div>
+</div>
+
+</div>
+
+<div class="card">
+
+<div>Branch Coverage</div>
+<div class="big orange">57%</div>
+
+<div class="bar">
+<div
+class="fill-yellow"
+style="width:57%">
+</div>
+</div>
+
+</div>
+
+<div class="card">
+
+<div>MC/DC Coverage</div>
+<div class="big blue">45%</div>
+
+<div class="bar">
+<div
+class="fill-blue"
+style="width:45%">
+</div>
+</div>
+
+</div>
+
+<div class="card">
+
+<div>Coverage Objects</div>
+<div class="big">7</div>
+
+</div>
+
+</div>
+
+<h2>ISO 26262 Coverage</h2>
+
+<table>
+
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+
+<tr>
+<td>Functions Analysed</td>
+<td>7</td>
+</tr>
+
+<tr>
+<td>Total Statements</td>
+<td>40</td>
+</tr>
+
+<tr>
+<td>Total Branches</td>
+<td>10</td>
+</tr>
+
+<tr>
+<td>MC/DC Required Functions</td>
+<td>1</td>
+</tr>
+
+</table>
+
+<!-- MONITOR -->
+
+<h2>Monitor Dashboard</h2>
+
+<div class="grid">
+
+<div class="card">
+<div>Planned Tests</div>
+<div class="big">42</div>
+</div>
+
+<div class="card">
+<div>Executed</div>
+<div class="big blue">7</div>
+</div>
+
+<div class="card">
+<div>Pass Rate</div>
+<div class="big green">100.0%</div>
+</div>
+
+<div class="card">
+<div>Defect Density</div>
+<div class="big orange">0.5</div>
+<div>defects / KLOC</div>
+</div>
+
+</div>
+
+<h2>ISO/IEC/IEEE 29119-3 Metrics</h2>
+
+<table>
+
+<tr>
+<th>Metric</th>
+<th>Value</th>
+<th>Target</th>
+<th>Status</th>
+</tr>
+
+<tr>
+<td>Test Execution Progress</td>
+<td>7/42</td>
+<td>100%</td>
+<td>⚠️</td>
+</tr>
+
+<tr>
+<td>Pass Rate</td>
+<td>100.0%</td>
+<td>>=95%</td>
+<td>✅</td>
+</tr>
+
+<tr>
+<td>Branch Coverage</td>
+<td>57%</td>
+<td>>=75%</td>
+<td>❌</td>
+</tr>
+
+<tr>
+<td>MC/DC Coverage</td>
+<td>45%</td>
+<td>>=90%</td>
+<td>❌</td>
+</tr>
+
+<tr>
+<td>Regression Pass Rate</td>
+<td>100.0%</td>
+<td>>=95%</td>
+<td>✅</td>
+</tr>
+
+</table>
+
+<!-- TECHNIQUE MATRIX -->
+
+<h2>Technique Matrix</h2>
+
+<table>
+
+<tr>
+<th>Function</th>
+<th>ASIL</th>
+<th>EP</th>
+<th>BVA</th>
+<th>Decision</th>
+<th>Total</th>
+</tr>
+
+<tr>
+<td>processIncomingFrame</td>
+<td>unknown</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td><b>6</b></td>
+</tr>
+
+<tr>
+<td>getEngineRpm</td>
+<td>unknown</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td><b>6</b></td>
+</tr>
+
+<tr>
+<td>getVehicleSpeedKph</td>
+<td>unknown</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td><b>6</b></td>
+</tr>
+
+<tr>
+<td>getFaultStatus</td>
+<td>D</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td><b>6</b></td>
+</tr>
+
+<tr>
+<td>parseEngineStatus</td>
+<td>B</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td><b>6</b></td>
+</tr>
+
+<tr>
+<td>parseWheelSpeeds</td>
+<td>B</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td><b>6</b></td>
+</tr>
+
+<tr>
+<td>main</td>
+<td>unknown</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td><b>6</b></td>
+</tr>
+
+</table>
+
+<h2>Executive Summary</h2>
+
+<div class="card">
+
+<p>
+<b>Knowledge Base Growth:</b>
+287 → 400
+(+39.4%)
+</p>
+
+<p>
+<b>Functions Processed:</b>
+7
+</p>
+
+<p>
+<b>Cache Hit Rate:</b>
+100.0%
+</p>
+
+<p>
+<b>LLM Calls:</b>
+0
+</p>
+
+<p>
+<b>Time Saved:</b>
+5 min
+</p>
+
+</div>
+
+</div>
+
+<script>
+setTimeout(
+    () => location.reload(),
+    5000
+);
+</script>
+
+</body>
+</html>

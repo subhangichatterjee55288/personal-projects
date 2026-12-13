@@ -1,0 +1,329 @@
+/* General Styles */
+@import "tailwindcss";
+body {
+    font-family: 'Gill Sans', sans-serif;
+    background-color: #27548A;
+    color: #DDA853;
+    margin: 0;
+    padding: 0;
+}
+
+* {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Universal Hover Color Change */
+*:hover {
+    color: #27548A !important;
+    border-color: #27548A !important;
+}
+
+.container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: #F5EEDC;
+    border-radius: 20px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+}
+
+.logo img {
+    width: 180px;
+    height: auto;
+    display: block;
+    margin: 0 auto 20px;
+}
+
+h2 {
+    text-align: center;
+    color: #27548A;
+}
+
+h1 {
+    text-align: center;
+    color: #27548A;
+    text-shadow: 0 0 10px #DDA853, 0 0 20px #DDA853, 0 0 30px #DDA853, 0 0 40px #DDA853;
+}
+
+h1:hover {
+    text-shadow: 0 0 20px #DDA853, 0 0 30px #DDA853, 0 0 40px #DDA853, 0 0 50px #DDA853;
+}
+
+form {
+    margin-bottom: 30px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="url"],
+input[type="number"],
+select {
+    width: 50%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    background-color: #fefefe;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Softer color change on focus and hover */
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="url"]:focus,
+input[type="number"]:focus,
+select:focus,
+input[type="text"]:hover,
+input[type="password"]:hover,
+input[type="url"]:hover,
+input[type="number"]:hover,
+select:hover {
+    background-color: #F1E8D0;
+    border-color: #27548A;
+    transform: scale(1.05);
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Button Styles */
+button,
+.logoutButton,
+#popupModal button {
+    background-color: #183B4E;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Button Hover (All blue) */
+button:hover,
+.logoutButton:hover,
+#popupModal button:hover {
+    background-color: #27548A !important;
+    color: #F5EEDC !important;
+    transform: scale(1.1);
+}
+
+/* Logout button specific */
+.logoutButton {
+    background-color: #DDA853;
+    color: #183B4E;
+}
+
+#submissionCount, #aggregationCount {
+    font-weight: bold;
+    color: #183B4E;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.button-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+label {
+    color: #183B4E;
+    font-weight: bold;
+}
+
+/* Label Hover */
+label:hover {
+    color: #27548A;
+}
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 14px;
+    color: #DDA853;
+}
+
+/* Column Layout */
+.two-columns {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.column-box {
+    flex: 1;
+    min-width: 320px;
+    background: #DDA853;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.column-box:hover {
+    background-color: #27548A;
+    color: #F5EEDC;
+    transform: scale(1.02);
+}
+
+.column-box h2 {
+    text-align: center;
+    color: #27548A;
+    margin-bottom: 15px;
+}
+
+/* Pop-up Modal */
+#popupModal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+#popupModal .popup-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 500px;
+    text-align: center;
+}
+
+/* For loading spinner, if required */
+.spinner {
+    border: 8px solid #f3f3f3;
+    border-top: 8px solid #27548A;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1.5s linear infinite;
+    display: none;
+}
+
+.popup-msg {
+    display: none;
+    position: fixed;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #27548A;
+    color: #F5EEDC;
+    padding: 15px 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    font-family: 'Gill Sans', sans-serif;
+    font-size: 18px;
+    z-index: 1000;
+    animation: fadeInOut 2.5s ease-in-out;
+}
+
+/* Toggle Switch */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+.switch input { 
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0;
+    right: 0; bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px; width: 26px;
+    left: 4px; bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: #27548A;
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+
+@keyframes fadeInOut {
+    0%   {opacity: 0;}
+    10%  {opacity: 1;}
+    90%  {opacity: 1;}
+    100% {opacity: 0;}
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+/* BLUE THEME MODE (when toggle is on) */
+body.blue-theme {
+    background-color: #183B4E;
+    color: #F5EEDC;
+}
+
+body.blue-theme .container,
+body.blue-theme .column-box {
+    background-color: #27548A;
+    color: #F5EEDC;
+}
+
+body.blue-theme button,
+body.blue-theme .logoutButton {
+    background-color: #F5EEDC;
+    color: #183B4E;
+}
+
+body.blue-theme button:hover,
+body.blue-theme .logoutButton:hover {
+    background-color: #DDA853;
+    color: #183B4E;
+}
+
+body.blue-theme input,
+body.blue-theme select {
+    background-color: #F1E8D0;
+    color: #183B4E;
+}
+
+body.blue-theme h1, 
+body.blue-theme h2, 
+body.blue-theme label {
+    color: #F5EEDC;
+}
+
+body.blue-theme .popup-msg {
+    background-color: #DDA853;
+    color: #183B4E;
+}
+body.blue-theme *:hover {
+    color: #DDA853 !important;
+    border-color: #DDA853 !important;
+}
+

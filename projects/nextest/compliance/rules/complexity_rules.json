@@ -1,0 +1,26 @@
+[
+  {
+    "rule_id": "CMPX-001",
+    "metric": "cyclomatic",
+    "threshold": 10,
+    "severity": "MEDIUM"
+  },
+  {
+    "rule_id": "CMPX-002",
+    "metric": "cyclomatic",
+    "threshold": 20,
+    "severity": "HIGH"
+  },
+  {
+    "rule_id": "CMPX-003",
+    "metric": "function_lines",
+    "threshold": 50,
+    "severity": "MEDIUM"
+  },
+  {
+    "rule_id": "CMPX-004",
+    "metric": "nesting_depth",
+    "threshold": 4,
+    "severity": "HIGH"
+  }
+]

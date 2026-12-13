@@ -1,0 +1,18 @@
+{
+  "node_types": [
+    "Function",
+    "ASIL",
+    "MISRA_Rule",
+    "CERT_Rule",
+    "Standard",
+    "Evidence"
+  ],
+
+  "edge_types": [
+    "classified_as",
+    "violates",
+    "provides_evidence",
+    "supports",
+    "mapped_to"
+  ]
+}

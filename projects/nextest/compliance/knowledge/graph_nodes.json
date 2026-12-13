@@ -1,0 +1,43 @@
+[
+  {
+    "id": "FN_interactive_mode",
+    "type": "Function",
+    "name": "interactive_mode"
+  },
+
+  {
+    "id": "ASIL_D",
+    "type": "ASIL",
+    "name": "ASIL-D"
+  },
+
+  {
+    "id": "MISRA_001",
+    "type": "MISRA_Rule",
+    "name": "Magic Number"
+  },
+
+  {
+    "id": "CERT_STR31",
+    "type": "CERT_Rule",
+    "name": "Unsafe String Copy"
+  },
+
+  {
+    "id": "ISO26262",
+    "type": "Standard",
+    "name": "ISO 26262"
+  },
+
+  {
+    "id": "ASPICE",
+    "type": "Standard",
+    "name": "ASPICE"
+  },
+
+  {
+    "id": "CoverageReport",
+    "type": "Evidence",
+    "name": "Coverage Report"
+  }
+]

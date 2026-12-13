@@ -1,0 +1,133 @@
+﻿
+[96m  ΓòöΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòù[0m
+[96m  Γòæ[0m[1m  NexTest v4 ΓÇö DoIP Test Generator        [0m[96mΓòæ[0m
+[96m  Γòæ[0m[90m  DB cache ΓåÆ FAISS ΓåÆ Phi3 ΓåÆ Qwen3 ΓåÆ Coder[0m[96mΓòæ[0m
+[96m  ΓòÜΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓò¥[0m
+
+  [DB] FAISS index: 251 vectors
+  [90m13:57:09[0m  [94m[-- ][0m  DB: 251 entries | FAISS: 251 vectors | avg complexity: 2.4
+  [90m13:57:09[0m  [94m[-- ][0m  By model: {'claude-sonnet-4-6': 111, 'gemma2b:latest': 10, 'hand_written': 64, 'phi3:mini': 14, 'qwen-coder-14b:latest': 4, 'qwen2.5-coder:3b': 48}
+  [90m13:57:09[0m  [94m[-- ][0m  By ASIL:  {'A': 17, 'B': 47, 'C': 23, 'D': 2, 'unknown': 162}
+  [90m13:57:11[0m  [94m[-- ][0m  Ollama models: ['qwen-coder:latest', 'deepseek-coder-local:latest', 'gemma2b:latest', 'phi3:mini']
+  [90m13:57:11[0m  [94m[-- ][0m  Files to process: 36
+  [90m13:57:11[0m  [94m[-- ][0m  Processing: doip_client_generated_tests.cpp
+  [90m13:57:11[0m  [94m[-- ][0m    Found 3 functions
+  [90m13:57:11[0m  [94m[-- ][0m    getConfig                                [complexity=1 ASIL=A]
+  [90m13:57:11[0m  [92m[OK ][0m      Cache EXACT  ΓåÉ getConfig
+  [90m13:57:11[0m  [94m[-- ][0m    getEntityAddress                         [complexity=1 ASIL=unknown]
+  [DB] Loading embedding model (once per session)...
+  [DB] Ready
+    -> phi3:mini (attempt 1/2)
+    Empty response - retrying in 8s
+    -> phi3:mini (attempt 2/2)
+....
+  [90m14:01:28[0m  [92m[OK ][0m      Generated via phi3:mini + written to DB
+  [90m14:01:28[0m  [94m[-- ][0m    isPalindrome                             [complexity=3 ASIL=unknown]
+  [90m14:01:28[0m  [92m[OK ][0m      Cache EXACT  ΓåÉ isPalindrome
+  [90m14:01:28[0m  [92m[OK ][0m    Written ΓåÆ generated\doip_client_generated_tests_generated_tests.cpp
+  [90m14:01:28[0m  [94m[-- ][0m  Processing: doip_client_generated_tests_generated_tests.cpp
+  [90m14:01:28[0m  [94m[-- ][0m    Found 1 functions
+  [90m14:01:28[0m  [94m[-- ][0m    getConfig                                [complexity=1 ASIL=A]
+  [90m14:01:28[0m  [92m[OK ][0m      Cache EXACT  ΓåÉ getConfig
+  [90m14:01:28[0m  [92m[OK ][0m    Written ΓåÆ generated\doip_client_generated_tests_generated_tests_generated_tests.cpp
+  [90m14:01:28[0m  [94m[-- ][0m  Processing: doip_header_generated_tests.cpp
+  [90m14:01:28[0m  [93m[!! ][0m    No testable functions found in doip_header_generated_tests.cpp
+  [90m14:01:28[0m  [94m[-- ][0m  Processing: doip_logger_generated_tests.cpp
+  [90m14:01:28[0m  [94m[-- ][0m    Found 29 functions
+  [90m14:01:28[0m  [94m[-- ][0m    getInstance                              [complexity=1 ASIL=unknown]
+  [90m14:01:28[0m  [92m[OK ][0m      Cache EXACT  ΓåÉ instance
+  [90m14:01:28[0m  [94m[-- ][0m    testLoggerGetInstance                    [complexity=1 ASIL=A]
+  [90m14:01:28[0m  [92m[OK ][0m      Cache EXACT  ΓåÉ testLoggerGetInstance
+  [90m14:01:28[0m  [94m[-- ][0m    main                                     [complexity=1 ASIL=unknown]
+  [90m14:01:28[0m  [92m[OK ][0m      Cache EXACT  ΓåÉ main
+  [90m14:01:28[0m  [94m[-- ][0m    setLevel                                 [complexity=1 ASIL=unknown]
+  [90m14:01:28[0m  [92m[OK ][0m      Cache EXACT  ΓåÉ setLevel
+  [90m14:01:28[0m  [94m[-- ][0m    getLevel                                 [complexity=1 ASIL=unknown]
+    -> phi3:mini (attempt 1/2)
+    Empty response - retrying in 8s
+    -> phi3:mini (attempt 2/2)
+...
+  [90m14:05:30[0m  [92m[OK ][0m      Generated via phi3:mini + written to DB
+  [90m14:05:30[0m  [94m[-- ][0m    setCallback                              [complexity=1 ASIL=unknown]
+  [90m14:05:30[0m  [92m[OK ][0m      Cache EXACT  ΓåÉ setCallback
+  [90m14:05:30[0m  [94m[-- ][0m    testFunction                             [complexity=5 ASIL=unknown]
+  [90m14:05:30[0m  [92m[OK ][0m      Cache EXACT  ΓåÉ testFunction
+  [90m14:05:30[0m  [94m[-- ][0m    testLevelLessThanLevel                   [complexity=1 ASIL=unknown]
+  [90m14:05:30[0m  [92m[OK ][0m      Cache EXACT  ΓåÉ testLevelLessThanLevel
+  [90m14:05:30[0m  [94m[-- ][0m    testLevelEqualToLevel                    [complexity=1 ASIL=unknown]
+  [90m14:05:30[0m  [92m[OK ][0m      Cache PATTERN ΓåÉ testLevelLessThanLevel (cosine=0.99)
+  [90m14:05:30[0m  [94m[-- ][0m      (name adapted: testLevelLessThanLevel ΓåÆ testLevelEqualToLevel)
+  [90m14:05:30[0m  [94m[-- ][0m    testCallbackNotNull                      [complexity=1 ASIL=unknown]
+  [90m14:05:30[0m  [92m[OK ][0m      Cache EXACT  ΓåÉ testCallbackNotNull
+  [90m14:05:30[0m  [94m[-- ][0m    testCallbackNull                         [complexity=1 ASIL=unknown]
+  [90m14:05:30[0m  [92m[OK ][0m      Cache EXACT  ΓåÉ testLevelLessThanLevel
+  [90m14:05:30[0m  [94m[-- ][0m    function                                 [complexity=3 ASIL=unknown]
+  [90m14:05:30[0m  [92m[OK ][0m      Cache EXACT  ΓåÉ function
+  [90m14:05:30[0m  [94m[-- ][0m    testLogTrace                             [complexity=1 ASIL=A]
+  [90m14:05:30[0m  [92m[OK ][0m      Cache EXACT  ΓåÉ testLogTrace
+  [90m14:05:30[0m  [94m[-- ][0m    testLogInfo                              [complexity=1 ASIL=A]
+  [90m14:05:30[0m  [92m[OK ][0m      Cache PATTERN ΓåÉ testLogTrace (cosine=0.92)
+  [90m14:05:30[0m  [94m[-- ][0m      (name adapted: testLogTrace ΓåÆ testLogInfo)
+  [90m14:05:30[0m  [94m[-- ][0m    testLogWarning                           [complexity=1 ASIL=A]
+  [90m14:05:30[0m  [92m[OK ][0m      Cache PATTERN ΓåÉ testLogTrace (cosine=0.90)
+  [90m14:05:30[0m  [94m[-- ][0m      (name adapted: testLogTrace ΓåÆ testLogWarning)
+  [90m14:05:30[0m  [94m[-- ][0m    testLogError                             [complexity=1 ASIL=A]
+  [90m14:05:30[0m  [92m[OK ][0m      Cache PATTERN ΓåÉ testLogTrace (cosine=0.91)
+  [90m14:05:30[0m  [94m[-- ][0m      (name adapted: testLogTrace ΓåÆ testLogError)
+  [90m14:05:30[0m  [94m[-- ][0m    log                                      [complexity=1 ASIL=A]
+  [90m14:05:30[0m  [92m[OK ][0m      Cache EXACT  ΓåÉ log
+  [90m14:05:30[0m  [94m[-- ][0m    intVectorToHex                           [complexity=3 ASIL=unknown]
+  [90m14:05:30[0m  [92m[OK ][0m      Cache EXACT  ΓåÉ bytesToHex
+  [90m14:05:30[0m  [94m[-- ][0m    testIntVectorToHex                       [complexity=1 ASIL=unknown]
+  [90m14:05:30[0m  [92m[OK ][0m      Cache EXACT  ΓåÉ testIntVectorToHex
+  [90m14:05:30[0m  [94m[-- ][0m    assert                                   [complexity=1 ASIL=unknown]
+    -> phi3:mini (attempt 1/2)
+    Empty response - retrying in 8s
+    -> phi3:mini (attempt 2/2)
+..
+  [90m14:08:55[0m  [93m[!! ][0m      Validation failed (Function name assert not found in output) ΓÇö retrying once
+    -> phi3:mini (attempt 1/2)
+..
+  [90m14:09:31[0m  [92m[OK ][0m      Generated via phi3:mini + written to DB
+  [90m14:09:31[0m  [94m[-- ][0m    setfill                                  [complexity=6 ASIL=unknown]
+    -> phi3:mini (attempt 1/2)
+    Empty response - retrying in 8s
+    -> phi3:mini (attempt 2/2)
+    Empty response - retrying in 16s
+    All 2 attempts failed
+  [90m14:12:44[0m  [93m[!! ][0m      FAILED: setfill
+  [90m14:12:44[0m  [94m[-- ][0m    levelToString                            [complexity=5 ASIL=A]
+    -> phi3:mini (attempt 1/2)
+..
+  [90m14:14:02[0m  [92m[OK ][0m      Generated via phi3:mini + written to DB
+  [90m14:14:02[0m  [94m[-- ][0m    logMessage                               [complexity=1 ASIL=A]
+  [90m14:14:02[0m  [92m[OK ][0m      Cache EXACT  ΓåÉ defaultLog
+  [90m14:14:02[0m  [94m[-- ][0m    testLogMessage                           [complexity=3 ASIL=A]
+    -> phi3:mini (attempt 1/2)
+....
+  [90m14:16:03[0m  [93m[!! ][0m      Validation failed (No UNIT_TEST blocks found) ΓÇö retrying once
+    -> phi3:mini (attempt 1/2)
+..
+  [90m14:17:01[0m  [92m[OK ][0m      Generated via phi3:mini + written to DB
+  [90m14:17:01[0m  [94m[-- ][0m    fprintf                                  [complexity=1 ASIL=A]
+    -> phi3:mini (attempt 1/2)
+...
+  [90m14:18:08[0m  [93m[!! ][0m      Validation failed (No UNIT_TEST blocks found) ΓÇö retrying once
+    -> phi3:mini (attempt 1/2)
+.....
+  [90m14:19:16[0m  [93m[!! ][0m      Still invalid ΓÇö storing anyway, flag for review
+  [90m14:19:16[0m  [92m[OK ][0m      Generated via phi3:mini + written to DB
+  [90m14:19:16[0m  [94m[-- ][0m    custom_snprintf                          [complexity=1 ASIL=A]
+  [90m14:19:16[0m  [92m[OK ][0m      Cache EXACT  ΓåÉ formatString
+  [90m14:19:16[0m  [94m[-- ][0m    snprintf                                 [complexity=1 ASIL=A]
+    -> phi3:mini (attempt 1/2)
+...
+  [90m14:20:32[0m  [92m[OK ][0m      Generated via phi3:mini + written to DB
+  [90m14:20:32[0m  [94m[-- ][0m    getLogLevelString                        [complexity=4 ASIL=A]
+  [90m14:20:32[0m  [92m[OK ][0m      Cache PATTERN ΓåÉ levelToString (cosine=0.87)
+  [90m14:20:32[0m  [94m[-- ][0m      (name adapted: levelToString ΓåÆ getLogLevelString)
+  [90m14:20:32[0m  [94m[-- ][0m    test_getLogLevelString                   [complexity=1 ASIL=A]
+    -> phi3:mini (attempt 1/2)
+...
+  [90m14:21:34[0m  [93m[!! ][0m      Validation failed (No UNIT_TEST blocks found) ΓÇö retrying once
+    -> phi3:mini (attempt 1/2)

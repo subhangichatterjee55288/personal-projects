@@ -1,0 +1,22 @@
+[
+  {
+    "rule_id": "MISRA_M01",
+    "name": "Magic Number",
+    "severity": "MEDIUM"
+  },
+  {
+    "rule_id": "MISRA_M02",
+    "name": "Deep Nesting",
+    "severity": "HIGH"
+  },
+  {
+    "rule_id": "MISRA_M03",
+    "name": "Long Function",
+    "severity": "MEDIUM"
+  },
+  {
+    "rule_id": "MISRA_M04",
+    "name": "Too Many Parameters",
+    "severity": "MEDIUM"
+  }
+]

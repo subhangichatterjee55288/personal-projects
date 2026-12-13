@@ -1,0 +1,2593 @@
+{
+  "meta": {
+    "date": "2026-11-02",
+    "version": "NexTest v4"
+  },
+  "summary": {
+    "functions_analysed": 12,
+    "total_checklist_items": 149,
+    "total_error_guesses": 31,
+    "critical_items": 24,
+    "by_area": {
+      "Resource": 24,
+      "Exception": 12,
+      "Const": 12,
+      "Init": 12,
+      "Buffer": 18,
+      "Cast": 12,
+      "Thread": 13,
+      "Protocol": 15,
+      "Connection": 9,
+      "Security": 6,
+      "Memory": 2,
+      "Control": 2,
+      "Types": 1,
+      "Error": 2,
+      "Timing": 1,
+      "Overflow": 1,
+      "Traceability": 1,
+      "Coverage": 2,
+      "Review": 1,
+      "Independence": 1,
+      "Tool": 1,
+      "Regression": 1
+    },
+    "by_severity": {
+      "MAJOR": 57,
+      "MODERATE": 44,
+      "MINOR": 24,
+      "CRITICAL": 24
+    }
+  },
+  "master_checklists": {
+    "doip": [
+      {
+        "id": "DOIP-01",
+        "area": "Protocol",
+        "item": "Verify DoIP header magic bytes (0x02FD) are validated on receive",
+        "severity": "CRITICAL",
+        "autosar": "SWS_DoIP_00012"
+      },
+      {
+        "id": "DOIP-02",
+        "area": "Protocol",
+        "item": "Payload length field matches actual received data length",
+        "severity": "CRITICAL",
+        "autosar": "SWS_DoIP_00013"
+      },
+      {
+        "id": "DOIP-03",
+        "area": "Protocol",
+        "item": "Vehicle identification response within 200ms SLA",
+        "severity": "MAJOR",
+        "autosar": "SWS_DoIP_00021"
+      },
+      {
+        "id": "DOIP-04",
+        "area": "Protocol",
+        "item": "Routing activation rejected for unknown source address",
+        "severity": "CRITICAL",
+        "autosar": "SWS_DoIP_00031"
+      },
+      {
+        "id": "DOIP-05",
+        "area": "Protocol",
+        "item": "Diagnostic message ACK/NACK correctly mapped to UDS response",
+        "severity": "MAJOR",
+        "autosar": "SWS_DoIP_00041"
+      },
+      {
+        "id": "DOIP-06",
+        "area": "Buffer",
+        "item": "Maximum payload \u2264 65535 bytes enforced (BVA boundary)",
+        "severity": "CRITICAL",
+        "autosar": "SWS_DoIP_00015"
+      },
+      {
+        "id": "DOIP-07",
+        "area": "Buffer",
+        "item": "Empty payload (0 bytes) handled without crash",
+        "severity": "MAJOR"
+      },
+      {
+        "id": "DOIP-08",
+        "area": "Connection",
+        "item": "TCP socket FD not leaked on failed connect()",
+        "severity": "MAJOR",
+        "misra": "Rule 22.1"
+      },
+      {
+        "id": "DOIP-09",
+        "area": "Connection",
+        "item": "Socket timeout set before blocking recv()",
+        "severity": "MAJOR",
+        "autosar": "SWS_DoIP_00051"
+      },
+      {
+        "id": "DOIP-10",
+        "area": "Connection",
+        "item": "Concurrent connection limit enforced (max 15 per DoIP spec)",
+        "severity": "MODERATE"
+      },
+      {
+        "id": "DOIP-11",
+        "area": "Security",
+        "item": "No sensitive data logged at default log level",
+        "severity": "MODERATE"
+      },
+      {
+        "id": "DOIP-12",
+        "area": "Security",
+        "item": "Source address validated against allowed ECU address table",
+        "severity": "CRITICAL"
+      }
+    ],
+    "autosar": [
+      {
+        "id": "ASAR-01",
+        "area": "Memory",
+        "item": "No dynamic memory allocation in safety-critical path (ASIL-B+)",
+        "severity": "CRITICAL",
+        "misra": "Rule 18.4",
+        "autosar": "AUTOSAR_SWS_DynamicMemory"
+      },
+      {
+        "id": "ASAR-02",
+        "area": "Memory",
+        "item": "All pointers checked for nullptr before dereference",
+        "severity": "CRITICAL",
+        "misra": "Rule 1.3"
+      },
+      {
+        "id": "ASAR-03",
+        "area": "Control",
+        "item": "No goto statements (MISRA-C Rule 15.1)",
+        "severity": "MAJOR",
+        "misra": "Rule 15.1"
+      },
+      {
+        "id": "ASAR-04",
+        "area": "Control",
+        "item": "No recursion in ASIL-C/D functions",
+        "severity": "CRITICAL",
+        "misra": "Rule 17.2"
+      },
+      {
+        "id": "ASAR-05",
+        "area": "Types",
+        "item": "Fixed-width integer types used (uint8_t, uint16_t, uint32_t)",
+        "severity": "MODERATE",
+        "misra": "Rule 4.6"
+      },
+      {
+        "id": "ASAR-06",
+        "area": "Error",
+        "item": "All function return values checked (no ignored errors)",
+        "severity": "MAJOR",
+        "misra": "Rule 17.7"
+      },
+      {
+        "id": "ASAR-07",
+        "area": "Error",
+        "item": "Error path returns a specific error code (not -1 catch-all)",
+        "severity": "MODERATE"
+      },
+      {
+        "id": "ASAR-08",
+        "area": "Timing",
+        "item": "No unbounded loops in real-time path",
+        "severity": "CRITICAL",
+        "autosar": "AUTOSAR_SWS_OS_Timing"
+      },
+      {
+        "id": "ASAR-09",
+        "area": "Thread",
+        "item": "Shared data protected by mutex or atomic",
+        "severity": "CRITICAL",
+        "misra": "Rule 5.9"
+      },
+      {
+        "id": "ASAR-10",
+        "area": "Overflow",
+        "item": "Integer overflow guarded (check before arithmetic)",
+        "severity": "MAJOR",
+        "misra": "Rule 12.4"
+      }
+    ],
+    "cpp": [
+      {
+        "id": "CPP-01",
+        "area": "Resource",
+        "item": "RAII used for all resource acquisitions (sockets, files, locks)",
+        "severity": "MAJOR"
+      },
+      {
+        "id": "CPP-02",
+        "area": "Resource",
+        "item": "No raw new/delete \u2014 use smart pointers or RAII wrappers",
+        "severity": "MODERATE"
+      },
+      {
+        "id": "CPP-03",
+        "area": "Exception",
+        "item": "Exception safety: basic/strong/no-throw guarantee documented",
+        "severity": "MODERATE"
+      },
+      {
+        "id": "CPP-04",
+        "area": "Const",
+        "item": "const correctness: parameters that are not modified are const",
+        "severity": "MINOR"
+      },
+      {
+        "id": "CPP-05",
+        "area": "Init",
+        "item": "All member variables initialized in constructor",
+        "severity": "MAJOR"
+      },
+      {
+        "id": "CPP-06",
+        "area": "Buffer",
+        "item": "std::string/std::vector used instead of raw C arrays where possible",
+        "severity": "MODERATE"
+      },
+      {
+        "id": "CPP-07",
+        "area": "Cast",
+        "item": "No C-style casts \u2014 use static_cast/reinterpret_cast explicitly",
+        "severity": "MINOR"
+      },
+      {
+        "id": "CPP-08",
+        "area": "Thread",
+        "item": "Thread-safe initialization for singletons (C++11 local static)",
+        "severity": "MAJOR"
+      }
+    ],
+    "iso26262": [
+      {
+        "id": "ISO-01",
+        "area": "Traceability",
+        "item": "Each test case traces to a safety requirement (ASIL-B+)",
+        "severity": "CRITICAL",
+        "ref": "ISO 26262-6 \u00a78.4.5"
+      },
+      {
+        "id": "ISO-02",
+        "area": "Coverage",
+        "item": "ASIL-D: MC/DC coverage demonstrated for all boolean conditions",
+        "severity": "CRITICAL",
+        "ref": "ISO 26262-6 Table 12"
+      },
+      {
+        "id": "ISO-03",
+        "area": "Coverage",
+        "item": "ASIL-C: 90% branch coverage or analysis of uncovered branches",
+        "severity": "CRITICAL",
+        "ref": "ISO 26262-6 Table 12"
+      },
+      {
+        "id": "ISO-04",
+        "area": "Review",
+        "item": "Test cases peer-reviewed by second safety engineer",
+        "severity": "MAJOR",
+        "ref": "ISO 26262-6 \u00a78.4.3"
+      },
+      {
+        "id": "ISO-05",
+        "area": "Independence",
+        "item": "Test environment independent from production code build",
+        "severity": "MAJOR",
+        "ref": "ISO 26262-6 \u00a78.4.2"
+      },
+      {
+        "id": "ISO-06",
+        "area": "Tool",
+        "item": "Test tool qualified to TQL-4 or exemption documented",
+        "severity": "MAJOR",
+        "ref": "ISO 26262-8 \u00a711"
+      },
+      {
+        "id": "ISO-07",
+        "area": "Regression",
+        "item": "Full regression suite run after each safety-relevant change",
+        "severity": "CRITICAL",
+        "ref": "ISO 26262-6 \u00a79"
+      }
+    ]
+  },
+  "error_guess_patterns": [
+    {
+      "id": "EG-OBO-01",
+      "category": "Off-by-one",
+      "pattern": "Buffer loop uses < instead of <=, or vice versa",
+      "example": "for(i=0; i<len; i++) vs for(i=0; i<=len; i++)",
+      "test_idea": "Test buffer exactly at boundary (n) and n+1",
+      "triggers": [
+        "for",
+        "while",
+        "buf",
+        "len",
+        "size",
+        "count"
+      ]
+    },
+    {
+      "id": "EG-OBO-02",
+      "category": "Off-by-one",
+      "pattern": "Array indexed at [n] where valid range is [0..n-1]",
+      "example": "arr[n] instead of arr[n-1] for last element",
+      "test_idea": "Access array at max valid index and max+1",
+      "triggers": [
+        "array",
+        "vec",
+        "buf",
+        "[]"
+      ]
+    },
+    {
+      "id": "EG-NULL-01",
+      "category": "Null Pointer",
+      "pattern": "Pointer returned from factory/create not null-checked before use",
+      "example": "auto* p = createSocket(); p->send() \u2014 no null check",
+      "test_idea": "Pass null pointer, verify no crash/segfault",
+      "triggers": [
+        "create",
+        "new",
+        "get",
+        "ptr",
+        "pointer",
+        "*"
+      ]
+    },
+    {
+      "id": "EG-RACE-01",
+      "category": "Race Condition",
+      "pattern": "Connected_ flag read without lock, may be stale",
+      "example": "if(connected_) { send() } \u2014 another thread disconnects between check and send",
+      "test_idea": "Multi-thread: connect + concurrent disconnect + send",
+      "triggers": [
+        "thread",
+        "mutex",
+        "lock",
+        "connected",
+        "running"
+      ]
+    },
+    {
+      "id": "EG-TOUT-01",
+      "category": "Timeout",
+      "pattern": "recv() called without timeout \u2192 blocks indefinitely if peer dies",
+      "example": "recv(sock, buf, len, 0) \u2014 no SO_RCVTIMEO set",
+      "test_idea": "Call with peer that stops responding; expect timeout not hang",
+      "triggers": [
+        "recv",
+        "receive",
+        "wait",
+        "read",
+        "select",
+        "poll"
+      ]
+    },
+    {
+      "id": "EG-OVF-01",
+      "category": "Integer Overflow",
+      "pattern": "Payload length computed as signed int, may wrap to negative",
+      "example": "int total = hdr.length + 8; // hdr.length = UINT16_MAX \u2192 overflow",
+      "test_idea": "Pass header with length=0xFFFF, verify correct handling",
+      "triggers": [
+        "length",
+        "size",
+        "count",
+        "total",
+        "sum",
+        "+"
+      ]
+    },
+    {
+      "id": "EG-LEAK-01",
+      "category": "Resource Leak",
+      "pattern": "Socket fd not closed on early return from error path",
+      "example": "if(bind() fails) return false; // fd still open",
+      "test_idea": "Force bind failure, check fd count before/after",
+      "triggers": [
+        "socket",
+        "fd",
+        "file",
+        "open",
+        "create",
+        "connect"
+      ]
+    },
+    {
+      "id": "EG-ENDIAN-01",
+      "category": "Endianness",
+      "pattern": "Multi-byte field not converted between host and network byte order",
+      "example": "uint16_t port = 8080; send() \u2014 should be htons(8080)",
+      "test_idea": "Verify byte order with wireshark or byte-level assertion",
+      "triggers": [
+        "port",
+        "address",
+        "header",
+        "length",
+        "payload"
+      ]
+    },
+    {
+      "id": "EG-REINIT-01",
+      "category": "State",
+      "pattern": "Object reused without reset \u2014 stale state from previous call",
+      "example": "connect() called twice; second call uses stale socket fd",
+      "test_idea": "Call function twice in sequence; verify clean state each time",
+      "triggers": [
+        "connect",
+        "send",
+        "bind",
+        "init",
+        "start",
+        "open"
+      ]
+    },
+    {
+      "id": "EG-SIGNAL-01",
+      "category": "Signal Safety",
+      "pattern": "errno checked after operations that may reset it (e.g. logging)",
+      "example": "if(recv < 0) { log(msg); if(errno==EAGAIN) }  // log may reset errno",
+      "test_idea": "Verify error path captures errno before any logging call",
+      "triggers": [
+        "errno",
+        "error",
+        "log",
+        "recv",
+        "send",
+        "connect"
+      ]
+    }
+  ],
+  "few_hiccupps": {
+    "F": "Familiar \u2014 compare to functions you have tested before",
+    "E": "Explainability \u2014 can you explain why this passes/fails?",
+    "W": "World \u2014 does output match real-world DoIP protocol behavior?",
+    "H": "History \u2014 has this class of bug appeared before in automotive code?",
+    "I": "Image \u2014 does it look/feel right for an ASIL-{asil} function?",
+    "C": "Claims \u2014 does it do what the spec says?",
+    "C2": "Comparable products \u2014 how does similar OSS DoIP handle this?",
+    "U": "User \u2014 what would a tester working against this code try?",
+    "P": "Purpose \u2014 does it solve the right problem?",
+    "P2": "Product \u2014 is it consistent with the rest of the DoIP stack?",
+    "S": "Standards \u2014 does it follow MISRA, AUTOSAR, ISO 26262?"
+  },
+  "function_results": [
+    {
+      "fn_name": "printf",
+      "asil": "A",
+      "checklist_items": 8,
+      "error_guesses": 0,
+      "charters": 0,
+      "items": [
+        {
+          "id": "CPP-01",
+          "area": "Resource",
+          "item": "RAII used for all resource acquisitions (sockets, files, locks)",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "A"
+        },
+        {
+          "id": "CPP-02",
+          "area": "Resource",
+          "item": "No raw new/delete \u2014 use smart pointers or RAII wrappers",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "A"
+        },
+        {
+          "id": "CPP-03",
+          "area": "Exception",
+          "item": "Exception safety: basic/strong/no-throw guarantee documented",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "A"
+        },
+        {
+          "id": "CPP-04",
+          "area": "Const",
+          "item": "const correctness: parameters that are not modified are const",
+          "severity": "MINOR",
+          "source": "cpp",
+          "asil": "A"
+        },
+        {
+          "id": "CPP-05",
+          "area": "Init",
+          "item": "All member variables initialized in constructor",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "A"
+        },
+        {
+          "id": "CPP-06",
+          "area": "Buffer",
+          "item": "std::string/std::vector used instead of raw C arrays where possible",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "A"
+        },
+        {
+          "id": "CPP-07",
+          "area": "Cast",
+          "item": "No C-style casts \u2014 use static_cast/reinterpret_cast explicitly",
+          "severity": "MINOR",
+          "source": "cpp",
+          "asil": "A"
+        },
+        {
+          "id": "CPP-08",
+          "area": "Thread",
+          "item": "Thread-safe initialization for singletons (C++11 local static)",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "A"
+        }
+      ],
+      "guesses": [],
+      "charter_list": [],
+      "critical_items": []
+    },
+    {
+      "fn_name": "test_platform_init",
+      "asil": "unknown",
+      "checklist_items": 8,
+      "error_guesses": 2,
+      "charters": 0,
+      "items": [
+        {
+          "id": "CPP-01",
+          "area": "Resource",
+          "item": "RAII used for all resource acquisitions (sockets, files, locks)",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-02",
+          "area": "Resource",
+          "item": "No raw new/delete \u2014 use smart pointers or RAII wrappers",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-03",
+          "area": "Exception",
+          "item": "Exception safety: basic/strong/no-throw guarantee documented",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-04",
+          "area": "Const",
+          "item": "const correctness: parameters that are not modified are const",
+          "severity": "MINOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-05",
+          "area": "Init",
+          "item": "All member variables initialized in constructor",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-06",
+          "area": "Buffer",
+          "item": "std::string/std::vector used instead of raw C arrays where possible",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-07",
+          "area": "Cast",
+          "item": "No C-style casts \u2014 use static_cast/reinterpret_cast explicitly",
+          "severity": "MINOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-08",
+          "area": "Thread",
+          "item": "Thread-safe initialization for singletons (C++11 local static)",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        }
+      ],
+      "guesses": [
+        {
+          "id": "EG-OBO-01",
+          "category": "Off-by-one",
+          "pattern": "Buffer loop uses < instead of <=, or vice versa",
+          "example": "for(i=0; i<len; i++) vs for(i=0; i<=len; i++)",
+          "test_idea": "Test buffer exactly at boundary (n) and n+1",
+          "triggers": [
+            "for",
+            "while",
+            "buf",
+            "len",
+            "size",
+            "count"
+          ],
+          "fn_name": "test_platform_init",
+          "asil": "unknown"
+        },
+        {
+          "id": "EG-REINIT-01",
+          "category": "State",
+          "pattern": "Object reused without reset \u2014 stale state from previous call",
+          "example": "connect() called twice; second call uses stale socket fd",
+          "test_idea": "Call function twice in sequence; verify clean state each time",
+          "triggers": [
+            "connect",
+            "send",
+            "bind",
+            "init",
+            "start",
+            "open"
+          ],
+          "fn_name": "test_platform_init",
+          "asil": "unknown"
+        }
+      ],
+      "charter_list": [],
+      "critical_items": []
+    },
+    {
+      "fn_name": "test_modem_init",
+      "asil": "unknown",
+      "checklist_items": 8,
+      "error_guesses": 2,
+      "charters": 0,
+      "items": [
+        {
+          "id": "CPP-01",
+          "area": "Resource",
+          "item": "RAII used for all resource acquisitions (sockets, files, locks)",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-02",
+          "area": "Resource",
+          "item": "No raw new/delete \u2014 use smart pointers or RAII wrappers",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-03",
+          "area": "Exception",
+          "item": "Exception safety: basic/strong/no-throw guarantee documented",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-04",
+          "area": "Const",
+          "item": "const correctness: parameters that are not modified are const",
+          "severity": "MINOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-05",
+          "area": "Init",
+          "item": "All member variables initialized in constructor",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-06",
+          "area": "Buffer",
+          "item": "std::string/std::vector used instead of raw C arrays where possible",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-07",
+          "area": "Cast",
+          "item": "No C-style casts \u2014 use static_cast/reinterpret_cast explicitly",
+          "severity": "MINOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-08",
+          "area": "Thread",
+          "item": "Thread-safe initialization for singletons (C++11 local static)",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        }
+      ],
+      "guesses": [
+        {
+          "id": "EG-OBO-01",
+          "category": "Off-by-one",
+          "pattern": "Buffer loop uses < instead of <=, or vice versa",
+          "example": "for(i=0; i<len; i++) vs for(i=0; i<=len; i++)",
+          "test_idea": "Test buffer exactly at boundary (n) and n+1",
+          "triggers": [
+            "for",
+            "while",
+            "buf",
+            "len",
+            "size",
+            "count"
+          ],
+          "fn_name": "test_modem_init",
+          "asil": "unknown"
+        },
+        {
+          "id": "EG-REINIT-01",
+          "category": "State",
+          "pattern": "Object reused without reset \u2014 stale state from previous call",
+          "example": "connect() called twice; second call uses stale socket fd",
+          "test_idea": "Call function twice in sequence; verify clean state each time",
+          "triggers": [
+            "connect",
+            "send",
+            "bind",
+            "init",
+            "start",
+            "open"
+          ],
+          "fn_name": "test_modem_init",
+          "asil": "unknown"
+        }
+      ],
+      "charter_list": [],
+      "critical_items": []
+    },
+    {
+      "fn_name": "test_modem_get_info",
+      "asil": "unknown",
+      "checklist_items": 8,
+      "error_guesses": 2,
+      "charters": 0,
+      "items": [
+        {
+          "id": "CPP-01",
+          "area": "Resource",
+          "item": "RAII used for all resource acquisitions (sockets, files, locks)",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-02",
+          "area": "Resource",
+          "item": "No raw new/delete \u2014 use smart pointers or RAII wrappers",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-03",
+          "area": "Exception",
+          "item": "Exception safety: basic/strong/no-throw guarantee documented",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-04",
+          "area": "Const",
+          "item": "const correctness: parameters that are not modified are const",
+          "severity": "MINOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-05",
+          "area": "Init",
+          "item": "All member variables initialized in constructor",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-06",
+          "area": "Buffer",
+          "item": "std::string/std::vector used instead of raw C arrays where possible",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-07",
+          "area": "Cast",
+          "item": "No C-style casts \u2014 use static_cast/reinterpret_cast explicitly",
+          "severity": "MINOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-08",
+          "area": "Thread",
+          "item": "Thread-safe initialization for singletons (C++11 local static)",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        }
+      ],
+      "guesses": [
+        {
+          "id": "EG-OBO-01",
+          "category": "Off-by-one",
+          "pattern": "Buffer loop uses < instead of <=, or vice versa",
+          "example": "for(i=0; i<len; i++) vs for(i=0; i<=len; i++)",
+          "test_idea": "Test buffer exactly at boundary (n) and n+1",
+          "triggers": [
+            "for",
+            "while",
+            "buf",
+            "len",
+            "size",
+            "count"
+          ],
+          "fn_name": "test_modem_get_info",
+          "asil": "unknown"
+        },
+        {
+          "id": "EG-NULL-01",
+          "category": "Null Pointer",
+          "pattern": "Pointer returned from factory/create not null-checked before use",
+          "example": "auto* p = createSocket(); p->send() \u2014 no null check",
+          "test_idea": "Pass null pointer, verify no crash/segfault",
+          "triggers": [
+            "create",
+            "new",
+            "get",
+            "ptr",
+            "pointer",
+            "*"
+          ],
+          "fn_name": "test_modem_get_info",
+          "asil": "unknown"
+        }
+      ],
+      "charter_list": [],
+      "critical_items": []
+    },
+    {
+      "fn_name": "test_modem_get_sim_info",
+      "asil": "unknown",
+      "checklist_items": 8,
+      "error_guesses": 2,
+      "charters": 0,
+      "items": [
+        {
+          "id": "CPP-01",
+          "area": "Resource",
+          "item": "RAII used for all resource acquisitions (sockets, files, locks)",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-02",
+          "area": "Resource",
+          "item": "No raw new/delete \u2014 use smart pointers or RAII wrappers",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-03",
+          "area": "Exception",
+          "item": "Exception safety: basic/strong/no-throw guarantee documented",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-04",
+          "area": "Const",
+          "item": "const correctness: parameters that are not modified are const",
+          "severity": "MINOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-05",
+          "area": "Init",
+          "item": "All member variables initialized in constructor",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-06",
+          "area": "Buffer",
+          "item": "std::string/std::vector used instead of raw C arrays where possible",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-07",
+          "area": "Cast",
+          "item": "No C-style casts \u2014 use static_cast/reinterpret_cast explicitly",
+          "severity": "MINOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-08",
+          "area": "Thread",
+          "item": "Thread-safe initialization for singletons (C++11 local static)",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        }
+      ],
+      "guesses": [
+        {
+          "id": "EG-OBO-01",
+          "category": "Off-by-one",
+          "pattern": "Buffer loop uses < instead of <=, or vice versa",
+          "example": "for(i=0; i<len; i++) vs for(i=0; i<=len; i++)",
+          "test_idea": "Test buffer exactly at boundary (n) and n+1",
+          "triggers": [
+            "for",
+            "while",
+            "buf",
+            "len",
+            "size",
+            "count"
+          ],
+          "fn_name": "test_modem_get_sim_info",
+          "asil": "unknown"
+        },
+        {
+          "id": "EG-NULL-01",
+          "category": "Null Pointer",
+          "pattern": "Pointer returned from factory/create not null-checked before use",
+          "example": "auto* p = createSocket(); p->send() \u2014 no null check",
+          "test_idea": "Pass null pointer, verify no crash/segfault",
+          "triggers": [
+            "create",
+            "new",
+            "get",
+            "ptr",
+            "pointer",
+            "*"
+          ],
+          "fn_name": "test_modem_get_sim_info",
+          "asil": "unknown"
+        }
+      ],
+      "charter_list": [],
+      "critical_items": []
+    },
+    {
+      "fn_name": "test_modem_get_signal",
+      "asil": "unknown",
+      "checklist_items": 8,
+      "error_guesses": 2,
+      "charters": 0,
+      "items": [
+        {
+          "id": "CPP-01",
+          "area": "Resource",
+          "item": "RAII used for all resource acquisitions (sockets, files, locks)",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-02",
+          "area": "Resource",
+          "item": "No raw new/delete \u2014 use smart pointers or RAII wrappers",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-03",
+          "area": "Exception",
+          "item": "Exception safety: basic/strong/no-throw guarantee documented",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-04",
+          "area": "Const",
+          "item": "const correctness: parameters that are not modified are const",
+          "severity": "MINOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-05",
+          "area": "Init",
+          "item": "All member variables initialized in constructor",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-06",
+          "area": "Buffer",
+          "item": "std::string/std::vector used instead of raw C arrays where possible",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-07",
+          "area": "Cast",
+          "item": "No C-style casts \u2014 use static_cast/reinterpret_cast explicitly",
+          "severity": "MINOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-08",
+          "area": "Thread",
+          "item": "Thread-safe initialization for singletons (C++11 local static)",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        }
+      ],
+      "guesses": [
+        {
+          "id": "EG-OBO-01",
+          "category": "Off-by-one",
+          "pattern": "Buffer loop uses < instead of <=, or vice versa",
+          "example": "for(i=0; i<len; i++) vs for(i=0; i<=len; i++)",
+          "test_idea": "Test buffer exactly at boundary (n) and n+1",
+          "triggers": [
+            "for",
+            "while",
+            "buf",
+            "len",
+            "size",
+            "count"
+          ],
+          "fn_name": "test_modem_get_signal",
+          "asil": "unknown"
+        },
+        {
+          "id": "EG-NULL-01",
+          "category": "Null Pointer",
+          "pattern": "Pointer returned from factory/create not null-checked before use",
+          "example": "auto* p = createSocket(); p->send() \u2014 no null check",
+          "test_idea": "Pass null pointer, verify no crash/segfault",
+          "triggers": [
+            "create",
+            "new",
+            "get",
+            "ptr",
+            "pointer",
+            "*"
+          ],
+          "fn_name": "test_modem_get_signal",
+          "asil": "unknown"
+        }
+      ],
+      "charter_list": [],
+      "critical_items": []
+    },
+    {
+      "fn_name": "test_modem_get_network_info",
+      "asil": "unknown",
+      "checklist_items": 8,
+      "error_guesses": 2,
+      "charters": 0,
+      "items": [
+        {
+          "id": "CPP-01",
+          "area": "Resource",
+          "item": "RAII used for all resource acquisitions (sockets, files, locks)",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-02",
+          "area": "Resource",
+          "item": "No raw new/delete \u2014 use smart pointers or RAII wrappers",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-03",
+          "area": "Exception",
+          "item": "Exception safety: basic/strong/no-throw guarantee documented",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-04",
+          "area": "Const",
+          "item": "const correctness: parameters that are not modified are const",
+          "severity": "MINOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-05",
+          "area": "Init",
+          "item": "All member variables initialized in constructor",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-06",
+          "area": "Buffer",
+          "item": "std::string/std::vector used instead of raw C arrays where possible",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-07",
+          "area": "Cast",
+          "item": "No C-style casts \u2014 use static_cast/reinterpret_cast explicitly",
+          "severity": "MINOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-08",
+          "area": "Thread",
+          "item": "Thread-safe initialization for singletons (C++11 local static)",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        }
+      ],
+      "guesses": [
+        {
+          "id": "EG-OBO-01",
+          "category": "Off-by-one",
+          "pattern": "Buffer loop uses < instead of <=, or vice versa",
+          "example": "for(i=0; i<len; i++) vs for(i=0; i<=len; i++)",
+          "test_idea": "Test buffer exactly at boundary (n) and n+1",
+          "triggers": [
+            "for",
+            "while",
+            "buf",
+            "len",
+            "size",
+            "count"
+          ],
+          "fn_name": "test_modem_get_network_info",
+          "asil": "unknown"
+        },
+        {
+          "id": "EG-NULL-01",
+          "category": "Null Pointer",
+          "pattern": "Pointer returned from factory/create not null-checked before use",
+          "example": "auto* p = createSocket(); p->send() \u2014 no null check",
+          "test_idea": "Pass null pointer, verify no crash/segfault",
+          "triggers": [
+            "create",
+            "new",
+            "get",
+            "ptr",
+            "pointer",
+            "*"
+          ],
+          "fn_name": "test_modem_get_network_info",
+          "asil": "unknown"
+        }
+      ],
+      "charter_list": [],
+      "critical_items": []
+    },
+    {
+      "fn_name": "test_modem_data_session",
+      "asil": "unknown",
+      "checklist_items": 20,
+      "error_guesses": 6,
+      "charters": 0,
+      "items": [
+        {
+          "id": "DOIP-01",
+          "area": "Protocol",
+          "item": "Verify DoIP header magic bytes (0x02FD) are validated on receive",
+          "severity": "CRITICAL",
+          "autosar": "SWS_DoIP_00012",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-02",
+          "area": "Protocol",
+          "item": "Payload length field matches actual received data length",
+          "severity": "CRITICAL",
+          "autosar": "SWS_DoIP_00013",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-03",
+          "area": "Protocol",
+          "item": "Vehicle identification response within 200ms SLA",
+          "severity": "MAJOR",
+          "autosar": "SWS_DoIP_00021",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-04",
+          "area": "Protocol",
+          "item": "Routing activation rejected for unknown source address",
+          "severity": "CRITICAL",
+          "autosar": "SWS_DoIP_00031",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-05",
+          "area": "Protocol",
+          "item": "Diagnostic message ACK/NACK correctly mapped to UDS response",
+          "severity": "MAJOR",
+          "autosar": "SWS_DoIP_00041",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-06",
+          "area": "Buffer",
+          "item": "Maximum payload \u2264 65535 bytes enforced (BVA boundary)",
+          "severity": "CRITICAL",
+          "autosar": "SWS_DoIP_00015",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-07",
+          "area": "Buffer",
+          "item": "Empty payload (0 bytes) handled without crash",
+          "severity": "MAJOR",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-08",
+          "area": "Connection",
+          "item": "TCP socket FD not leaked on failed connect()",
+          "severity": "MAJOR",
+          "misra": "Rule 22.1",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-09",
+          "area": "Connection",
+          "item": "Socket timeout set before blocking recv()",
+          "severity": "MAJOR",
+          "autosar": "SWS_DoIP_00051",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-10",
+          "area": "Connection",
+          "item": "Concurrent connection limit enforced (max 15 per DoIP spec)",
+          "severity": "MODERATE",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-11",
+          "area": "Security",
+          "item": "No sensitive data logged at default log level",
+          "severity": "MODERATE",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-12",
+          "area": "Security",
+          "item": "Source address validated against allowed ECU address table",
+          "severity": "CRITICAL",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-01",
+          "area": "Resource",
+          "item": "RAII used for all resource acquisitions (sockets, files, locks)",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-02",
+          "area": "Resource",
+          "item": "No raw new/delete \u2014 use smart pointers or RAII wrappers",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-03",
+          "area": "Exception",
+          "item": "Exception safety: basic/strong/no-throw guarantee documented",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-04",
+          "area": "Const",
+          "item": "const correctness: parameters that are not modified are const",
+          "severity": "MINOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-05",
+          "area": "Init",
+          "item": "All member variables initialized in constructor",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-06",
+          "area": "Buffer",
+          "item": "std::string/std::vector used instead of raw C arrays where possible",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-07",
+          "area": "Cast",
+          "item": "No C-style casts \u2014 use static_cast/reinterpret_cast explicitly",
+          "severity": "MINOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-08",
+          "area": "Thread",
+          "item": "Thread-safe initialization for singletons (C++11 local static)",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        }
+      ],
+      "guesses": [
+        {
+          "id": "EG-OBO-01",
+          "category": "Off-by-one",
+          "pattern": "Buffer loop uses < instead of <=, or vice versa",
+          "example": "for(i=0; i<len; i++) vs for(i=0; i<=len; i++)",
+          "test_idea": "Test buffer exactly at boundary (n) and n+1",
+          "triggers": [
+            "for",
+            "while",
+            "buf",
+            "len",
+            "size",
+            "count"
+          ],
+          "fn_name": "test_modem_data_session",
+          "asil": "unknown"
+        },
+        {
+          "id": "EG-NULL-01",
+          "category": "Null Pointer",
+          "pattern": "Pointer returned from factory/create not null-checked before use",
+          "example": "auto* p = createSocket(); p->send() \u2014 no null check",
+          "test_idea": "Pass null pointer, verify no crash/segfault",
+          "triggers": [
+            "create",
+            "new",
+            "get",
+            "ptr",
+            "pointer",
+            "*"
+          ],
+          "fn_name": "test_modem_data_session",
+          "asil": "unknown"
+        },
+        {
+          "id": "EG-RACE-01",
+          "category": "Race Condition",
+          "pattern": "Connected_ flag read without lock, may be stale",
+          "example": "if(connected_) { send() } \u2014 another thread disconnects between check and send",
+          "test_idea": "Multi-thread: connect + concurrent disconnect + send",
+          "triggers": [
+            "thread",
+            "mutex",
+            "lock",
+            "connected",
+            "running"
+          ],
+          "fn_name": "test_modem_data_session",
+          "asil": "unknown"
+        },
+        {
+          "id": "EG-LEAK-01",
+          "category": "Resource Leak",
+          "pattern": "Socket fd not closed on early return from error path",
+          "example": "if(bind() fails) return false; // fd still open",
+          "test_idea": "Force bind failure, check fd count before/after",
+          "triggers": [
+            "socket",
+            "fd",
+            "file",
+            "open",
+            "create",
+            "connect"
+          ],
+          "fn_name": "test_modem_data_session",
+          "asil": "unknown"
+        },
+        {
+          "id": "EG-REINIT-01",
+          "category": "State",
+          "pattern": "Object reused without reset \u2014 stale state from previous call",
+          "example": "connect() called twice; second call uses stale socket fd",
+          "test_idea": "Call function twice in sequence; verify clean state each time",
+          "triggers": [
+            "connect",
+            "send",
+            "bind",
+            "init",
+            "start",
+            "open"
+          ],
+          "fn_name": "test_modem_data_session",
+          "asil": "unknown"
+        },
+        {
+          "id": "EG-SIGNAL-01",
+          "category": "Signal Safety",
+          "pattern": "errno checked after operations that may reset it (e.g. logging)",
+          "example": "if(recv < 0) { log(msg); if(errno==EAGAIN) }  // log may reset errno",
+          "test_idea": "Verify error path captures errno before any logging call",
+          "triggers": [
+            "errno",
+            "error",
+            "log",
+            "recv",
+            "send",
+            "connect"
+          ],
+          "fn_name": "test_modem_data_session",
+          "asil": "unknown"
+        }
+      ],
+      "charter_list": [],
+      "critical_items": [
+        {
+          "id": "DOIP-01",
+          "area": "Protocol",
+          "item": "Verify DoIP header magic bytes (0x02FD) are validated on receive",
+          "severity": "CRITICAL",
+          "autosar": "SWS_DoIP_00012",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-02",
+          "area": "Protocol",
+          "item": "Payload length field matches actual received data length",
+          "severity": "CRITICAL",
+          "autosar": "SWS_DoIP_00013",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-04",
+          "area": "Protocol",
+          "item": "Routing activation rejected for unknown source address",
+          "severity": "CRITICAL",
+          "autosar": "SWS_DoIP_00031",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-06",
+          "area": "Buffer",
+          "item": "Maximum payload \u2264 65535 bytes enforced (BVA boundary)",
+          "severity": "CRITICAL",
+          "autosar": "SWS_DoIP_00015",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-12",
+          "area": "Security",
+          "item": "Source address validated against allowed ECU address table",
+          "severity": "CRITICAL",
+          "source": "doip",
+          "asil": "unknown"
+        }
+      ]
+    },
+    {
+      "fn_name": "test_modem_send_at",
+      "asil": "B",
+      "checklist_items": 37,
+      "error_guesses": 4,
+      "charters": 0,
+      "items": [
+        {
+          "id": "DOIP-01",
+          "area": "Protocol",
+          "item": "Verify DoIP header magic bytes (0x02FD) are validated on receive",
+          "severity": "CRITICAL",
+          "autosar": "SWS_DoIP_00012",
+          "source": "doip",
+          "asil": "B"
+        },
+        {
+          "id": "DOIP-02",
+          "area": "Protocol",
+          "item": "Payload length field matches actual received data length",
+          "severity": "CRITICAL",
+          "autosar": "SWS_DoIP_00013",
+          "source": "doip",
+          "asil": "B"
+        },
+        {
+          "id": "DOIP-03",
+          "area": "Protocol",
+          "item": "Vehicle identification response within 200ms SLA",
+          "severity": "MAJOR",
+          "autosar": "SWS_DoIP_00021",
+          "source": "doip",
+          "asil": "B"
+        },
+        {
+          "id": "DOIP-04",
+          "area": "Protocol",
+          "item": "Routing activation rejected for unknown source address",
+          "severity": "CRITICAL",
+          "autosar": "SWS_DoIP_00031",
+          "source": "doip",
+          "asil": "B"
+        },
+        {
+          "id": "DOIP-05",
+          "area": "Protocol",
+          "item": "Diagnostic message ACK/NACK correctly mapped to UDS response",
+          "severity": "MAJOR",
+          "autosar": "SWS_DoIP_00041",
+          "source": "doip",
+          "asil": "B"
+        },
+        {
+          "id": "DOIP-06",
+          "area": "Buffer",
+          "item": "Maximum payload \u2264 65535 bytes enforced (BVA boundary)",
+          "severity": "CRITICAL",
+          "autosar": "SWS_DoIP_00015",
+          "source": "doip",
+          "asil": "B"
+        },
+        {
+          "id": "DOIP-07",
+          "area": "Buffer",
+          "item": "Empty payload (0 bytes) handled without crash",
+          "severity": "MAJOR",
+          "source": "doip",
+          "asil": "B"
+        },
+        {
+          "id": "DOIP-08",
+          "area": "Connection",
+          "item": "TCP socket FD not leaked on failed connect()",
+          "severity": "MAJOR",
+          "misra": "Rule 22.1",
+          "source": "doip",
+          "asil": "B"
+        },
+        {
+          "id": "DOIP-09",
+          "area": "Connection",
+          "item": "Socket timeout set before blocking recv()",
+          "severity": "MAJOR",
+          "autosar": "SWS_DoIP_00051",
+          "source": "doip",
+          "asil": "B"
+        },
+        {
+          "id": "DOIP-10",
+          "area": "Connection",
+          "item": "Concurrent connection limit enforced (max 15 per DoIP spec)",
+          "severity": "MODERATE",
+          "source": "doip",
+          "asil": "B"
+        },
+        {
+          "id": "DOIP-11",
+          "area": "Security",
+          "item": "No sensitive data logged at default log level",
+          "severity": "MODERATE",
+          "source": "doip",
+          "asil": "B"
+        },
+        {
+          "id": "DOIP-12",
+          "area": "Security",
+          "item": "Source address validated against allowed ECU address table",
+          "severity": "CRITICAL",
+          "source": "doip",
+          "asil": "B"
+        },
+        {
+          "id": "ASAR-01",
+          "area": "Memory",
+          "item": "No dynamic memory allocation in safety-critical path (ASIL-B+)",
+          "severity": "CRITICAL",
+          "misra": "Rule 18.4",
+          "autosar": "AUTOSAR_SWS_DynamicMemory",
+          "source": "autosar",
+          "asil": "B"
+        },
+        {
+          "id": "ASAR-02",
+          "area": "Memory",
+          "item": "All pointers checked for nullptr before dereference",
+          "severity": "CRITICAL",
+          "misra": "Rule 1.3",
+          "source": "autosar",
+          "asil": "B"
+        },
+        {
+          "id": "ASAR-03",
+          "area": "Control",
+          "item": "No goto statements (MISRA-C Rule 15.1)",
+          "severity": "MAJOR",
+          "misra": "Rule 15.1",
+          "source": "autosar",
+          "asil": "B"
+        },
+        {
+          "id": "ASAR-04",
+          "area": "Control",
+          "item": "No recursion in ASIL-C/D functions",
+          "severity": "CRITICAL",
+          "misra": "Rule 17.2",
+          "source": "autosar",
+          "asil": "B"
+        },
+        {
+          "id": "ASAR-05",
+          "area": "Types",
+          "item": "Fixed-width integer types used (uint8_t, uint16_t, uint32_t)",
+          "severity": "MODERATE",
+          "misra": "Rule 4.6",
+          "source": "autosar",
+          "asil": "B"
+        },
+        {
+          "id": "ASAR-06",
+          "area": "Error",
+          "item": "All function return values checked (no ignored errors)",
+          "severity": "MAJOR",
+          "misra": "Rule 17.7",
+          "source": "autosar",
+          "asil": "B"
+        },
+        {
+          "id": "ASAR-07",
+          "area": "Error",
+          "item": "Error path returns a specific error code (not -1 catch-all)",
+          "severity": "MODERATE",
+          "source": "autosar",
+          "asil": "B"
+        },
+        {
+          "id": "ASAR-08",
+          "area": "Timing",
+          "item": "No unbounded loops in real-time path",
+          "severity": "CRITICAL",
+          "autosar": "AUTOSAR_SWS_OS_Timing",
+          "source": "autosar",
+          "asil": "B"
+        },
+        {
+          "id": "ASAR-09",
+          "area": "Thread",
+          "item": "Shared data protected by mutex or atomic",
+          "severity": "CRITICAL",
+          "misra": "Rule 5.9",
+          "source": "autosar",
+          "asil": "B"
+        },
+        {
+          "id": "ASAR-10",
+          "area": "Overflow",
+          "item": "Integer overflow guarded (check before arithmetic)",
+          "severity": "MAJOR",
+          "misra": "Rule 12.4",
+          "source": "autosar",
+          "asil": "B"
+        },
+        {
+          "id": "CPP-01",
+          "area": "Resource",
+          "item": "RAII used for all resource acquisitions (sockets, files, locks)",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "B"
+        },
+        {
+          "id": "CPP-02",
+          "area": "Resource",
+          "item": "No raw new/delete \u2014 use smart pointers or RAII wrappers",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "B"
+        },
+        {
+          "id": "CPP-03",
+          "area": "Exception",
+          "item": "Exception safety: basic/strong/no-throw guarantee documented",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "B"
+        },
+        {
+          "id": "CPP-04",
+          "area": "Const",
+          "item": "const correctness: parameters that are not modified are const",
+          "severity": "MINOR",
+          "source": "cpp",
+          "asil": "B"
+        },
+        {
+          "id": "CPP-05",
+          "area": "Init",
+          "item": "All member variables initialized in constructor",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "B"
+        },
+        {
+          "id": "CPP-06",
+          "area": "Buffer",
+          "item": "std::string/std::vector used instead of raw C arrays where possible",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "B"
+        },
+        {
+          "id": "CPP-07",
+          "area": "Cast",
+          "item": "No C-style casts \u2014 use static_cast/reinterpret_cast explicitly",
+          "severity": "MINOR",
+          "source": "cpp",
+          "asil": "B"
+        },
+        {
+          "id": "CPP-08",
+          "area": "Thread",
+          "item": "Thread-safe initialization for singletons (C++11 local static)",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "B"
+        },
+        {
+          "id": "ISO-01",
+          "area": "Traceability",
+          "item": "Each test case traces to a safety requirement (ASIL-B+)",
+          "severity": "CRITICAL",
+          "ref": "ISO 26262-6 \u00a78.4.5",
+          "source": "iso26262",
+          "asil": "B"
+        },
+        {
+          "id": "ISO-02",
+          "area": "Coverage",
+          "item": "ASIL-D: MC/DC coverage demonstrated for all boolean conditions",
+          "severity": "CRITICAL",
+          "ref": "ISO 26262-6 Table 12",
+          "source": "iso26262",
+          "asil": "B"
+        },
+        {
+          "id": "ISO-03",
+          "area": "Coverage",
+          "item": "ASIL-C: 90% branch coverage or analysis of uncovered branches",
+          "severity": "CRITICAL",
+          "ref": "ISO 26262-6 Table 12",
+          "source": "iso26262",
+          "asil": "B"
+        },
+        {
+          "id": "ISO-04",
+          "area": "Review",
+          "item": "Test cases peer-reviewed by second safety engineer",
+          "severity": "MAJOR",
+          "ref": "ISO 26262-6 \u00a78.4.3",
+          "source": "iso26262",
+          "asil": "B"
+        },
+        {
+          "id": "ISO-05",
+          "area": "Independence",
+          "item": "Test environment independent from production code build",
+          "severity": "MAJOR",
+          "ref": "ISO 26262-6 \u00a78.4.2",
+          "source": "iso26262",
+          "asil": "B"
+        },
+        {
+          "id": "ISO-06",
+          "area": "Tool",
+          "item": "Test tool qualified to TQL-4 or exemption documented",
+          "severity": "MAJOR",
+          "ref": "ISO 26262-8 \u00a711",
+          "source": "iso26262",
+          "asil": "B"
+        },
+        {
+          "id": "ISO-07",
+          "area": "Regression",
+          "item": "Full regression suite run after each safety-relevant change",
+          "severity": "CRITICAL",
+          "ref": "ISO 26262-6 \u00a79",
+          "source": "iso26262",
+          "asil": "B"
+        }
+      ],
+      "guesses": [
+        {
+          "id": "EG-OBO-01",
+          "category": "Off-by-one",
+          "pattern": "Buffer loop uses < instead of <=, or vice versa",
+          "example": "for(i=0; i<len; i++) vs for(i=0; i<=len; i++)",
+          "test_idea": "Test buffer exactly at boundary (n) and n+1",
+          "triggers": [
+            "for",
+            "while",
+            "buf",
+            "len",
+            "size",
+            "count"
+          ],
+          "fn_name": "test_modem_send_at",
+          "asil": "B"
+        },
+        {
+          "id": "EG-OVF-01",
+          "category": "Integer Overflow",
+          "pattern": "Payload length computed as signed int, may wrap to negative",
+          "example": "int total = hdr.length + 8; // hdr.length = UINT16_MAX \u2192 overflow",
+          "test_idea": "Pass header with length=0xFFFF, verify correct handling",
+          "triggers": [
+            "length",
+            "size",
+            "count",
+            "total",
+            "sum",
+            "+"
+          ],
+          "fn_name": "test_modem_send_at",
+          "asil": "B"
+        },
+        {
+          "id": "EG-REINIT-01",
+          "category": "State",
+          "pattern": "Object reused without reset \u2014 stale state from previous call",
+          "example": "connect() called twice; second call uses stale socket fd",
+          "test_idea": "Call function twice in sequence; verify clean state each time",
+          "triggers": [
+            "connect",
+            "send",
+            "bind",
+            "init",
+            "start",
+            "open"
+          ],
+          "fn_name": "test_modem_send_at",
+          "asil": "B"
+        },
+        {
+          "id": "EG-SIGNAL-01",
+          "category": "Signal Safety",
+          "pattern": "errno checked after operations that may reset it (e.g. logging)",
+          "example": "if(recv < 0) { log(msg); if(errno==EAGAIN) }  // log may reset errno",
+          "test_idea": "Verify error path captures errno before any logging call",
+          "triggers": [
+            "errno",
+            "error",
+            "log",
+            "recv",
+            "send",
+            "connect"
+          ],
+          "fn_name": "test_modem_send_at",
+          "asil": "B"
+        }
+      ],
+      "charter_list": [],
+      "critical_items": [
+        {
+          "id": "DOIP-01",
+          "area": "Protocol",
+          "item": "Verify DoIP header magic bytes (0x02FD) are validated on receive",
+          "severity": "CRITICAL",
+          "autosar": "SWS_DoIP_00012",
+          "source": "doip",
+          "asil": "B"
+        },
+        {
+          "id": "DOIP-02",
+          "area": "Protocol",
+          "item": "Payload length field matches actual received data length",
+          "severity": "CRITICAL",
+          "autosar": "SWS_DoIP_00013",
+          "source": "doip",
+          "asil": "B"
+        },
+        {
+          "id": "DOIP-04",
+          "area": "Protocol",
+          "item": "Routing activation rejected for unknown source address",
+          "severity": "CRITICAL",
+          "autosar": "SWS_DoIP_00031",
+          "source": "doip",
+          "asil": "B"
+        },
+        {
+          "id": "DOIP-06",
+          "area": "Buffer",
+          "item": "Maximum payload \u2264 65535 bytes enforced (BVA boundary)",
+          "severity": "CRITICAL",
+          "autosar": "SWS_DoIP_00015",
+          "source": "doip",
+          "asil": "B"
+        },
+        {
+          "id": "DOIP-12",
+          "area": "Security",
+          "item": "Source address validated against allowed ECU address table",
+          "severity": "CRITICAL",
+          "source": "doip",
+          "asil": "B"
+        },
+        {
+          "id": "ASAR-01",
+          "area": "Memory",
+          "item": "No dynamic memory allocation in safety-critical path (ASIL-B+)",
+          "severity": "CRITICAL",
+          "misra": "Rule 18.4",
+          "autosar": "AUTOSAR_SWS_DynamicMemory",
+          "source": "autosar",
+          "asil": "B"
+        },
+        {
+          "id": "ASAR-02",
+          "area": "Memory",
+          "item": "All pointers checked for nullptr before dereference",
+          "severity": "CRITICAL",
+          "misra": "Rule 1.3",
+          "source": "autosar",
+          "asil": "B"
+        },
+        {
+          "id": "ASAR-04",
+          "area": "Control",
+          "item": "No recursion in ASIL-C/D functions",
+          "severity": "CRITICAL",
+          "misra": "Rule 17.2",
+          "source": "autosar",
+          "asil": "B"
+        },
+        {
+          "id": "ASAR-08",
+          "area": "Timing",
+          "item": "No unbounded loops in real-time path",
+          "severity": "CRITICAL",
+          "autosar": "AUTOSAR_SWS_OS_Timing",
+          "source": "autosar",
+          "asil": "B"
+        },
+        {
+          "id": "ASAR-09",
+          "area": "Thread",
+          "item": "Shared data protected by mutex or atomic",
+          "severity": "CRITICAL",
+          "misra": "Rule 5.9",
+          "source": "autosar",
+          "asil": "B"
+        },
+        {
+          "id": "ISO-01",
+          "area": "Traceability",
+          "item": "Each test case traces to a safety requirement (ASIL-B+)",
+          "severity": "CRITICAL",
+          "ref": "ISO 26262-6 \u00a78.4.5",
+          "source": "iso26262",
+          "asil": "B"
+        },
+        {
+          "id": "ISO-02",
+          "area": "Coverage",
+          "item": "ASIL-D: MC/DC coverage demonstrated for all boolean conditions",
+          "severity": "CRITICAL",
+          "ref": "ISO 26262-6 Table 12",
+          "source": "iso26262",
+          "asil": "B"
+        },
+        {
+          "id": "ISO-03",
+          "area": "Coverage",
+          "item": "ASIL-C: 90% branch coverage or analysis of uncovered branches",
+          "severity": "CRITICAL",
+          "ref": "ISO 26262-6 Table 12",
+          "source": "iso26262",
+          "asil": "B"
+        },
+        {
+          "id": "ISO-07",
+          "area": "Regression",
+          "item": "Full regression suite run after each safety-relevant change",
+          "severity": "CRITICAL",
+          "ref": "ISO 26262-6 \u00a79",
+          "source": "iso26262",
+          "asil": "B"
+        }
+      ]
+    },
+    {
+      "fn_name": "test_modem_deinit",
+      "asil": "unknown",
+      "checklist_items": 8,
+      "error_guesses": 2,
+      "charters": 0,
+      "items": [
+        {
+          "id": "CPP-01",
+          "area": "Resource",
+          "item": "RAII used for all resource acquisitions (sockets, files, locks)",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-02",
+          "area": "Resource",
+          "item": "No raw new/delete \u2014 use smart pointers or RAII wrappers",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-03",
+          "area": "Exception",
+          "item": "Exception safety: basic/strong/no-throw guarantee documented",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-04",
+          "area": "Const",
+          "item": "const correctness: parameters that are not modified are const",
+          "severity": "MINOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-05",
+          "area": "Init",
+          "item": "All member variables initialized in constructor",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-06",
+          "area": "Buffer",
+          "item": "std::string/std::vector used instead of raw C arrays where possible",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-07",
+          "area": "Cast",
+          "item": "No C-style casts \u2014 use static_cast/reinterpret_cast explicitly",
+          "severity": "MINOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-08",
+          "area": "Thread",
+          "item": "Thread-safe initialization for singletons (C++11 local static)",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        }
+      ],
+      "guesses": [
+        {
+          "id": "EG-OBO-01",
+          "category": "Off-by-one",
+          "pattern": "Buffer loop uses < instead of <=, or vice versa",
+          "example": "for(i=0; i<len; i++) vs for(i=0; i<=len; i++)",
+          "test_idea": "Test buffer exactly at boundary (n) and n+1",
+          "triggers": [
+            "for",
+            "while",
+            "buf",
+            "len",
+            "size",
+            "count"
+          ],
+          "fn_name": "test_modem_deinit",
+          "asil": "unknown"
+        },
+        {
+          "id": "EG-REINIT-01",
+          "category": "State",
+          "pattern": "Object reused without reset \u2014 stale state from previous call",
+          "example": "connect() called twice; second call uses stale socket fd",
+          "test_idea": "Call function twice in sequence; verify clean state each time",
+          "triggers": [
+            "connect",
+            "send",
+            "bind",
+            "init",
+            "start",
+            "open"
+          ],
+          "fn_name": "test_modem_deinit",
+          "asil": "unknown"
+        }
+      ],
+      "charter_list": [],
+      "critical_items": []
+    },
+    {
+      "fn_name": "test_platform_deinit",
+      "asil": "unknown",
+      "checklist_items": 8,
+      "error_guesses": 2,
+      "charters": 0,
+      "items": [
+        {
+          "id": "CPP-01",
+          "area": "Resource",
+          "item": "RAII used for all resource acquisitions (sockets, files, locks)",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-02",
+          "area": "Resource",
+          "item": "No raw new/delete \u2014 use smart pointers or RAII wrappers",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-03",
+          "area": "Exception",
+          "item": "Exception safety: basic/strong/no-throw guarantee documented",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-04",
+          "area": "Const",
+          "item": "const correctness: parameters that are not modified are const",
+          "severity": "MINOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-05",
+          "area": "Init",
+          "item": "All member variables initialized in constructor",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-06",
+          "area": "Buffer",
+          "item": "std::string/std::vector used instead of raw C arrays where possible",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-07",
+          "area": "Cast",
+          "item": "No C-style casts \u2014 use static_cast/reinterpret_cast explicitly",
+          "severity": "MINOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-08",
+          "area": "Thread",
+          "item": "Thread-safe initialization for singletons (C++11 local static)",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        }
+      ],
+      "guesses": [
+        {
+          "id": "EG-OBO-01",
+          "category": "Off-by-one",
+          "pattern": "Buffer loop uses < instead of <=, or vice versa",
+          "example": "for(i=0; i<len; i++) vs for(i=0; i<=len; i++)",
+          "test_idea": "Test buffer exactly at boundary (n) and n+1",
+          "triggers": [
+            "for",
+            "while",
+            "buf",
+            "len",
+            "size",
+            "count"
+          ],
+          "fn_name": "test_platform_deinit",
+          "asil": "unknown"
+        },
+        {
+          "id": "EG-REINIT-01",
+          "category": "State",
+          "pattern": "Object reused without reset \u2014 stale state from previous call",
+          "example": "connect() called twice; second call uses stale socket fd",
+          "test_idea": "Call function twice in sequence; verify clean state each time",
+          "triggers": [
+            "connect",
+            "send",
+            "bind",
+            "init",
+            "start",
+            "open"
+          ],
+          "fn_name": "test_platform_deinit",
+          "asil": "unknown"
+        }
+      ],
+      "charter_list": [],
+      "critical_items": []
+    },
+    {
+      "fn_name": "main",
+      "asil": "unknown",
+      "checklist_items": 20,
+      "error_guesses": 5,
+      "charters": 0,
+      "items": [
+        {
+          "id": "DOIP-01",
+          "area": "Protocol",
+          "item": "Verify DoIP header magic bytes (0x02FD) are validated on receive",
+          "severity": "CRITICAL",
+          "autosar": "SWS_DoIP_00012",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-02",
+          "area": "Protocol",
+          "item": "Payload length field matches actual received data length",
+          "severity": "CRITICAL",
+          "autosar": "SWS_DoIP_00013",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-03",
+          "area": "Protocol",
+          "item": "Vehicle identification response within 200ms SLA",
+          "severity": "MAJOR",
+          "autosar": "SWS_DoIP_00021",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-04",
+          "area": "Protocol",
+          "item": "Routing activation rejected for unknown source address",
+          "severity": "CRITICAL",
+          "autosar": "SWS_DoIP_00031",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-05",
+          "area": "Protocol",
+          "item": "Diagnostic message ACK/NACK correctly mapped to UDS response",
+          "severity": "MAJOR",
+          "autosar": "SWS_DoIP_00041",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-06",
+          "area": "Buffer",
+          "item": "Maximum payload \u2264 65535 bytes enforced (BVA boundary)",
+          "severity": "CRITICAL",
+          "autosar": "SWS_DoIP_00015",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-07",
+          "area": "Buffer",
+          "item": "Empty payload (0 bytes) handled without crash",
+          "severity": "MAJOR",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-08",
+          "area": "Connection",
+          "item": "TCP socket FD not leaked on failed connect()",
+          "severity": "MAJOR",
+          "misra": "Rule 22.1",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-09",
+          "area": "Connection",
+          "item": "Socket timeout set before blocking recv()",
+          "severity": "MAJOR",
+          "autosar": "SWS_DoIP_00051",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-10",
+          "area": "Connection",
+          "item": "Concurrent connection limit enforced (max 15 per DoIP spec)",
+          "severity": "MODERATE",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-11",
+          "area": "Security",
+          "item": "No sensitive data logged at default log level",
+          "severity": "MODERATE",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-12",
+          "area": "Security",
+          "item": "Source address validated against allowed ECU address table",
+          "severity": "CRITICAL",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-01",
+          "area": "Resource",
+          "item": "RAII used for all resource acquisitions (sockets, files, locks)",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-02",
+          "area": "Resource",
+          "item": "No raw new/delete \u2014 use smart pointers or RAII wrappers",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-03",
+          "area": "Exception",
+          "item": "Exception safety: basic/strong/no-throw guarantee documented",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-04",
+          "area": "Const",
+          "item": "const correctness: parameters that are not modified are const",
+          "severity": "MINOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-05",
+          "area": "Init",
+          "item": "All member variables initialized in constructor",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-06",
+          "area": "Buffer",
+          "item": "std::string/std::vector used instead of raw C arrays where possible",
+          "severity": "MODERATE",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-07",
+          "area": "Cast",
+          "item": "No C-style casts \u2014 use static_cast/reinterpret_cast explicitly",
+          "severity": "MINOR",
+          "source": "cpp",
+          "asil": "unknown"
+        },
+        {
+          "id": "CPP-08",
+          "area": "Thread",
+          "item": "Thread-safe initialization for singletons (C++11 local static)",
+          "severity": "MAJOR",
+          "source": "cpp",
+          "asil": "unknown"
+        }
+      ],
+      "guesses": [
+        {
+          "id": "EG-OBO-01",
+          "category": "Off-by-one",
+          "pattern": "Buffer loop uses < instead of <=, or vice versa",
+          "example": "for(i=0; i<len; i++) vs for(i=0; i<=len; i++)",
+          "test_idea": "Test buffer exactly at boundary (n) and n+1",
+          "triggers": [
+            "for",
+            "while",
+            "buf",
+            "len",
+            "size",
+            "count"
+          ],
+          "fn_name": "main",
+          "asil": "unknown"
+        },
+        {
+          "id": "EG-NULL-01",
+          "category": "Null Pointer",
+          "pattern": "Pointer returned from factory/create not null-checked before use",
+          "example": "auto* p = createSocket(); p->send() \u2014 no null check",
+          "test_idea": "Pass null pointer, verify no crash/segfault",
+          "triggers": [
+            "create",
+            "new",
+            "get",
+            "ptr",
+            "pointer",
+            "*"
+          ],
+          "fn_name": "main",
+          "asil": "unknown"
+        },
+        {
+          "id": "EG-OVF-01",
+          "category": "Integer Overflow",
+          "pattern": "Payload length computed as signed int, may wrap to negative",
+          "example": "int total = hdr.length + 8; // hdr.length = UINT16_MAX \u2192 overflow",
+          "test_idea": "Pass header with length=0xFFFF, verify correct handling",
+          "triggers": [
+            "length",
+            "size",
+            "count",
+            "total",
+            "sum",
+            "+"
+          ],
+          "fn_name": "main",
+          "asil": "unknown"
+        },
+        {
+          "id": "EG-REINIT-01",
+          "category": "State",
+          "pattern": "Object reused without reset \u2014 stale state from previous call",
+          "example": "connect() called twice; second call uses stale socket fd",
+          "test_idea": "Call function twice in sequence; verify clean state each time",
+          "triggers": [
+            "connect",
+            "send",
+            "bind",
+            "init",
+            "start",
+            "open"
+          ],
+          "fn_name": "main",
+          "asil": "unknown"
+        },
+        {
+          "id": "EG-SIGNAL-01",
+          "category": "Signal Safety",
+          "pattern": "errno checked after operations that may reset it (e.g. logging)",
+          "example": "if(recv < 0) { log(msg); if(errno==EAGAIN) }  // log may reset errno",
+          "test_idea": "Verify error path captures errno before any logging call",
+          "triggers": [
+            "errno",
+            "error",
+            "log",
+            "recv",
+            "send",
+            "connect"
+          ],
+          "fn_name": "main",
+          "asil": "unknown"
+        }
+      ],
+      "charter_list": [],
+      "critical_items": [
+        {
+          "id": "DOIP-01",
+          "area": "Protocol",
+          "item": "Verify DoIP header magic bytes (0x02FD) are validated on receive",
+          "severity": "CRITICAL",
+          "autosar": "SWS_DoIP_00012",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-02",
+          "area": "Protocol",
+          "item": "Payload length field matches actual received data length",
+          "severity": "CRITICAL",
+          "autosar": "SWS_DoIP_00013",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-04",
+          "area": "Protocol",
+          "item": "Routing activation rejected for unknown source address",
+          "severity": "CRITICAL",
+          "autosar": "SWS_DoIP_00031",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-06",
+          "area": "Buffer",
+          "item": "Maximum payload \u2264 65535 bytes enforced (BVA boundary)",
+          "severity": "CRITICAL",
+          "autosar": "SWS_DoIP_00015",
+          "source": "doip",
+          "asil": "unknown"
+        },
+        {
+          "id": "DOIP-12",
+          "area": "Security",
+          "item": "Source address validated against allowed ECU address table",
+          "severity": "CRITICAL",
+          "source": "doip",
+          "asil": "unknown"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,551 @@
+{
+  "timestamp": "2026-10-07 12:57:02",
+  "files": 12,
+  "total_tests": 525,
+  "assert_count": 1265,
+  "boundary_tests": 260,
+  "fault_tests": 263,
+  "estimated_branch_coverage": 19.3,
+  "compile_results": [
+    {
+      "file": "CanMessageProcessor_generated_tests.cpp",
+      "ok": null,
+      "errors": []
+    },
+    {
+      "file": "doip_client_generated_tests.cpp",
+      "ok": null,
+      "errors": []
+    },
+    {
+      "file": "doip_server_generated_tests.cpp",
+      "ok": null,
+      "errors": []
+    },
+    {
+      "file": "doip_socket_generated_tests.cpp",
+      "ok": null,
+      "errors": []
+    },
+    {
+      "file": "doip_tp_generated_tests.cpp",
+      "ok": null,
+      "errors": []
+    },
+    {
+      "file": "test_dead_reckoning_generated_tests.cpp",
+      "ok": null,
+      "errors": []
+    },
+    {
+      "file": "test_ecall_generated_tests.cpp",
+      "ok": null,
+      "errors": []
+    },
+    {
+      "file": "test_fwupdate_generated_tests.cpp",
+      "ok": null,
+      "errors": []
+    },
+    {
+      "file": "test_gnss_generated_tests.cpp",
+      "ok": null,
+      "errors": []
+    },
+    {
+      "file": "test_gnss_route_generated_tests.cpp",
+      "ok": null,
+      "errors": []
+    },
+    {
+      "file": "test_modem_generated_tests.cpp",
+      "ok": null,
+      "errors": []
+    },
+    {
+      "file": "test_sms_generated_tests.cpp",
+      "ok": null,
+      "errors": []
+    }
+  ],
+  "coverage_gaps": [],
+  "pyramid": {
+    "unit": 525,
+    "integration": 0,
+    "system": 0,
+    "acceptance": 0
+  },
+  "per_file": [
+    {
+      "test_file": "generated\\CanMessageProcessor_generated_tests.cpp",
+      "total_tests": 10,
+      "assert_count": 25,
+      "asserts_per_test": 2.5,
+      "suite_count": 2,
+      "nominal_tests": 1,
+      "boundary_tests": 3,
+      "fault_tests": 5,
+      "regression_tests": 0,
+      "estimated_branch_coverage": 18.5,
+      "coverage_gaps": [],
+      "pyramid": {
+        "unit": 10,
+        "integration": 0,
+        "system": 0,
+        "acceptance": 0
+      },
+      "suites": {
+        "getFaultStatus": 5,
+        "Main": 5
+      },
+      "compile": {
+        "ok": null,
+        "errors": [],
+        "warnings": [
+          "g++ not found \u2014 compile check skipped"
+        ],
+        "compiler": null
+      }
+    },
+    {
+      "test_file": "generated\\doip_client_generated_tests.cpp",
+      "total_tests": 135,
+      "assert_count": 271,
+      "asserts_per_test": 2.0,
+      "suite_count": 32,
+      "nominal_tests": 34,
+      "boundary_tests": 68,
+      "fault_tests": 67,
+      "regression_tests": 0,
+      "estimated_branch_coverage": 30.1,
+      "coverage_gaps": [],
+      "pyramid": {
+        "unit": 135,
+        "integration": 0,
+        "system": 0,
+        "acceptance": 0
+      },
+      "suites": {
+        "disconnect": 8,
+        "setConfig": 4,
+        "setTpConfig": 4,
+        "discoverVehicles": 4,
+        "discoverVehicleByVIN": 4,
+        "discoverVehicleByEID": 4,
+        "connect": 4,
+        "connectionCallback_": 4,
+        "isConnected": 4,
+        "activateRouting": 4,
+        "sendDiagnosticMessage": 8,
+        "sendDiagnosticMessageWithTP": 4,
+        "sendDiagnosticMessageAsync": 4,
+        "getEntityStatus": 4,
+        "getDiagPowerMode": 4,
+        "setDiagResponseCallback": 4,
+        "setConnectionCallback": 4,
+        "setErrorCallback": 4,
+        "getRemoteAddress": 4,
+        "getRemotePort": 4,
+        "receiverThread": 4,
+        "handleIncomingMessage": 4,
+        "handleAliveCheckRequest": 4,
+        "storeResponse": 4,
+        "storeDiagnosticPositiveAck": 4,
+        "handleDiagnosticMessageNegativeAck": 4,
+        "handleDiagnosticMessage": 3,
+        "waitForResponse": 4,
+        "processTPData": 4,
+        "handleFlowControl": 4,
+        "isValidPciType": 4,
+        "getTPFrameType": 4
+      },
+      "compile": {
+        "ok": null,
+        "errors": [],
+        "warnings": [
+          "g++ not found \u2014 compile check skipped"
+        ],
+        "compiler": null
+      }
+    },
+    {
+      "test_file": "generated\\doip_server_generated_tests.cpp",
+      "total_tests": 116,
+      "assert_count": 218,
+      "asserts_per_test": 1.9,
+      "suite_count": 28,
+      "nominal_tests": 29,
+      "boundary_tests": 58,
+      "fault_tests": 58,
+      "regression_tests": 0,
+      "estimated_branch_coverage": 30.0,
+      "coverage_gaps": [],
+      "pyramid": {
+        "unit": 116,
+        "integration": 0,
+        "system": 0,
+        "acceptance": 0
+      },
+      "suites": {
+        "stop": 8,
+        "setConfig": 4,
+        "start": 4,
+        "setDiagRequestCallback": 4,
+        "setConnectionCallback": 4,
+        "setErrorCallback": 4,
+        "sendDiagnosticMessage": 4,
+        "setVehicleInfo": 4,
+        "setEntityStatus": 4,
+        "setPowerMode": 4,
+        "getClientCount": 4,
+        "getActiveTesters": 4,
+        "tcpAcceptThread": 4,
+        "udpReceiverThread": 4,
+        "clientReceiverThread": 4,
+        "announcePresence": 4,
+        "handleUdpMessage": 4,
+        "handleTcpMessage": 4,
+        "handleVehicleIdentificationRequest": 4,
+        "handleVehicleIdentificationRequestByEID": 4,
+        "handleVehicleIdentificationRequestByVIN": 4,
+        "handleRoutingActivationRequest": 4,
+        "handleDiagnosticMessage": 4,
+        "updateClientActivity": 4,
+        "sendEntityStatusToClient": 4,
+        "sendPowerModeResponse": 4,
+        "sendVehicleIdentificationResponse": 4,
+        "removeClient": 4
+      },
+      "compile": {
+        "ok": null,
+        "errors": [],
+        "warnings": [
+          "g++ not found \u2014 compile check skipped"
+        ],
+        "compiler": null
+      }
+    },
+    {
+      "test_file": "generated\\doip_socket_generated_tests.cpp",
+      "total_tests": 100,
+      "assert_count": 193,
+      "asserts_per_test": 1.9,
+      "suite_count": 24,
+      "nominal_tests": 25,
+      "boundary_tests": 50,
+      "fault_tests": 50,
+      "regression_tests": 0,
+      "estimated_branch_coverage": 30.0,
+      "coverage_gaps": [],
+      "pyramid": {
+        "unit": 100,
+        "integration": 0,
+        "system": 0,
+        "acceptance": 0
+      },
+      "suites": {
+        "disconnect": 8,
+        "MoveConstructor": 4,
+        "connect": 4,
+        "closeConnection": 4,
+        "connected_": 4,
+        "send": 4,
+        "waitForData": 4,
+        "receiveMessage": 4,
+        "receive": 4,
+        "getLocalIp": 4,
+        "getLocalPort": 4,
+        "assignSocket": 4,
+        "setReceiveTimeout": 4,
+        "setSendTimeout": 4,
+        "setKeepAlive": 4,
+        "setTcpNoDelay": 4,
+        "SocketMoveConstructor": 4,
+        "bindSocket": 4,
+        "enableBroadcast": 4,
+        "joinMulticastGroup": 4,
+        "sendUdpData": 4,
+        "receiveFrom": 4,
+        "makeTcpSocket": 4,
+        "makeUdpSocket": 4
+      },
+      "compile": {
+        "ok": null,
+        "errors": [],
+        "warnings": [
+          "g++ not found \u2014 compile check skipped"
+        ],
+        "compiler": null
+      }
+    },
+    {
+      "test_file": "generated\\doip_tp_generated_tests.cpp",
+      "total_tests": 108,
+      "assert_count": 258,
+      "asserts_per_test": 2.4,
+      "suite_count": 25,
+      "nominal_tests": 27,
+      "boundary_tests": 54,
+      "fault_tests": 54,
+      "regression_tests": 0,
+      "estimated_branch_coverage": 30.0,
+      "coverage_gaps": [],
+      "pyramid": {
+        "unit": 108,
+        "integration": 0,
+        "system": 0,
+        "acceptance": 0
+      },
+      "suites": {
+        "buildTPFrame": 4,
+        "parseTPFrame": 4,
+        "createSingleFrame": 4,
+        "createFirstFrame": 4,
+        "createConsecutiveFrame": 4,
+        "createFlowControlFrame": 4,
+        "setConfig": 4,
+        "setSendCallback": 4,
+        "isMultiFrame": 4,
+        "needsSegmentation": 4,
+        "startTransmission": 8,
+        "segmentData": 4,
+        "getNextFrame": 4,
+        "handleFlowControl": 4,
+        "processFrame": 4,
+        "isReassemblyComplete": 4,
+        "getReassembledData": 8,
+        "reset": 4,
+        "isSending": 4,
+        "isReceiving": 4,
+        "processReceivedFrame": 4,
+        "sendFlowControl": 4,
+        "complete_": 4,
+        "getError": 4,
+        "setTransmitCallback": 4
+      },
+      "compile": {
+        "ok": null,
+        "errors": [],
+        "warnings": [
+          "g++ not found \u2014 compile check skipped"
+        ],
+        "compiler": null
+      }
+    },
+    {
+      "test_file": "generated\\test_dead_reckoning_generated_tests.cpp",
+      "total_tests": 0,
+      "assert_count": 30,
+      "asserts_per_test": 0,
+      "suite_count": 0,
+      "nominal_tests": 0,
+      "boundary_tests": 0,
+      "fault_tests": 0,
+      "regression_tests": 0,
+      "estimated_branch_coverage": 0.0,
+      "coverage_gaps": [],
+      "pyramid": {
+        "unit": 0,
+        "integration": 0,
+        "system": 0,
+        "acceptance": 0
+      },
+      "suites": {},
+      "compile": {
+        "ok": null,
+        "errors": [],
+        "warnings": [
+          "g++ not found \u2014 compile check skipped"
+        ],
+        "compiler": null
+      }
+    },
+    {
+      "test_file": "generated\\test_ecall_generated_tests.cpp",
+      "total_tests": 36,
+      "assert_count": 125,
+      "asserts_per_test": 3.5,
+      "suite_count": 9,
+      "nominal_tests": 9,
+      "boundary_tests": 17,
+      "fault_tests": 19,
+      "regression_tests": 0,
+      "estimated_branch_coverage": 29.9,
+      "coverage_gaps": [],
+      "pyramid": {
+        "unit": 36,
+        "integration": 0,
+        "system": 0,
+        "acceptance": 0
+      },
+      "suites": {
+        "test_ecall_init": 5,
+        "test_ecall_callbacks": 4,
+        "test_ecall_test_call": 4,
+        "test_ecall_manual_trigger": 4,
+        "test_ecall_crash_simulation": 4,
+        "test_ng_ecall_status": 5,
+        "print_menu": 2,
+        "interactive_mode": 4,
+        "main": 4
+      },
+      "compile": {
+        "ok": null,
+        "errors": [],
+        "warnings": [
+          "g++ not found \u2014 compile check skipped"
+        ],
+        "compiler": null
+      }
+    },
+    {
+      "test_file": "generated\\test_fwupdate_generated_tests.cpp",
+      "total_tests": 0,
+      "assert_count": 31,
+      "asserts_per_test": 0,
+      "suite_count": 0,
+      "nominal_tests": 0,
+      "boundary_tests": 0,
+      "fault_tests": 0,
+      "regression_tests": 0,
+      "estimated_branch_coverage": 0.0,
+      "coverage_gaps": [],
+      "pyramid": {
+        "unit": 0,
+        "integration": 0,
+        "system": 0,
+        "acceptance": 0
+      },
+      "suites": {},
+      "compile": {
+        "ok": null,
+        "errors": [],
+        "warnings": [
+          "g++ not found \u2014 compile check skipped"
+        ],
+        "compiler": null
+      }
+    },
+    {
+      "test_file": "generated\\test_gnss_generated_tests.cpp",
+      "total_tests": 0,
+      "assert_count": 30,
+      "asserts_per_test": 0,
+      "suite_count": 0,
+      "nominal_tests": 0,
+      "boundary_tests": 0,
+      "fault_tests": 0,
+      "regression_tests": 0,
+      "estimated_branch_coverage": 0.0,
+      "coverage_gaps": [],
+      "pyramid": {
+        "unit": 0,
+        "integration": 0,
+        "system": 0,
+        "acceptance": 0
+      },
+      "suites": {},
+      "compile": {
+        "ok": null,
+        "errors": [],
+        "warnings": [
+          "g++ not found \u2014 compile check skipped"
+        ],
+        "compiler": null
+      }
+    },
+    {
+      "test_file": "generated\\test_gnss_route_generated_tests.cpp",
+      "total_tests": 16,
+      "assert_count": 54,
+      "asserts_per_test": 3.4,
+      "suite_count": 5,
+      "nominal_tests": 5,
+      "boundary_tests": 8,
+      "fault_tests": 8,
+      "regression_tests": 0,
+      "estimated_branch_coverage": 33.1,
+      "coverage_gaps": [],
+      "pyramid": {
+        "unit": 16,
+        "integration": 0,
+        "system": 0,
+        "acceptance": 0
+      },
+      "suites": {
+        "on_incoming_call": 4,
+        "print_position": 4,
+        "print_route_map": 2,
+        "print_menu": 2,
+        "interactive_mode": 4
+      },
+      "compile": {
+        "ok": null,
+        "errors": [],
+        "warnings": [
+          "g++ not found \u2014 compile check skipped"
+        ],
+        "compiler": null
+      }
+    },
+    {
+      "test_file": "generated\\test_modem_generated_tests.cpp",
+      "total_tests": 4,
+      "assert_count": 18,
+      "asserts_per_test": 4.5,
+      "suite_count": 1,
+      "nominal_tests": 1,
+      "boundary_tests": 2,
+      "fault_tests": 2,
+      "regression_tests": 0,
+      "estimated_branch_coverage": 30.0,
+      "coverage_gaps": [],
+      "pyramid": {
+        "unit": 4,
+        "integration": 0,
+        "system": 0,
+        "acceptance": 0
+      },
+      "suites": {
+        "main": 4
+      },
+      "compile": {
+        "ok": null,
+        "errors": [],
+        "warnings": [
+          "g++ not found \u2014 compile check skipped"
+        ],
+        "compiler": null
+      }
+    },
+    {
+      "test_file": "generated\\test_sms_generated_tests.cpp",
+      "total_tests": 0,
+      "assert_count": 12,
+      "asserts_per_test": 0,
+      "suite_count": 0,
+      "nominal_tests": 0,
+      "boundary_tests": 0,
+      "fault_tests": 0,
+      "regression_tests": 0,
+      "estimated_branch_coverage": 0.0,
+      "coverage_gaps": [],
+      "pyramid": {
+        "unit": 0,
+        "integration": 0,
+        "system": 0,
+        "acceptance": 0
+      },
+      "suites": {},
+      "compile": {
+        "ok": null,
+        "errors": [],
+        "warnings": [
+          "g++ not found \u2014 compile check skipped"
+        ],
+        "compiler": null
+      }
+    }
+  ],
+  "compile_pass_rate": null
+}

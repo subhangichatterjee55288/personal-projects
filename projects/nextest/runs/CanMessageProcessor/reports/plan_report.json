@@ -1,0 +1,401 @@
+{
+  "meta": {
+    "date": "2026-08-05",
+    "version": "NexTest v4",
+    "report": "Test Planning Report"
+  },
+  "summary": {
+    "total_functions": 7,
+    "backlog_size": 7,
+    "sprints": 6,
+    "priority_P1": 1,
+    "priority_P2": 2,
+    "priority_P3": 4,
+    "pyramid": {
+      "unit": 7,
+      "integration": 0,
+      "system": 0,
+      "acceptance": 0
+    }
+  },
+  "backlog": [
+    {
+      "name": "getFaultStatus",
+      "ret_type": "VehicleFaultStatus",
+      "complexity": 1,
+      "asil": "D",
+      "coverage": [
+        "nominal"
+      ],
+      "match_type": "EXACT",
+      "cosine": 1.0,
+      "model": "phi3:latest",
+      "status": "PASS",
+      "elapsed": 0.0,
+      "source_fn": "getFaultStatus",
+      "test_level": "Component",
+      "test_type": "Functional",
+      "technique": [],
+      "box_type": "Black-Box",
+      "loc": 1,
+      "halstead_effort": 1.6,
+      "static_flags": [],
+      "fan_out": 0,
+      "priority_rank": 1,
+      "priority_score": 11.0,
+      "pyramid_tier": "unit",
+      "pyramid_order": 1
+    },
+    {
+      "name": "parseWheelSpeeds",
+      "ret_type": "void",
+      "complexity": 3,
+      "asil": "B",
+      "coverage": [
+        "nominal",
+        "branch",
+        "floating-point",
+        "boundary"
+      ],
+      "match_type": "EXACT",
+      "cosine": 1.0,
+      "model": "phi3:latest",
+      "status": "PASS",
+      "elapsed": 0.0,
+      "source_fn": "parseWheelSpeeds",
+      "test_level": "Component",
+      "test_type": "Functional",
+      "technique": [],
+      "box_type": "Black-Box",
+      "loc": 9,
+      "halstead_effort": 1031.1,
+      "static_flags": [
+        "MAGIC_NUM"
+      ],
+      "fan_out": 1,
+      "priority_rank": 2,
+      "priority_score": 5.2,
+      "pyramid_tier": "unit",
+      "pyramid_order": 1
+    },
+    {
+      "name": "parseEngineStatus",
+      "ret_type": "auto",
+      "complexity": 2,
+      "asil": "B",
+      "coverage": [
+        "nominal",
+        "branch",
+        "floating-point",
+        "boundary"
+      ],
+      "match_type": "EXACT",
+      "cosine": 1.0,
+      "model": "phi3:latest",
+      "status": "PASS",
+      "elapsed": 0.0,
+      "source_fn": "parseEngineStatus",
+      "test_level": "Component",
+      "test_type": "Functional",
+      "technique": [],
+      "box_type": "Black-Box",
+      "loc": 5,
+      "halstead_effort": 618.4,
+      "static_flags": [],
+      "fan_out": 0,
+      "priority_rank": 3,
+      "priority_score": 4.8,
+      "pyramid_tier": "unit",
+      "pyramid_order": 1
+    },
+    {
+      "name": "processIncomingFrame",
+      "ret_type": "void",
+      "complexity": 4,
+      "asil": "unknown",
+      "coverage": [
+        "nominal",
+        "branch",
+        "boundary"
+      ],
+      "match_type": "EXACT",
+      "cosine": 1.0,
+      "model": "phi3:latest",
+      "status": "PASS",
+      "elapsed": 0.0,
+      "source_fn": "processIncomingFrame",
+      "test_level": "Component",
+      "test_type": "Functional",
+      "technique": [],
+      "box_type": "Black-Box",
+      "loc": 16,
+      "halstead_effort": 143.7,
+      "static_flags": [],
+      "fan_out": 2,
+      "priority_rank": 4,
+      "priority_score": 1.4,
+      "pyramid_tier": "unit",
+      "pyramid_order": 1
+    },
+    {
+      "name": "getEngineRpm",
+      "ret_type": "float",
+      "complexity": 1,
+      "asil": "unknown",
+      "coverage": [
+        "nominal"
+      ],
+      "match_type": "EXACT",
+      "cosine": 1.0,
+      "model": "phi3:latest",
+      "status": "PASS",
+      "elapsed": 0.0,
+      "source_fn": "getEngineRpm",
+      "test_level": "Component",
+      "test_type": "Functional",
+      "technique": [],
+      "box_type": "Black-Box",
+      "loc": 1,
+      "halstead_effort": 1.6,
+      "static_flags": [],
+      "fan_out": 0,
+      "priority_rank": 5,
+      "priority_score": 1.1,
+      "pyramid_tier": "unit",
+      "pyramid_order": 1
+    },
+    {
+      "name": "getVehicleSpeedKph",
+      "ret_type": "float",
+      "complexity": 1,
+      "asil": "unknown",
+      "coverage": [
+        "nominal"
+      ],
+      "match_type": "EXACT",
+      "cosine": 1.0,
+      "model": "phi3:latest",
+      "status": "PASS",
+      "elapsed": 0.0,
+      "source_fn": "getVehicleSpeedKph",
+      "test_level": "Component",
+      "test_type": "Functional",
+      "technique": [],
+      "box_type": "Black-Box",
+      "loc": 1,
+      "halstead_effort": 1.6,
+      "static_flags": [],
+      "fan_out": 0,
+      "priority_rank": 6,
+      "priority_score": 1.1,
+      "pyramid_tier": "unit",
+      "pyramid_order": 1
+    },
+    {
+      "name": "main",
+      "ret_type": "int",
+      "complexity": 1,
+      "asil": "unknown",
+      "coverage": [
+        "nominal",
+        "boundary"
+      ],
+      "match_type": "EXACT",
+      "cosine": 1.0,
+      "model": "phi3:latest",
+      "status": "PASS",
+      "elapsed": 0.0,
+      "source_fn": "main",
+      "test_level": "Component",
+      "test_type": "Functional",
+      "technique": [],
+      "box_type": "Black-Box",
+      "loc": 18,
+      "halstead_effort": 5029.6,
+      "static_flags": [],
+      "fan_out": 4,
+      "priority_rank": 7,
+      "priority_score": 1.1,
+      "pyramid_tier": "unit",
+      "pyramid_order": 1
+    }
+  ],
+  "sprints": [
+    {
+      "id": 0,
+      "name": "Sprint 0",
+      "desc": "Infra: DB + FAISS + Seeder",
+      "functions": 7,
+      "test_count": 13,
+      "capacity_hrs": 40,
+      "tier_counts": {
+        "unit": 7
+      },
+      "asil_counts": {
+        "D": 1,
+        "B": 2,
+        "unknown": 4
+      },
+      "status": "Done",
+      "pct": 100,
+      "fn_list": [
+        "getFaultStatus",
+        "parseWheelSpeeds",
+        "parseEngineStatus",
+        "processIncomingFrame",
+        "getEngineRpm",
+        "getVehicleSpeedKph",
+        "main"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Sprint 1",
+      "desc": "ASIL-C/D core functions (unit)",
+      "functions": 0,
+      "test_count": 0,
+      "capacity_hrs": 40,
+      "tier_counts": {},
+      "asil_counts": {},
+      "status": "Done",
+      "pct": 100,
+      "fn_list": []
+    },
+    {
+      "id": 2,
+      "name": "Sprint 2",
+      "desc": "ASIL-B engine + boundary tests",
+      "functions": 0,
+      "test_count": 0,
+      "capacity_hrs": 40,
+      "tier_counts": {},
+      "asil_counts": {},
+      "status": "In Progress",
+      "pct": 70,
+      "fn_list": []
+    },
+    {
+      "id": 3,
+      "name": "Sprint 3",
+      "desc": "Pattern classify unknowns + regression",
+      "functions": 0,
+      "test_count": 0,
+      "capacity_hrs": 40,
+      "tier_counts": {},
+      "asil_counts": {},
+      "status": "Planned",
+      "pct": 20,
+      "fn_list": []
+    },
+    {
+      "id": 4,
+      "name": "Sprint 4",
+      "desc": "Integration + E2E + ATDD scenarios",
+      "functions": 0,
+      "test_count": 0,
+      "capacity_hrs": 40,
+      "tier_counts": {},
+      "asil_counts": {},
+      "status": "Planned",
+      "pct": 0,
+      "fn_list": []
+    },
+    {
+      "id": 5,
+      "name": "Sprint 5",
+      "desc": "Regulatory sign-off + release",
+      "functions": 0,
+      "test_count": 0,
+      "capacity_hrs": 40,
+      "tier_counts": {},
+      "asil_counts": {},
+      "status": "Backlog",
+      "pct": 0,
+      "fn_list": []
+    }
+  ],
+  "estimates": {
+    "ratio": {
+      "model": "ratio",
+      "total_functions": 7,
+      "total_tests": 21,
+      "manual_tests": 0,
+      "manual_hrs": 0.0,
+      "auto_hrs": 0.1,
+      "saving_hrs": -0.1
+    },
+    "pert": {
+      "model": "pert_3point",
+      "optimistic": 8,
+      "most_likely": 12.5,
+      "pessimistic": 25,
+      "mean_hrs": 13.8,
+      "std_dev": 2.8,
+      "confidence_80": [
+        10.2,
+        17.5
+      ],
+      "confidence_95": [
+        8.2,
+        19.5
+      ]
+    },
+    "delphi": {
+      "model": "wideband_delphi",
+      "estimates": [
+        10,
+        14,
+        13,
+        12,
+        15
+      ],
+      "mean_hrs": 12.8,
+      "spread_hrs": 5,
+      "rounds": 2,
+      "consensus": 13.4,
+      "range": [
+        12.2,
+        14.6
+      ]
+    },
+    "extrapolation": {
+      "model": "extrapolation",
+      "fns_done": 7,
+      "fns_total": 14,
+      "rate_per_fn": 1.43,
+      "tests_done": 10,
+      "projected_total": 20,
+      "remaining_fns": 7
+    }
+  },
+  "release_gates": {
+    "sprint_entry": {
+      "criteria": {
+        "DB seeded (>200 vectors)": true,
+        "Ollama or cache-only mode": true,
+        "Static analysis baseline": true
+      },
+      "pass": true,
+      "fail_count": 0
+    },
+    "sprint_exit": {
+      "criteria": {
+        "Hit rate \u2265 70%": true,
+        "No CRITICAL defects": true,
+        "No open CRITICAL risks": true
+      },
+      "pass": true,
+      "fail_count": 0
+    },
+    "release": {
+      "criteria": {
+        "Avg coverage \u2265 75%": false,
+        "ASIL-unknown < 10%": true,
+        "DRE \u2265 90%": true,
+        "All P1 defects closed": true
+      },
+      "pass": false,
+      "fail_count": 1
+    }
+  }
+}

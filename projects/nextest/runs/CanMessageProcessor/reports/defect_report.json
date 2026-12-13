@@ -1,0 +1,71 @@
+{
+  "summary": {
+    "total_defects": 0
+  },
+  "metrics": {
+    "total": 0,
+    "by_severity": {
+      "CRITICAL": 0,
+      "MAJOR": 0,
+      "MODERATE": 0,
+      "MINOR": 0,
+      "TRIVIAL": 0
+    },
+    "by_priority": {
+      "P1": 0,
+      "P2": 0,
+      "P3": 0,
+      "P4": 0,
+      "P5": 0
+    },
+    "by_status": {
+      "OPEN": 0,
+      "IN_PROGRESS": 0,
+      "RESOLVED": 0,
+      "VERIFIED": 0,
+      "CLOSED": 0,
+      "DEFERRED": 0,
+      "WONT_FIX": 0
+    },
+    "open": 0,
+    "closed": 0,
+    "defect_removal_efficiency": 0.0,
+    "mean_time_to_resolve_days": null,
+    "critical_open": 0
+  },
+  "report_card": {
+    "report_type": "Defect Summary (ISO/IEC/IEEE 29119-3)",
+    "date": "2026-08-05",
+    "total_defects": 0,
+    "defect_density": 0.0,
+    "open": 0,
+    "dre_pct": 0.0,
+    "mttr_days": null,
+    "critical_open": 0,
+    "by_severity": {
+      "CRITICAL": 0,
+      "MAJOR": 0,
+      "MODERATE": 0,
+      "MINOR": 0,
+      "TRIVIAL": 0
+    },
+    "by_priority": {
+      "P1": 0,
+      "P2": 0,
+      "P3": 0,
+      "P4": 0,
+      "P5": 0
+    },
+    "by_status": {
+      "OPEN": 0,
+      "IN_PROGRESS": 0,
+      "RESOLVED": 0,
+      "VERIFIED": 0,
+      "CLOSED": 0,
+      "DEFERRED": 0,
+      "WONT_FIX": 0
+    },
+    "gate_pass": true,
+    "gate_note": "No CRITICAL open defects, <5 open"
+  }
+}

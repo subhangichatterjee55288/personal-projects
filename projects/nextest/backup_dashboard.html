@@ -1,0 +1,5026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NexTest v4 — Automotive Test Dashboard</title>
+<style>
+  :root {
+    --bg:       #0d1117;
+    --surface:  #161b22;
+    --surface2: #21262d;
+    --border:   #30363d;
+    --accent:   #58a6ff;
+    --green:    #3fb950;
+    --yellow:   #d29922;
+    --red:      #f85149;
+    --orange:   #e06c00;
+    --text:     #c9d1d9;
+    --muted:    #8b949e;
+    --radius:   8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 14px; }
+
+  /* ── Header ── */
+  header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; align-items: center; gap: 16px; }
+  header h1 { font-size: 18px; font-weight: 700; color: var(--accent); }
+  header .badge { background: var(--surface2); border: 1px solid var(--border); border-radius: 20px; padding: 3px 10px; font-size: 11px; color: var(--muted); }
+  #file-controls { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  #file-controls input[type=file] { display: none; }
+  .btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+  .btn:hover { background: var(--border); }
+  .btn.primary { background: var(--accent); color: #000; border-color: var(--accent); }
+  .btn.primary:hover { opacity: .85; }
+
+  /* ── Tab Bar ── */
+  nav { background: var(--surface); border-bottom: 1px solid var(--border); display: flex; overflow-x: auto; gap: 2px; padding: 0 12px; }
+  nav button { background: none; border: none; border-bottom: 2px solid transparent; color: var(--muted); padding: 10px 14px; cursor: pointer; font-size: 13px; white-space: nowrap; transition: all .15s; }
+  nav button:hover { color: var(--text); }
+  nav button.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ── Layout ── */
+  main { padding: 20px 24px; max-width: 1400px; margin: 0 auto; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 16px; }
+
+  /* ── Cards ── */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+  .card h3 { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+  .card .big { font-size: 32px; font-weight: 700; line-height: 1; }
+  .card .sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .card-full { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
+  .card-full h2 { font-size: 14px; font-weight: 600; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+
+  /* ── Tables ── */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: var(--surface2); color: var(--muted); font-weight: 600; text-align: left; padding: 8px 10px; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+  td { padding: 8px 10px; border-top: 1px solid var(--border); vertical-align: top; }
+  tr:hover td { background: var(--surface2); }
+
+  /* ── Severity Badges ── */
+  .sev { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+  .sev-CRITICAL { background: #3d1515; color: var(--red); }
+  .sev-MAJOR    { background: #3d2500; color: var(--orange); }
+  .sev-MODERATE { background: #3d3400; color: var(--yellow); }
+  .sev-MINOR    { background: #1a2a1a; color: var(--green); }
+  .asil-D { color: var(--red); font-weight: 700; }
+  .asil-C { color: var(--orange); font-weight: 700; }
+  .asil-B { color: var(--yellow); font-weight: 700; }
+  .asil-A { color: var(--green); }
+
+  /* ── Progress / Bar ── */
+  .bar-wrap { background: var(--surface2); border-radius: 4px; height: 10px; overflow: hidden; }
+  .bar-fill  { height: 100%; border-radius: 4px; transition: width .4s; }
+  .green { background: var(--green); }
+  .yellow { background: var(--yellow); }
+  .red    { background: var(--red); }
+  .blue   { background: var(--accent); }
+
+  /* ── Risk Matrix ── */
+  #risk-matrix { display: grid; grid-template-columns: 30px repeat(5,1fr); grid-template-rows: repeat(5,1fr) 30px; gap: 3px; width: 340px; height: 340px; }
+  .rm-cell { border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; cursor: pointer; transition: opacity .15s; }
+  .rm-cell:hover { opacity: .75; }
+  .rm-1 { background:#1a3a1a; color:var(--green); }
+  .rm-2 { background:#2a3a00; color:var(--yellow); }
+  .rm-3 { background:#3a2500; color:var(--orange); }
+  .rm-4 { background:#3a1515; color:var(--red); }
+  .rm-label { display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:10px; }
+
+  /* ── Gherkin ── */
+  .gherkin { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; font-family: 'Consolas','Courier New',monospace; font-size: 12px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; max-height: 320px; overflow-y: auto; }
+  .g-tag    { color: #7ee787; }
+  .g-kw     { color: var(--accent); font-weight: 700; }
+  .g-step   { color: var(--text); }
+  .g-comment{ color: var(--muted); font-style: italic; }
+  .g-table  { color: var(--yellow); }
+
+  /* ── Burndown ── */
+  svg text { fill: var(--muted); font-family: inherit; }
+
+  /* ── Checklist ── */
+  .chk-item { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--border); }
+  .chk-item:first-child { border-top: none; }
+  .chk-box { width: 18px; height: 18px; border: 2px solid var(--border); border-radius: 4px; flex-shrink: 0; cursor: pointer; margin-top: 1px; display: flex; align-items: center; justify-content: center; }
+  .chk-box.done { background: var(--green); border-color: var(--green); }
+  .chk-box.done::after { content: '✓'; color: #000; font-size: 12px; font-weight: 700; }
+
+  /* ── Defect form ── */
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .form-row label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+  .form-row input, .form-row select, .form-row textarea {
+    background: var(--surface2); border: 1px solid var(--border); color: var(--text);
+    padding: 6px 10px; border-radius: 6px; font-size: 13px; outline: none;
+  }
+  .form-row input:focus, .form-row select:focus { border-color: var(--accent); }
+
+  /* ── Toast ── */
+  #toast { position: fixed; bottom: 24px; right: 24px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 18px; font-size: 13px; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  #toast.show { opacity: 1; }
+
+  /* ── Loading ── */
+  #loading { position: fixed; inset: 0; background: var(--bg); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; z-index: 999; }
+  #loading .spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .tag { display: inline-block; background: var(--surface2); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; font-size: 11px; color: var(--muted); margin: 1px; }
+  .tag.doip { color: var(--accent); border-color: var(--accent); }
+  .tag.asil_c, .tag.asil_d { color: var(--red); border-color: var(--red); }
+  .tag.smoke { color: var(--green); border-color: var(--green); }
+
+  .section-hdr { font-size: 13px; font-weight: 600; color: var(--muted); margin: 20px 0 10px; text-transform: uppercase; letter-spacing: .06em; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+  .pill-blue { background: #162032; color: var(--accent); }
+  .pill-green { background: #1a2e1a; color: var(--green); }
+  .pill-red { background: #2e1a1a; color: var(--red); }
+  .pill-yellow { background: #2e2a1a; color: var(--yellow); }
+</style>
+</head>
+<body>
+
+<div id="loading">
+  <div class="spinner"></div>
+  <span style="color:var(--muted)">Loading NexTest Dashboard…</span>
+</div>
+
+<header>
+  <h1>⚡ NexTest v4</h1>
+  <span class="badge">DoIP · AUTOSAR · ISO 26262</span>
+  <span class="badge" id="hdr-source">Live: 115 functions | 575 tests</span>
+  <div id="file-controls">
+    <label class="btn" for="json-upload">📂 Load Reports</label>
+    <input type="file" id="json-upload" multiple accept=".json,.html"/>
+    <button class="btn primary" onclick="exportSummary()">⬇ Export Summary</button>
+  </div>
+</header>
+
+<nav id="tab-bar">
+  <button class="active" data-tab="overview">Overview</button>
+  <button data-tab="techniques">Techniques</button>
+  <button data-tab="coverage">Coverage</button>
+  <button data-tab="risk">Risk Register</button>
+  <button data-tab="monitor">Monitor</button>
+  <button data-tab="plan">Sprint Plan</button>
+  <button data-tab="checklist">Checklist</button>
+  <button data-tab="stories">Stories</button>
+  <button data-tab="defects">Defects</button>
+<!-- INTEGRATION_TAB_START --><button data-tab="integration">Integration Helper</button><!-- INTEGRATION_TAB_END -->
+
+</nav>
+
+<main>
+
+<!-- ══════════════════════════════════ OVERVIEW ══════════════════════════════ -->
+<div class="tab-panel active" id="tab-overview">
+  <div class="grid-4">
+    <div class="card"><h3>Functions</h3><div class="big" id="ov-fns">76</div><div class="sub">Extracted from source</div></div>
+    <div class="card"><h3>Test Cases</h3><div class="big" id="ov-tests">803</div><div class="sub">Generated (all techniques)</div></div>
+    <div class="card"><h3>Critical Items</h3><div class="big" style="color:var(--red)" id="ov-critical">—</div><div class="sub">Checklist + risk combined</div></div>
+    <div class="card"><h3>Story Points</h3><div class="big" style="color:var(--accent)" id="ov-pts">0</div><div class="sub">Sprint backlog total</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card-full">
+      <h2>Module Status</h2>
+      <table>
+        <thead><tr><th>Module</th><th>Status</th><th>Key Metric</th></tr></thead>
+        <tbody id="ov-modules"></tbody>
+      </table>
+    </div>
+    <div class="card-full">
+      <h2>ASIL Distribution</h2>
+      <div id="ov-asil-bars"></div>
+    </div>
+  </div>
+  <div class="card-full">
+    <h2>Top Risk Functions</h2>
+    <table>
+      <thead><tr><th>Function</th><th>ASIL</th><th>Complexity</th><th>Risk Score</th><th>Priority</th></tr></thead>
+      <tbody id="ov-top-risk"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ TECHNIQUES ════════════════════════════════ -->
+<div class="tab-panel" id="tab-techniques">
+  <div class="grid-4">
+    <div class="card"><h3>Total Tests</h3><div class="big" id="tq-total">—</div></div>
+    <div class="card"><h3>EP Tests</h3><div class="big" id="tq-ep">—</div><div class="sub">Equivalence Partitioning</div></div>
+    <div class="card"><h3>BVA Tests</h3><div class="big" id="tq-bva">—</div><div class="sub">Boundary Value Analysis</div></div>
+    <div class="card"><h3>Decision Table</h3><div class="big" id="tq-dt">—</div><div class="sub">Rules generated</div></div>
+  </div>
+  <div class="card-full">
+    <h2>Function Technique Matrix</h2>
+    <table>
+      <thead><tr><th>Function</th><th>ASIL</th><th>EP</th><th>BVA</th><th>Decision</th><th>State Trans.</th><th>Total</th></tr></thead>
+      <tbody id="tq-table"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ COVERAGE ══════════════════════════════════ -->
+<div class="tab-panel" id="tab-coverage">
+  <div class="grid-3">
+    <div class="card">
+      <h3>Statement Coverage</h3>
+      <div class="big" id="cov-stmt">—</div>
+      <div style="margin-top:8px"><div class="bar-wrap"><div class="bar-fill green" id="cov-stmt-bar" style="width:0%"></div></div></div>
+    </div>
+    <div class="card">
+      <h3>Branch Coverage</h3>
+      <div class="big" id="cov-branch">—</div>
+      <div style="margin-top:8px"><div class="bar-wrap"><div class="bar-fill yellow" id="cov-branch-bar" style="width:0%"></div></div></div>
+    </div>
+    <div class="card">
+      <h3>MC/DC Coverage</h3>
+      <div class="big" id="cov-mcdc">—</div>
+      <div style="margin-top:8px"><div class="bar-wrap"><div class="bar-fill blue" id="cov-mcdc-bar" style="width:0%"></div></div></div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card-full">
+      <h2>ISO 26262 Coverage Requirements</h2>
+      <table>
+        <thead><tr><th>ASIL</th><th>Stmt</th><th>Branch</th><th>MC/DC</th><th>Status</th></tr></thead>
+        <tbody id="cov-iso-table"></tbody>
+      </table>
+    </div>
+    <div class="card-full">
+      <h2>Uncovered Functions</h2>
+      <table>
+        <thead><tr><th>Function</th><th>ASIL</th><th>Stmt%</th><th>Branch%</th><th>Gap</th></tr></thead>
+        <tbody id="cov-gaps"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ RISK ══════════════════════════════════════ -->
+<div class="tab-panel" id="tab-risk">
+  <div class="grid-4">
+    <div class="card"><h3>Total Risks</h3><div class="big" id="rk-total">—</div></div>
+    <div class="card"><h3>Critical</h3><div class="big" style="color:var(--red)" id="rk-critical">—</div></div>
+    <div class="card"><h3>High</h3><div class="big" style="color:var(--orange)" id="rk-high">—</div></div>
+    <div class="card"><h3>Avg Risk Score</h3><div class="big" id="rk-avg">—</div><div class="sub">Likelihood × Impact</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card-full">
+      <h2>Risk Heat Map (Likelihood × Impact)</h2>
+      <div style="display:flex;gap:24px;align-items:flex-start">
+        <div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:6px;text-align:center">← Impact →</div>
+          <div id="risk-matrix"></div>
+          <div style="font-size:10px;color:var(--muted);margin-top:6px;text-align:center">↑ Likelihood ↑</div>
+        </div>
+        <div style="flex:1">
+          <div class="section-hdr">Legend</div>
+          <div style="display:grid;gap:6px">
+            <div><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#3a1515;vertical-align:middle;margin-right:6px"></span>Critical (score ≥ 16)</div>
+            <div><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#3a2500;vertical-align:middle;margin-right:6px"></span>High (score 9–15)</div>
+            <div><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#2a3a00;vertical-align:middle;margin-right:6px"></span>Medium (score 4–8)</div>
+            <div><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#1a3a1a;vertical-align:middle;margin-right:6px"></span>Low (score 1–3)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-full">
+      <h2>Top Risks</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Risk</th><th>Score</th><th>Mitigation</th></tr></thead>
+        <tbody id="rk-table"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ MONITOR ═══════════════════════════════════ -->
+<div class="tab-panel" id="tab-monitor">
+  <div class="grid-4">
+    <div class="card"><h3>Planned Tests</h3><div class="big" id="mn-planned">—</div></div>
+    <div class="card"><h3>Executed</h3><div class="big" style="color:var(--accent)" id="mn-executed">—</div></div>
+    <div class="card"><h3>Pass Rate</h3><div class="big" style="color:var(--green)" id="mn-pass">—</div></div>
+    <div class="card"><h3>Defect Density</h3><div class="big" style="color:var(--yellow)" id="mn-density">—</div><div class="sub">defects / KLOC</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card-full">
+      <h2>Test Progress Burndown</h2>
+      <svg id="burndown-svg" width="100%" height="220" viewBox="0 0 560 220"></svg>
+    </div>
+    <div class="card-full">
+      <h2>ISO/IEC/IEEE 29119-3 Metrics</h2>
+      <table>
+        <thead><tr><th>Metric</th><th>Value</th><th>Target</th><th>Status</th></tr></thead>
+        <tbody id="mn-metrics"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ PLAN ══════════════════════════════════════ -->
+<div class="tab-panel" id="tab-plan">
+  <div class="grid-4">
+    <div class="card"><h3>Sprints Planned</h3><div class="big" id="pl-sprints">—</div></div>
+    <div class="card"><h3>Total Story Pts</h3><div class="big" style="color:var(--accent)" id="pl-pts">—</div></div>
+    <div class="card"><h3>Velocity (est.)</h3><div class="big" id="pl-vel">—</div><div class="sub">pts / sprint</div></div>
+    <div class="card"><h3>Unplanned Risk</h3><div class="big" style="color:var(--yellow)" id="pl-risk-buf">—</div><div class="sub">buffer days</div></div>
+  </div>
+  <div class="card-full">
+    <h2>Sprint Backlog</h2>
+    <table>
+      <thead><tr><th>Sprint</th><th>Functions</th><th>Story Pts</th><th>ASIL Focus</th><th>Capacity %</th></tr></thead>
+      <tbody id="pl-table"></tbody>
+    </table>
+  </div>
+  <div class="card-full">
+    <h2>Estimation Model</h2>
+    <div id="pl-est-bars"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ CHECKLIST ═════════════════════════════════ -->
+<div class="tab-panel" id="tab-checklist">
+  <div class="grid-4">
+    <div class="card"><h3>Checklist Items</h3><div class="big" id="ck-total">—</div></div>
+    <div class="card"><h3>Critical</h3><div class="big" style="color:var(--red)" id="ck-critical">—</div></div>
+    <div class="card"><h3>Error Guesses</h3><div class="big" style="color:var(--yellow)" id="ck-guesses">—</div></div>
+    <div class="card"><h3>Completed</h3><div class="big" style="color:var(--green)" id="ck-done">0</div><div class="sub">of <span id="ck-done-of">—</span></div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card-full">
+      <h2>DoIP Protocol Checklist</h2>
+      <div id="ck-doip-list"></div>
+    </div>
+    <div class="card-full">
+      <h2>AUTOSAR Safety Checklist</h2>
+      <div id="ck-autosar-list"></div>
+    </div>
+  </div>
+  <div class="card-full">
+    <h2>Error Guessing Patterns</h2>
+    <table>
+      <thead><tr><th>ID</th><th>Category</th><th>Pattern</th><th>Test Idea</th></tr></thead>
+      <tbody id="ck-eg-table"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ STORIES ═══════════════════════════════════ -->
+<div class="tab-panel" id="tab-stories">
+  <div class="grid-4">
+    <div class="card"><h3>User Stories</h3><div class="big" id="st-total">—</div></div>
+    <div class="card"><h3>Story Points</h3><div class="big" style="color:var(--accent)" id="st-pts">—</div></div>
+    <div class="card"><h3>Epics</h3><div class="big" id="st-epics">—</div></div>
+    <div class="card"><h3>Features Generated</h3><div class="big" style="color:var(--green)" id="st-features">—</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card-full">
+      <h2>Story Cards</h2>
+      <div id="st-cards"></div>
+    </div>
+    <div class="card-full">
+      <h2>Gherkin Feature Preview</h2>
+      <div style="margin-bottom:8px">
+        <select id="gherkin-select" class="form-row" style="width:100%;padding:6px;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:6px;font-size:13px"></select>
+      </div>
+      <div class="gherkin" id="gherkin-preview">Select a function above to preview its .feature file</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ DEFECTS ═══════════════════════════════════ -->
+
+<!-- ══════════════════════════════ INTEGRATION HELPER ════════════════════════ -->
+<div class="tab-panel" id="tab-integration">
+  <div class="grid-4">
+    <div class="card"><h3>Functions Indexed</h3><div class="big" id="ig-total">&mdash;</div></div>
+    <div class="card"><h3>Modules Scanned</h3><div class="big" style="color:var(--accent)" id="ig-modules">&mdash;</div></div>
+    <div class="card"><h3>Integration Points</h3><div class="big" style="color:var(--yellow)" id="ig-points">&mdash;</div><div class="sub">Functions used across module boundaries</div></div>
+    <div class="card"><h3>Unreferenced</h3><div class="big" style="color:var(--muted)" id="ig-unref">&mdash;</div><div class="sub">Defined but never called elsewhere</div></div>
+  </div>
+  <div class="card-full">
+    <h2>Cross-Module Function Index</h2>
+    <div style="margin-bottom:10px;display:flex;gap:8px;align-items:center">
+      <input id="ig-filter" type="text" placeholder="Filter by function name or module..."
+        style="flex:1;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:6px;font-size:13px" />
+      <label style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px">
+        <input type="checkbox" id="ig-only-cross" /> Integration points only
+      </label>
+    </div>
+    <table>
+      <thead><tr><th>Function</th><th>Defined In</th><th>Cross-Module Refs</th><th>Total Refs</th></tr></thead>
+      <tbody id="ig-table"></tbody>
+    </table>
+  </div>
+  <div class="card-full" id="ig-detail-card" style="display:none">
+    <h2 id="ig-detail-title">Function Detail</h2>
+    <div id="ig-detail-body"></div>
+  </div>
+</div>
+
+<div class="tab-panel" id="tab-defects">
+  <div class="grid-4">
+    <div class="card"><h3>Total Defects</h3><div class="big" id="df-total">0</div></div>
+    <div class="card"><h3>Open</h3><div class="big" style="color:var(--red)" id="df-open">0</div></div>
+    <div class="card"><h3>Resolved</h3><div class="big" style="color:var(--green)" id="df-resolved">0</div></div>
+    <div class="card"><h3>Critical</h3><div class="big" style="color:var(--orange)" id="df-critical">0</div></div>
+  </div>
+  <div class="card-full">
+    <h2>Log New Defect (ISO/IEC/IEEE 29119-3)</h2>
+    <div class="form-row">
+      <label>Title <input id="df-title" placeholder="Short defect description"/></label>
+      <label>Function <input id="df-fn" placeholder="e.g. DoIPSocket::connect"/></label>
+    </div>
+    <div class="form-row">
+      <label>Severity
+        <select id="df-sev"><option>CRITICAL</option><option>MAJOR</option><option>MODERATE</option><option>MINOR</option></select>
+      </label>
+      <label>ASIL
+        <select id="df-asil"><option>D</option><option>C</option><option>B</option><option>A</option><option>unknown</option></select>
+      </label>
+    </div>
+    <div class="form-row">
+      <label>Steps to Reproduce <textarea id="df-steps" rows="3" placeholder="1. Call connect() with null host&#10;2. Observe crash"></textarea></label>
+      <label>Expected vs Actual <textarea id="df-expect" rows="3" placeholder="Expected: error code returned&#10;Actual: segfault"></textarea></label>
+    </div>
+    <button class="btn primary" onclick="addDefect()">+ Log Defect</button>
+  </div>
+  <div class="card-full">
+    <h2>Defect Log</h2>
+    <table>
+      <thead><tr><th>ID</th><th>Title</th><th>Function</th><th>Severity</th><th>ASIL</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="df-table"></tbody>
+    </table>
+  </div>
+</div>
+
+</main>
+
+<div id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+// State
+// ═══════════════════════════════════════════════════════════════════
+const STATE = {
+  techniques: null, coverage: null, defect: null, risk: null,
+  monitor: null, plan: null, checklist: null, stories: null,
+  integration: null,
+  defects: JSON.parse(localStorage.getItem('nextest_defects') || '[]'),
+  checkDone: JSON.parse(localStorage.getItem('nextest_checks') || '{}'),
+};
+
+let defectCounter = STATE.defects.length;
+
+// ═══════════════════════════════════════════════════════════════════
+// Tabs
+// ═══════════════════════════════════════════════════════════════════
+document.querySelectorAll('nav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ═══════════════════════════════════════════════════════════════════
+// File Upload
+// ═══════════════════════════════════════════════════════════════════
+document.getElementById('json-upload').addEventListener('change', async e => {
+  for (const file of e.target.files) {
+    try {
+      const text = await file.text();
+      const data = JSON.parse(text);
+      // Detect which report by keys
+      const name = file.name.replace('_report.json','').replace('nextest_','');
+      if (name.includes('technique'))  { STATE.techniques = data; }
+      else if (name.includes('cover')) { STATE.coverage   = data; }
+      else if (name.includes('defect')){ STATE.defect     = data; }
+      else if (name.includes('risk'))  { STATE.risk       = data; }
+      else if (name.includes('monitor')){ STATE.monitor   = data; }
+      else if (name.includes('plan'))  { STATE.plan       = data; }
+      else if (name.includes('check')) { STATE.checklist  = data; }
+      else if (name.includes('stor'))  { STATE.stories    = data; }
+      else if (name.includes('integration')) { STATE.integration = data; }
+    } catch(err) { toast('Error parsing ' + file.name); }
+  }
+  renderAll();
+  toast('Reports loaded ✓');
+  document.getElementById('hdr-source').textContent = `${e.target.files.length} report(s) loaded`;
+});
+
+// ═══════════════════════════════════════════════════════════════════
+// Demo Data (shown when no files loaded)
+// ═══════════════════════════════════════════════════════════════════
+function loadDemo() {
+  STATE.techniques = {
+    summary: { total_tests: 312, by_technique: { EP: 148, BVA: 96, Decision: 42, State: 26 } },
+    function_results: [
+      { fn_name:'DoIPSocket::connect', asil:'C', ep_count:18, bva_count:12, decision_count:6, state_count:4, total:40 },
+      { fn_name:'DoIPSocket::send',    asil:'B', ep_count:12, bva_count:8,  decision_count:4, state_count:0, total:24 },
+      { fn_name:'parseHeader',         asil:'D', ep_count:22, bva_count:16, decision_count:8, state_count:0, total:46 },
+      { fn_name:'validateAddress',     asil:'C', ep_count:10, bva_count:8,  decision_count:3, state_count:2, total:23 },
+      { fn_name:'buildResponse',       asil:'B', ep_count:8,  bva_count:6,  decision_count:2, state_count:0, total:16 },
+    ]
+  };
+  STATE.coverage = {
+    summary: { statement_pct:78.4, branch_pct:62.1, mcdc_pct:44.7 },
+    iso_requirements: [
+      { asil:'D', stmt_req:100, branch_req:100, mcdc_req:100, stmt_act:78, branch_act:62, mcdc_act:44 },
+      { asil:'C', stmt_req:100, branch_req:90,  mcdc_req:0,   stmt_act:84, branch_act:71, mcdc_act:0  },
+      { asil:'B', stmt_req:90,  branch_req:75,  mcdc_req:0,   stmt_act:91, branch_act:76, mcdc_act:0  },
+    ],
+    gaps: [
+      { fn_name:'DoIPSocket::connect', asil:'C', stmt_pct:65, branch_pct:48, gap:'Branch coverage below 90% ASIL-C target' },
+      { fn_name:'parseHeader',         asil:'D', stmt_pct:72, branch_pct:55, gap:'MC/DC required but not demonstrated' },
+      { fn_name:'handleTimeout',       asil:'B', stmt_pct:43, branch_pct:31, gap:'Low coverage – rarely exercised path' },
+    ]
+  };
+  STATE.risk = {
+    summary: { total_risks:24, critical:5, high:9, avg_score:11.2 },
+    matrix: Array.from({length:5}, (_,li)=>Array.from({length:5},(_,im)=>{
+      const score=(li+1)*(im+1); return score>=16?4:score>=9?3:score>=4?2:1;
+    })),
+    top_risks: [
+      { id:'R-001', desc:'Buffer overflow in parseHeader on max payload', score:20, mitigation:'Add length guard + BVA tests' },
+      { id:'R-002', desc:'FD leak on connect() error path',               score:16, mitigation:'RAII socket wrapper + leak test' },
+      { id:'R-003', desc:'Race condition: connected_ flag unsynchronised', score:15, mitigation:'std::atomic<bool> + mutex audit' },
+      { id:'R-004', desc:'Timeout not set before recv() call',            score:12, mitigation:'SO_RCVTIMEO + watchdog timer' },
+      { id:'R-005', desc:'Integer overflow in payload length computation', score:12, mitigation:'uint32 arithmetic + overflow check' },
+    ]
+  };
+  STATE.monitor = {
+    summary: { planned:312, executed:187, pass_rate:91.4, defect_density:3.2 },
+    metrics: [
+      { name:'Test Execution Progress',       value:'59.9%', target:'100%',   ok:false },
+      { name:'Pass Rate',                     value:'91.4%', target:'≥95%',   ok:false },
+      { name:'Defect Detection Effectiveness',value:'78%',   target:'≥80%',   ok:false },
+      { name:'Requirement Coverage',          value:'84%',   target:'100%',   ok:false },
+      { name:'Blocked Tests',                 value:'12',    target:'0',      ok:false },
+      { name:'Regression Pass Rate',          value:'96.2%', target:'≥95%',   ok:true  },
+    ],
+    burndown: [312,290,265,242,215,198,180,164,145,128]
+  };
+  STATE.plan = {
+    summary: { sprints:4, total_points:186, velocity:48, risk_buffer_days:3 },
+    sprints: [
+      { sprint:'Sprint 1', functions:['parseHeader','validateAddress','buildResponse'], points:52, asil:'D/C', capacity:108 },
+      { sprint:'Sprint 2', functions:['connect','send','recv','bind'],                 points:48, asil:'C/B', capacity:100 },
+      { sprint:'Sprint 3', functions:['handleTimeout','handleError','resetState'],     points:44, asil:'B',   capacity:92  },
+      { sprint:'Sprint 4', functions:['integration','regression','ISO review'],        points:42, asil:'All', capacity:88  },
+    ],
+    estimates: [
+      { fn:'parseHeader',     pts:13, reason:'ASIL-D + complexity 14' },
+      { fn:'connect',         pts:8,  reason:'ASIL-C + FD leak risk' },
+      { fn:'validateAddress', pts:5,  reason:'ASIL-C + BVA critical' },
+      { fn:'buildResponse',   pts:3,  reason:'ASIL-B + low complexity' },
+    ]
+  };
+  STATE.checklist = {
+    summary: { total_checklist_items:87, critical_items:22, total_error_guesses:34, by_area:{ Protocol:18, Buffer:14, Connection:12, Security:8, Memory:10, Control:6, Overflow:7, Thread:12 } },
+    master_checklists: {
+      doip: [
+        { id:'DOIP-01', area:'Protocol',    item:'Verify DoIP header magic bytes (0x02FD) validated on receive',       severity:'CRITICAL' },
+        { id:'DOIP-02', area:'Protocol',    item:'Payload length field matches actual received data length',            severity:'CRITICAL' },
+        { id:'DOIP-03', area:'Protocol',    item:'Vehicle identification response within 200ms SLA',                   severity:'MAJOR' },
+        { id:'DOIP-04', area:'Protocol',    item:'Routing activation rejected for unknown source address',             severity:'CRITICAL' },
+        { id:'DOIP-06', area:'Buffer',      item:'Maximum payload ≤ 65535 bytes enforced (BVA boundary)',              severity:'CRITICAL' },
+        { id:'DOIP-08', area:'Connection',  item:'TCP socket FD not leaked on failed connect()',                       severity:'MAJOR' },
+        { id:'DOIP-09', area:'Connection',  item:'Socket timeout set before blocking recv()',                          severity:'MAJOR' },
+        { id:'DOIP-12', area:'Security',    item:'Source address validated against allowed ECU address table',         severity:'CRITICAL' },
+      ],
+      autosar: [
+        { id:'ASAR-01', area:'Memory',  item:'No dynamic memory allocation in safety-critical path (ASIL-B+)', severity:'CRITICAL' },
+        { id:'ASAR-02', area:'Memory',  item:'All pointers checked for nullptr before dereference',            severity:'CRITICAL' },
+        { id:'ASAR-06', area:'Error',   item:'All function return values checked (no ignored errors)',         severity:'MAJOR' },
+        { id:'ASAR-09', area:'Thread',  item:'Shared data protected by mutex or atomic',                      severity:'CRITICAL' },
+        { id:'ASAR-10', area:'Overflow',item:'Integer overflow guarded (check before arithmetic)',             severity:'MAJOR' },
+      ],
+    },
+    error_guess_patterns: [
+      { id:'EG-OBO-01', category:'Off-by-one',   pattern:'Buffer loop uses < instead of <=, or vice versa', test_idea:'Test buffer exactly at boundary (n) and n+1' },
+      { id:'EG-NULL-01',category:'Null Pointer',  pattern:'Pointer returned from factory not null-checked before use', test_idea:'Pass null pointer, verify no crash/segfault' },
+      { id:'EG-RACE-01',category:'Race Condition',pattern:'connected_ flag read without lock, may be stale', test_idea:'Multi-thread: connect + concurrent disconnect + send' },
+      { id:'EG-TOUT-01',category:'Timeout',       pattern:'recv() called without timeout → blocks indefinitely', test_idea:'Call with peer that stops responding; expect timeout not hang' },
+      { id:'EG-OVF-01', category:'Int Overflow',  pattern:'Payload length computed as signed int, may wrap to negative', test_idea:'Pass header with length=0xFFFF' },
+      { id:'EG-LEAK-01',category:'Resource Leak', pattern:'Socket fd not closed on early return from error path', test_idea:'Force bind failure, check fd count before/after' },
+    ]
+  };
+  STATE.stories = {
+    summary: { total_stories:24, total_story_points:186, epics:5, by_tag:{ '@regression':24,'@doip':18,'@smoke':9,'@asil_c':7,'@asil_d':4 } },
+    epics: [
+      { epic_name:'DoIPSocket', function_count:8, total_points:72, asil_levels:['C','B'] },
+      { epic_name:'parse',      function_count:5, total_points:48, asil_levels:['D','C'] },
+      { epic_name:'validate',   function_count:4, total_points:28, asil_levels:['C'] },
+      { epic_name:'build',      function_count:4, total_points:24, asil_levels:['B'] },
+      { epic_name:'handle',     function_count:3, total_points:14, asil_levels:['B','A'] },
+    ],
+    stories: [
+      { story_id:'US-0001', fn_name:'DoIPSocket::connect', asil:'C', story_points:8,  statement:'As a DoIP connection manager, I want to invoke connect(host, port) with valid and invalid inputs, so that I can guarantee reliable DoIP transport-layer connectivity.', acceptance_criteria:['AC1: connect() returns expected result for all valid equivalence classes','AC2: connect() handles boundary values without crash','AC3: connect() returns defined error code for invalid inputs','AC4: Traced to safety requirement ASIL-C','AC6: No FD leak on any error path'] },
+      { story_id:'US-0002', fn_name:'parseHeader',         asil:'D', story_points:13, statement:'As a protocol parser, I want to invoke parseHeader(buf, len) with valid and invalid inputs, so that I can validate correct protocol message interpretation.', acceptance_criteria:['AC1: parseHeader() returns expected result for valid inputs','AC2: Handles boundary values (0, max 65535)','AC3: Rejects malformed header','AC4: Traced to ASIL-D requirement','AC5: MC/DC coverage demonstrated'] },
+      { story_id:'US-0003', fn_name:'validateAddress',     asil:'C', story_points:5,  statement:'As a safety validator, I want to invoke validateAddress(addr) with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.', acceptance_criteria:['AC1: Accepts valid ECU addresses','AC2: Rejects out-of-range addresses','AC3: Returns defined error code'] },
+    ],
+    features_preview: {
+      'DoIPSocket::connect': `@regression @doip @asil_c @autosar\nFeature: DoIPSocket::connect — unit and integration tests\n  # ASIL: C  Requirements: SWS_DoIP_00031, SWS_DoIP_00051\n  # Auto-generated by NexTest v4\n\n  Background:\n    Given a DoIP server is running on host "127.0.0.1" port 13400\n    And a valid routing activation has been performed\n    And all sockets are in a clean state\n\n  Scenario: Happy path — DoIPSocket::connect succeeds with valid inputs\n    Given DoIPSocket::connect is called with valid parameters (host, port)\n    When the function executes without error\n    Then the return value indicates success\n    And no resources are leaked\n\n  Scenario: Error path — DoIPSocket::connect handles invalid input gracefully\n    Given DoIPSocket::connect is called with a null host parameter\n    When the function detects the invalid input\n    Then it returns a defined error code\n    And it does not crash or invoke undefined behaviour\n    And any allocated resources are released\n\n  Scenario Outline: BVA — DoIPSocket::connect boundary values for <port>\n    Given DoIPSocket::connect is called with port=<port>\n    When the function processes the input\n    Then the result is <expected>\n\n    Examples:\n      | port         | expected  |\n      | 0            | success   |\n      | 1            | success   |\n      | 65534        | success   |\n      | 65535        | success   |\n      | 65536        | error     |`,
+      'parseHeader': `@regression @doip @asil_d @autosar\nFeature: parseHeader — unit and integration tests\n  # ASIL: D  Requirements: SWS_DoIP_00012, SWS_DoIP_00013\n  # Auto-generated by NexTest v4\n\n  Background:\n    Given a DoIP server is running on host "127.0.0.1" port 13400\n    And a valid routing activation has been performed\n\n  Scenario: Happy path — parseHeader succeeds with valid DoIP header\n    Given parseHeader is called with a well-formed DoIP header (magic=0x02FD)\n    When the function parses the header\n    Then all fields are correctly extracted\n    And no resources are leaked\n\n  Scenario: Error path — parseHeader rejects malformed header\n    Given parseHeader is called with wrong magic bytes (0x0000)\n    When the function validates the header\n    Then it returns DOIP_INVALID_HEADER error\n    And it does not crash`,
+    }
+  };
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// Render All
+// ═══════════════════════════════════════════════════════════════════
+function renderAll() {
+  renderIntegration();
+  renderOverview();
+  renderTechniques();
+  renderCoverage();
+  renderRisk();
+  renderMonitor();
+  renderPlan();
+  renderChecklist();
+  renderStories();
+  renderDefects();
+}
+
+// ─── Overview ────────────────────────────────────────────────────
+function renderOverview() {
+  const t = STATE.techniques, r = STATE.risk, s = STATE.stories, ck = STATE.checklist, mn = STATE.monitor;
+  set('ov-fns', t?.function_results?.length ?? '—');
+  set('ov-tests', t?.summary?.total_tests ?? '—');
+  const crit = (r?.summary?.critical??0) + (ck?.summary?.critical_items??0);
+  set('ov-critical', crit || '—');
+  set('ov-pts', s?.summary?.total_story_points ?? '—');
+
+  const modules = [
+    ['Techniques', t, t?.summary?.total_tests + ' tests'],
+    ['Coverage',   STATE.coverage, (STATE.coverage?.summary?.branch_pct??0).toFixed(1)+'% branch'],
+    ['Risk',       r, r?.summary?.total_risks + ' risks, ' + r?.summary?.critical + ' critical'],
+    ['Monitor',    mn, mn?.summary?.pass_rate + '% pass rate'],
+    ['Plan',       STATE.plan, STATE.plan?.summary?.sprints + ' sprints planned'],
+    ['Checklist',  ck, ck?.summary?.total_checklist_items + ' items, ' + ck?.summary?.critical_items + ' critical'],
+    ['Stories',    s, s?.summary?.total_stories + ' stories, ' + s?.summary?.total_story_points + ' pts'],
+    ['Defects',    {}, STATE.defects.length + ' logged'],
+  ];
+  const tb = document.getElementById('ov-modules');
+  tb.innerHTML = modules.map(([name, data, metric]) => `
+    <tr><td>${name}</td>
+    <td>${data ? `<span class="pill pill-green">✓ Loaded</span>` : `<span class="pill pill-red">✗ Not loaded</span>`}</td>
+    <td style="color:var(--muted)">${data ? metric : '—'}</td></tr>
+  `).join('');
+
+  // ASIL bars
+  const asils = { D:0, C:0, B:0, A:0, unknown:0 };
+  (t?.function_results||[]).forEach(f => { asils[f.asil] = (asils[f.asil]||0)+1; });
+  const total = Object.values(asils).reduce((a,b)=>a+b,0)||1;
+  const colors = { D:'var(--red)', C:'var(--orange)', B:'var(--yellow)', A:'var(--green)', unknown:'var(--muted)' };
+  document.getElementById('ov-asil-bars').innerHTML = Object.entries(asils).filter(([,v])=>v>0).map(([a,v])=>`
+    <div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <span class="asil-${a}">ASIL-${a}</span><span style="color:var(--muted)">${v} functions</span>
+      </div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:${(v/total*100).toFixed(1)}%;background:${colors[a]}"></div></div>
+    </div>
+  `).join('');
+
+  // Top risk functions
+  const fns = (t?.function_results||[]).map(f => ({
+    ...f, risk_score: (f.asil==='D'?5:f.asil==='C'?4:f.asil==='B'?3:2) * (f.total||1) / 10
+  })).sort((a,b)=>b.risk_score-a.risk_score).slice(0,5);
+  document.getElementById('ov-top-risk').innerHTML = fns.map(f=>`
+    <tr><td><code>${f.fn_name}</code></td>
+    <td><span class="asil-${f.asil}">${f.asil}</span></td>
+    <td>${f.total||'—'} tests</td>
+    <td>${f.risk_score.toFixed(1)}</td>
+    <td><span class="sev sev-${f.asil==='D'?'CRITICAL':f.asil==='C'?'MAJOR':'MODERATE'}">${f.asil==='D'?'HIGH':f.asil==='C'?'MEDIUM':'LOW'}</span></td></tr>
+  `).join('');
+}
+
+// ─── Techniques ──────────────────────────────────────────────────
+function renderTechniques() {
+  const t = STATE.techniques;
+  if (!t) return;
+  const s = t.summary;
+  set('tq-total', s.total_tests);
+  set('tq-ep',    s.by_technique?.EP   ?? '—');
+  set('tq-bva',   s.by_technique?.BVA  ?? '—');
+  set('tq-dt',    s.by_technique?.Decision ?? '—');
+  document.getElementById('tq-table').innerHTML = (t.function_results||[]).map(f=>`
+    <tr>
+      <td><code>${f.fn_name}</code></td>
+      <td><span class="asil-${f.asil}">${f.asil}</span></td>
+      <td>${f.ep_count??0}</td><td>${f.bva_count??0}</td>
+      <td>${f.decision_count??0}</td><td>${f.state_count??0}</td>
+      <td><strong>${f.total??0}</strong></td>
+    </tr>`).join('');
+}
+
+// ─── Coverage ────────────────────────────────────────────────────
+function renderCoverage() {
+  const c = STATE.coverage;
+  if (!c) return;
+  const s = c.summary;
+  ['stmt','branch','mcdc'].forEach((k,i)=>{
+    const pct = [s.statement_pct,s.branch_pct,s.mcdc_pct][i]??0;
+    set(`cov-${k}`, pct.toFixed(1)+'%');
+    document.getElementById(`cov-${k}-bar`).style.width = pct+'%';
+  });
+  document.getElementById('cov-iso-table').innerHTML = (c.iso_requirements||[]).map(r=>{
+    const ok = r.stmt_act>=r.stmt_req && r.branch_act>=r.branch_req && (!r.mcdc_req||r.mcdc_act>=r.mcdc_req);
+    return `<tr>
+      <td><span class="asil-${r.asil}">${r.asil}</span></td>
+      <td>${r.stmt_req}% / <span style="color:${r.stmt_act>=r.stmt_req?'var(--green)':'var(--red)'}">${r.stmt_act}%</span></td>
+      <td>${r.branch_req}% / <span style="color:${r.branch_act>=r.branch_req?'var(--green)':'var(--red)'}">${r.branch_act}%</span></td>
+      <td>${r.mcdc_req?r.mcdc_req+'%':'N/A'} / <span style="color:${!r.mcdc_req||r.mcdc_act>=r.mcdc_req?'var(--green)':'var(--red)'}">${r.mcdc_req?r.mcdc_act+'%':'N/A'}</span></td>
+      <td>${ok?'<span class="pill pill-green">✓ Pass</span>':'<span class="pill pill-red">✗ Fail</span>'}</td></tr>`;
+  }).join('');
+  document.getElementById('cov-gaps').innerHTML = (c.gaps||[]).map(g=>`
+    <tr><td><code style="font-size:11px">${g.fn_name}</code></td>
+    <td><span class="asil-${g.asil}">${g.asil}</span></td>
+    <td style="color:var(--yellow)">${g.stmt_pct}%</td>
+    <td style="color:var(--red)">${g.branch_pct}%</td>
+    <td style="font-size:11px;color:var(--muted)">${g.gap}</td></tr>`).join('');
+}
+
+// ─── Risk ─────────────────────────────────────────────────────────
+function renderRisk() {
+  const r = STATE.risk;
+  if (!r) return;
+  set('rk-total',    r.summary.total_risks);
+  set('rk-critical', r.summary.critical);
+  set('rk-high',     r.summary.high);
+  set('rk-avg',      r.summary.avg_score?.toFixed(1)??'—');
+
+  // Heat map
+  const m = document.getElementById('risk-matrix');
+  m.innerHTML = '';
+  const cls = ['','rm-1','rm-2','rm-3','rm-4'];
+  // Build 5×5 grid + labels
+  for (let li=4; li>=0; li--) {
+    // likelihood label
+    const ll = document.createElement('div');
+    ll.className='rm-label'; ll.textContent=li+1; m.appendChild(ll);
+    for (let im=0; im<5; im++) {
+      const cell = document.createElement('div');
+      const score = (li+1)*(im+1);
+      const lvl = score>=16?4:score>=9?3:score>=4?2:1;
+      cell.className=`rm-cell ${cls[lvl]}`;
+      cell.textContent = score;
+      cell.title = `L=${li+1} × I=${im+1} = ${score}`;
+      m.appendChild(cell);
+    }
+  }
+  // bottom row: impact labels
+  const bl=document.createElement('div'); bl.className='rm-label'; m.appendChild(bl);
+  for(let im=0;im<5;im++){const d=document.createElement('div');d.className='rm-label';d.textContent=im+1;m.appendChild(d);}
+
+  document.getElementById('rk-table').innerHTML = (r.top_risks||[]).map(ri=>{
+    const lvl = ri.score>=16?'CRITICAL':ri.score>=9?'MAJOR':ri.score>=4?'MODERATE':'MINOR';
+    return `<tr><td><code>${ri.id}</code></td>
+    <td style="max-width:260px;font-size:12px">${ri.desc}</td>
+    <td><span class="sev sev-${lvl}">${ri.score}</span></td>
+    <td style="font-size:11px;color:var(--muted)">${ri.mitigation}</td></tr>`;
+  }).join('');
+}
+
+// ─── Monitor ─────────────────────────────────────────────────────
+function renderMonitor() {
+  const mn = STATE.monitor;
+  if (!mn) return;
+  set('mn-planned',  mn.summary.planned);
+  set('mn-executed', mn.summary.executed);
+  set('mn-pass',     mn.summary.pass_rate+'%');
+  set('mn-density',  mn.summary.defect_density);
+
+  document.getElementById('mn-metrics').innerHTML = (mn.metrics||[]).map(m=>`
+    <tr><td>${m.name}</td><td><strong>${m.value}</strong></td><td style="color:var(--muted)">${m.target}</td>
+    <td>${m.ok?'<span class="pill pill-green">✓</span>':'<span class="pill pill-red">✗</span>'}</td></tr>`).join('');
+
+  // Burndown SVG
+  drawBurndown(mn.burndown||[], mn.summary.planned||0);
+}
+
+function drawBurndown(data, total) {
+  const svg = document.getElementById('burndown-svg');
+  const W=560, H=200, pad=40;
+  const ideal = data.map((_,i)=>Math.round(total*(1-i/(data.length-1))));
+  const maxV  = Math.max(...data, ...ideal, total);
+  const xs = data.map((_,i)=>pad + i*(W-pad*2)/(data.length-1));
+  const ys = v => H - pad - (v/maxV)*(H-pad*2);
+
+  const makePath = (pts, color, dashed=false) =>
+    `<polyline points="${pts.map(([x,y])=>`${x},${y}`).join(' ')}" fill="none" stroke="${color}" stroke-width="2" ${dashed?'stroke-dasharray="6,4"':''}/>`;
+
+  svg.innerHTML = `
+    <!-- grid -->
+    ${[0,25,50,75,100].map(p=>{
+      const y = ys(maxV*p/100);
+      return `<line x1="${pad}" y1="${y}" x2="${W-pad}" y2="${y}" stroke="var(--border)" stroke-width="1"/>
+              <text x="${pad-6}" y="${y+4}" text-anchor="end" font-size="10">${Math.round(maxV*p/100)}</text>`;
+    }).join('')}
+    ${data.map((_,i)=>`<text x="${xs[i]}" y="${H-8}" text-anchor="middle" font-size="10">D${i+1}</text>`).join('')}
+    <!-- ideal -->
+    ${makePath(ideal.map((v,i)=>[xs[i],ys(v)]), 'var(--muted)', true)}
+    <!-- actual -->
+    ${makePath(data.map((v,i)=>[xs[i],ys(v)]), 'var(--accent)')}
+    <!-- dots -->
+    ${data.map((v,i)=>`<circle cx="${xs[i]}" cy="${ys(v)}" r="4" fill="var(--accent)"/>`).join('')}
+    <text x="${W-pad}" y="${ys(ideal[ideal.length-1])+4}" font-size="10" fill="var(--muted)">Ideal</text>
+    <text x="${W-pad}" y="${ys(data[data.length-1])+4}" font-size="10" fill="var(--accent)">Actual</text>
+  `;
+}
+
+// ─── Plan ─────────────────────────────────────────────────────────
+function renderPlan() {
+  const pl = STATE.plan;
+  if (!pl) return;
+  set('pl-sprints', pl.summary.sprints);
+  set('pl-pts',     pl.summary.total_points);
+  set('pl-vel',     pl.summary.velocity);
+  set('pl-risk-buf',pl.summary.risk_buffer_days);
+
+  document.getElementById('pl-table').innerHTML = (pl.sprints||[]).map(s=>{
+    const cap = Math.round((s.points/pl.summary.velocity)*100);
+    return `<tr><td><strong>${s.sprint}</strong></td>
+    <td style="font-size:11px;color:var(--muted)">${(s.functions||[]).join(', ')}</td>
+    <td>${s.points}</td>
+    <td><span class="asil-D" style="font-size:11px">${s.asil}</span></td>
+    <td>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="bar-wrap" style="flex:1"><div class="bar-fill ${cap>100?'red':cap>80?'yellow':'green'}" style="width:${Math.min(cap,100)}%"></div></div>
+        <span style="font-size:11px;color:var(--muted)">${cap}%</span>
+      </div>
+    </td></tr>`;
+  }).join('');
+
+  document.getElementById('pl-est-bars').innerHTML = (pl.estimates||[]).map(e=>`
+    <div style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <code>${e.fn}</code>
+        <span style="color:var(--accent);font-weight:700">${e.pts} pts</span>
+      </div>
+      <div class="bar-wrap"><div class="bar-fill blue" style="width:${(e.pts/21)*100}%"></div></div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px">${e.reason}</div>
+    </div>`).join('');
+}
+
+// ─── Checklist ────────────────────────────────────────────────────
+let totalCheckItems = 0;
+function renderChecklist() {
+  const ck = STATE.checklist;
+  if (!ck) return;
+  set('ck-total',   ck.summary.total_checklist_items);
+  set('ck-critical',ck.summary.critical_items);
+  set('ck-guesses', ck.summary.total_error_guesses);
+  set('ck-done-of', ck.summary.total_checklist_items);
+
+  function makeList(items, containerId) {
+    const el = document.getElementById(containerId);
+    el.innerHTML = items.map(item=>`
+      <div class="chk-item">
+        <div class="chk-box ${STATE.checkDone[item.id]?'done':''}" onclick="toggleCheck('${item.id}',this)"></div>
+        <div style="flex:1">
+          <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px">
+            <code style="font-size:11px;color:var(--muted)">${item.id}</code>
+            <span class="sev sev-${item.severity}">${item.severity}</span>
+            <span class="tag">${item.area}</span>
+          </div>
+          <div style="font-size:13px">${item.item}</div>
+          ${item.autosar?`<div style="font-size:10px;color:var(--muted);margin-top:2px">${item.autosar}</div>`:''}
+        </div>
+      </div>`).join('');
+  }
+
+  makeList(ck.master_checklists?.doip||[], 'ck-doip-list');
+  makeList(ck.master_checklists?.autosar||[], 'ck-autosar-list');
+  totalCheckItems = (ck.master_checklists?.doip?.length||0)+(ck.master_checklists?.autosar?.length||0);
+  updateCheckDone();
+
+  document.getElementById('ck-eg-table').innerHTML = (ck.error_guess_patterns||[]).map(p=>`
+    <tr><td><code>${p.id}</code></td>
+    <td><span class="tag">${p.category}</span></td>
+    <td style="font-size:12px">${p.pattern}</td>
+    <td style="font-size:12px;color:var(--muted)">${p.test_idea}</td></tr>`).join('');
+}
+
+function toggleCheck(id, el) {
+  STATE.checkDone[id] = !STATE.checkDone[id];
+  el.classList.toggle('done');
+  localStorage.setItem('nextest_checks', JSON.stringify(STATE.checkDone));
+  updateCheckDone();
+}
+function updateCheckDone() {
+  const done = Object.values(STATE.checkDone).filter(Boolean).length;
+  set('ck-done', done);
+}
+
+// ─── Stories ─────────────────────────────────────────────────────
+function renderStories() {
+  const s = STATE.stories;
+  if (!s) return;
+  set('st-total',    s.summary.total_stories);
+  set('st-pts',      s.summary.total_story_points);
+  set('st-epics',    s.summary.epics);
+  set('st-features', Object.keys(s.features_preview||{}).length);
+
+  document.getElementById('st-cards').innerHTML = (s.stories||[]).map(st=>`
+    <div style="border:1px solid var(--border);border-radius:6px;padding:12px;margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <code style="color:var(--accent)">${st.story_id}</code>
+        <div style="display:flex;gap:6px">
+          <span class="asil-${st.asil}">ASIL-${st.asil}</span>
+          <span class="pill pill-blue">${st.story_points} pts</span>
+        </div>
+      </div>
+      <div style="font-style:italic;color:var(--text);margin-bottom:8px;font-size:13px">"${st.statement}"</div>
+      <div style="font-size:11px;color:var(--muted)">
+        ${(st.acceptance_criteria||[]).slice(0,3).map(ac=>`<div>✓ ${ac}</div>`).join('')}
+        ${st.acceptance_criteria?.length>3?`<div style="color:var(--accent)">+${st.acceptance_criteria.length-3} more</div>`:''}
+      </div>
+    </div>`).join('');
+
+  // Gherkin picker
+  const sel = document.getElementById('gherkin-select');
+  sel.innerHTML = Object.keys(s.features_preview||{}).map(k=>`<option value="${k}">${k}</option>`).join('');
+  sel.onchange = () => renderGherkin(s.features_preview[sel.value]);
+  if (sel.options.length) renderGherkin(s.features_preview[sel.options[0].value]);
+}
+
+function renderGherkin(text) {
+  if (!text) return;
+  const html = text
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/(^|\n)(@[\w @_]+)/g, '$1<span class="g-tag">$2</span>')
+    .replace(/(Feature:|Background:|Scenario:|Scenario Outline:|Examples:)/g,'<span class="g-kw">$1</span>')
+    .replace(/(Given |When |Then |And |But )/g,'<span class="g-step">$1</span>')
+    .replace(/(#[^\n]*)/g,'<span class="g-comment">$1</span>')
+    .replace(/(\|[^|\n]+\|)/g,'<span class="g-table">$1</span>');
+  document.getElementById('gherkin-preview').innerHTML = html;
+}
+
+// ─── Defects ─────────────────────────────────────────────────────
+function addDefect() {
+  const title = document.getElementById('df-title').value.trim();
+  if (!title) { toast('Title is required'); return; }
+  defectCounter++;
+  STATE.defects.push({
+    id:       `DF-${String(defectCounter).padStart(4,'0')}`,
+    title,
+    fn:       document.getElementById('df-fn').value.trim(),
+    severity: document.getElementById('df-sev').value,
+    asil:     document.getElementById('df-asil').value,
+    steps:    document.getElementById('df-steps').value.trim(),
+    expected: document.getElementById('df-expect').value.trim(),
+    status:   'OPEN',
+    date:     new Date().toISOString().slice(0,10),
+  });
+  localStorage.setItem('nextest_defects', JSON.stringify(STATE.defects));
+  ['df-title','df-fn','df-steps','df-expect'].forEach(id=>document.getElementById(id).value='');
+  renderDefects();
+  toast('Defect logged ✓');
+}
+
+function resolveDefect(id) {
+  const d = STATE.defects.find(x=>x.id===id);
+  if (d) { d.status='RESOLVED'; localStorage.setItem('nextest_defects',JSON.stringify(STATE.defects)); renderDefects(); }
+}
+
+function renderDefects() {
+  const open = STATE.defects.filter(d=>d.status==='OPEN').length;
+  const res  = STATE.defects.filter(d=>d.status==='RESOLVED').length;
+  const crit = STATE.defects.filter(d=>d.severity==='CRITICAL').length;
+  set('df-total',    STATE.defects.length);
+  set('df-open',     open);
+  set('df-resolved', res);
+  set('df-critical', crit);
+  document.getElementById('df-table').innerHTML = STATE.defects.map(d=>`
+    <tr>
+      <td><code>${d.id}</code></td>
+      <td>${d.title}</td>
+      <td style="font-size:11px;color:var(--muted)">${d.fn||'—'}</td>
+      <td><span class="sev sev-${d.severity}">${d.severity}</span></td>
+      <td><span class="asil-${d.asil}">${d.asil}</span></td>
+      <td><span class="pill ${d.status==='OPEN'?'pill-red':'pill-green'}">${d.status}</span></td>
+      <td>${d.status==='OPEN'?`<button class="btn" onclick="resolveDefect('${d.id}')">Resolve</button>`:''}</td>
+    </tr>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// Export
+// ═══════════════════════════════════════════════════════════════════
+function exportSummary() {
+  const blob = new Blob([JSON.stringify({
+    exported: new Date().toISOString(),
+    defects: STATE.defects,
+    checklist_completed: STATE.checkDone,
+    modules_loaded: Object.fromEntries(
+      ['techniques','coverage','risk','monitor','plan','checklist','stories']
+        .map(k=>[k, !!STATE[k]])
+    )
+  }, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `nextest_summary_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  toast('Summary exported ✓');
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// Utils
+// ═══════════════════════════════════════════════════════════════════
+function set(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = val;
+}
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2500);
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// Init
+// ═══════════════════════════════════════════════════════════════════
+;
+  STATE.coverage = {
+  "summary": {
+    "statement_pct": 78.4,
+    "branch_pct": 62.1,
+    "mcdc_pct": 44.7
+  },
+  "iso_requirements": [
+    {
+      "asil": "D",
+      "stmt_req": 100,
+      "branch_req": 100,
+      "mcdc_req": 100,
+      "stmt_act": 78,
+      "branch_act": 62,
+      "mcdc_act": 45
+    },
+    {
+      "asil": "C",
+      "stmt_req": 100,
+      "branch_req": 90,
+      "mcdc_req": 0,
+      "stmt_act": 82,
+      "branch_act": 71,
+      "mcdc_act": 0
+    },
+    {
+      "asil": "B",
+      "stmt_req": 90,
+      "branch_req": 75,
+      "mcdc_req": 0,
+      "stmt_act": 90,
+      "branch_act": 76,
+      "mcdc_act": 0
+    }
+  ],
+  "gaps": []
+};
+  STATE.risk = {
+  "summary": {
+    "total_risks": 10,
+    "critical": 2,
+    "high": 0,
+    "avg_score": 0
+  },
+  "top_risks": [],
+  "matrix": []
+};
+  STATE.monitor = {
+  "summary": {
+    "planned": 575,
+    "executed": 345,
+    "pass_rate": 91.4,
+    "defect_density": 3.2
+  },
+  "metrics": [
+    {
+      "name": "Test Execution Progress",
+      "value": "345/575",
+      "target": "100%",
+      "ok": false
+    },
+    {
+      "name": "Pass Rate",
+      "value": "91.4%",
+      "target": ">=95%",
+      "ok": false
+    },
+    {
+      "name": "Branch Coverage",
+      "value": "62.1%",
+      "target": ">=75%",
+      "ok": false
+    },
+    {
+      "name": "Regression Pass Rate",
+      "value": "96.2%",
+      "target": ">=95%",
+      "ok": true
+    }
+  ],
+  "burndown": [
+    575,
+    518,
+    460,
+    402,
+    345,
+    288,
+    230,
+    173,
+    115,
+    57,
+    0
+  ]
+};
+  STATE.plan = {
+  "summary": {
+    "sprints": 6,
+    "total_points": 102,
+    "velocity": 48,
+    "risk_buffer_days": 3
+  },
+  "sprints": [
+    {
+      "sprint": "Sprint 0",
+      "functions": [
+        "23 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    },
+    {
+      "sprint": "Sprint 1",
+      "functions": [
+        "39 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    },
+    {
+      "sprint": "Sprint 2",
+      "functions": [
+        "53 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    },
+    {
+      "sprint": "Sprint 3",
+      "functions": [
+        "0 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    },
+    {
+      "sprint": "Sprint 4",
+      "functions": [
+        "0 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    },
+    {
+      "sprint": "Sprint 5",
+      "functions": [
+        "0 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    }
+  ],
+  "estimates": []
+};
+  STATE.checklist = {
+  "summary": {
+    "total_checklist_items": 22,
+    "critical_items": 10,
+    "total_error_guesses": 10
+  },
+  "master_checklists": {
+    "doip": [
+      {
+        "id": "DOIP-01",
+        "area": "Protocol",
+        "item": "Verify DoIP header magic bytes (0x02FD) are validated on receive",
+        "severity": "CRITICAL",
+        "autosar": "SWS_DoIP_00012"
+      },
+      {
+        "id": "DOIP-02",
+        "area": "Protocol",
+        "item": "Payload length field matches actual received data length",
+        "severity": "CRITICAL",
+        "autosar": "SWS_DoIP_00013"
+      },
+      {
+        "id": "DOIP-03",
+        "area": "Protocol",
+        "item": "Vehicle identification response within 200ms SLA",
+        "severity": "MAJOR",
+        "autosar": "SWS_DoIP_00021"
+      },
+      {
+        "id": "DOIP-04",
+        "area": "Protocol",
+        "item": "Routing activation rejected for unknown source address",
+        "severity": "CRITICAL",
+        "autosar": "SWS_DoIP_00031"
+      },
+      {
+        "id": "DOIP-05",
+        "area": "Protocol",
+        "item": "Diagnostic message ACK/NACK correctly mapped to UDS response",
+        "severity": "MAJOR",
+        "autosar": "SWS_DoIP_00041"
+      },
+      {
+        "id": "DOIP-06",
+        "area": "Buffer",
+        "item": "Maximum payload \u2264 65535 bytes enforced (BVA boundary)",
+        "severity": "CRITICAL",
+        "autosar": "SWS_DoIP_00015"
+      },
+      {
+        "id": "DOIP-07",
+        "area": "Buffer",
+        "item": "Empty payload (0 bytes) handled without crash",
+        "severity": "MAJOR"
+      },
+      {
+        "id": "DOIP-08",
+        "area": "Connection",
+        "item": "TCP socket FD not leaked on failed connect()",
+        "severity": "MAJOR",
+        "misra": "Rule 22.1"
+      }
+    ],
+    "autosar": [
+      {
+        "id": "ASAR-01",
+        "area": "Memory",
+        "item": "No dynamic memory allocation in safety-critical path (ASIL-B+)",
+        "severity": "CRITICAL",
+        "misra": "Rule 18.4",
+        "autosar": "AUTOSAR_SWS_DynamicMemory"
+      },
+      {
+        "id": "ASAR-02",
+        "area": "Memory",
+        "item": "All pointers checked for nullptr before dereference",
+        "severity": "CRITICAL",
+        "misra": "Rule 1.3"
+      },
+      {
+        "id": "ASAR-03",
+        "area": "Control",
+        "item": "No goto statements (MISRA-C Rule 15.1)",
+        "severity": "MAJOR",
+        "misra": "Rule 15.1"
+      },
+      {
+        "id": "ASAR-04",
+        "area": "Control",
+        "item": "No recursion in ASIL-C/D functions",
+        "severity": "CRITICAL",
+        "misra": "Rule 17.2"
+      },
+      {
+        "id": "ASAR-05",
+        "area": "Types",
+        "item": "Fixed-width integer types used (uint8_t, uint16_t, uint32_t)",
+        "severity": "MODERATE",
+        "misra": "Rule 4.6"
+      }
+    ]
+  },
+  "error_guess_patterns": [
+    {
+      "id": "EG-OBO-01",
+      "category": "Off-by-one",
+      "pattern": "Buffer loop uses < instead of <=, or vice versa",
+      "example": "for(i=0; i<len; i++) vs for(i=0; i<=len; i++)",
+      "test_idea": "Test buffer exactly at boundary (n) and n+1",
+      "triggers": [
+        "for",
+        "while",
+        "buf",
+        "len",
+        "size",
+        "count"
+      ]
+    },
+    {
+      "id": "EG-OBO-02",
+      "category": "Off-by-one",
+      "pattern": "Array indexed at [n] where valid range is [0..n-1]",
+      "example": "arr[n] instead of arr[n-1] for last element",
+      "test_idea": "Access array at max valid index and max+1",
+      "triggers": [
+        "array",
+        "vec",
+        "buf",
+        "[]"
+      ]
+    },
+    {
+      "id": "EG-NULL-01",
+      "category": "Null Pointer",
+      "pattern": "Pointer returned from factory/create not null-checked before use",
+      "example": "auto* p = createSocket(); p->send() \u2014 no null check",
+      "test_idea": "Pass null pointer, verify no crash/segfault",
+      "triggers": [
+        "create",
+        "new",
+        "get",
+        "ptr",
+        "pointer",
+        "*"
+      ]
+    },
+    {
+      "id": "EG-RACE-01",
+      "category": "Race Condition",
+      "pattern": "Connected_ flag read without lock, may be stale",
+      "example": "if(connected_) { send() } \u2014 another thread disconnects between check and send",
+      "test_idea": "Multi-thread: connect + concurrent disconnect + send",
+      "triggers": [
+        "thread",
+        "mutex",
+        "lock",
+        "connected",
+        "running"
+      ]
+    },
+    {
+      "id": "EG-TOUT-01",
+      "category": "Timeout",
+      "pattern": "recv() called without timeout \u2192 blocks indefinitely if peer dies",
+      "example": "recv(sock, buf, len, 0) \u2014 no SO_RCVTIMEO set",
+      "test_idea": "Call with peer that stops responding; expect timeout not hang",
+      "triggers": [
+        "recv",
+        "receive",
+        "wait",
+        "read",
+        "select",
+        "poll"
+      ]
+    },
+    {
+      "id": "EG-OVF-01",
+      "category": "Integer Overflow",
+      "pattern": "Payload length computed as signed int, may wrap to negative",
+      "example": "int total = hdr.length + 8; // hdr.length = UINT16_MAX \u2192 overflow",
+      "test_idea": "Pass header with length=0xFFFF, verify correct handling",
+      "triggers": [
+        "length",
+        "size",
+        "count",
+        "total",
+        "sum",
+        "+"
+      ]
+    }
+  ]
+};
+  STATE.stories = {
+  "summary": {
+    "total_stories": 30,
+    "total_story_points": 102,
+    "epics": 5,
+    "by_tag": {}
+  },
+  "epics": [],
+  "stories": [
+    {
+      "story_id": "US-0001",
+      "fn_name": "DoIPClient",
+      "asil": "unknown",
+      "story_points": 1,
+      "statement": "As a automotive software engineer, I want to invoke DoIPClient() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: DoIPClient() returns expected result for all valid equivalence classes",
+        "AC2: DoIPClient() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: DoIPClient() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    },
+    {
+      "story_id": "US-0002",
+      "fn_name": "setConfig",
+      "asil": "A",
+      "story_points": 2,
+      "statement": "As a automotive software engineer, I want to invoke setConfig() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: setConfig() returns expected result for all valid equivalence classes",
+        "AC2: setConfig() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: setConfig() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    },
+    {
+      "story_id": "US-0003",
+      "fn_name": "setTPConfig",
+      "asil": "unknown",
+      "story_points": 2,
+      "statement": "As a automotive software engineer, I want to invoke setTPConfig() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: setTPConfig() returns expected result for all valid equivalence classes",
+        "AC2: setTPConfig() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: setTPConfig() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    },
+    {
+      "story_id": "US-0004",
+      "fn_name": "discoverVehicles",
+      "asil": "B",
+      "story_points": 8,
+      "statement": "As a automotive software engineer, I want to invoke discoverVehicles() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: discoverVehicles() returns expected result for all valid equivalence classes",
+        "AC2: discoverVehicles() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: discoverVehicles() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: discoverVehicles() traced to safety requirement with ASIL-B rationale",
+        "AC5: discoverVehicles() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0005",
+      "fn_name": "findVehicleByVIN",
+      "asil": "unknown",
+      "story_points": 5,
+      "statement": "As a automotive software engineer, I want to invoke findVehicleByVIN() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: findVehicleByVIN() returns expected result for all valid equivalence classes",
+        "AC2: findVehicleByVIN() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: findVehicleByVIN() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    },
+    {
+      "story_id": "US-0006",
+      "fn_name": "findVehicleByEID",
+      "asil": "unknown",
+      "story_points": 5,
+      "statement": "As a automotive software engineer, I want to invoke findVehicleByEID() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: findVehicleByEID() returns expected result for all valid equivalence classes",
+        "AC2: findVehicleByEID() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: findVehicleByEID() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    },
+    {
+      "story_id": "US-0007",
+      "fn_name": "connect",
+      "asil": "B",
+      "story_points": 1,
+      "statement": "As a DoIP connection manager, I want to invoke connect() with valid and invalid inputs, so that I can guarantee reliable DoIP transport-layer connectivity.",
+      "acceptance_criteria": [
+        "AC1: connect() returns expected result for all valid equivalence classes",
+        "AC2: connect() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: connect() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: connect() traced to safety requirement with ASIL-B rationale",
+        "AC5: connect() achieves required branch coverage per ISO 26262-6 Table 12",
+        "AC6: No file descriptor leak on any error path of connect()"
+      ]
+    },
+    {
+      "story_id": "US-0008",
+      "fn_name": "thread",
+      "asil": "B",
+      "story_points": 1,
+      "statement": "As a DoIP server receiver, I want to invoke thread() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: thread() returns expected result for all valid equivalence classes",
+        "AC2: thread() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: thread() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: thread() traced to safety requirement with ASIL-B rationale",
+        "AC5: thread() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0009",
+      "fn_name": "disconnect",
+      "asil": "B",
+      "story_points": 2,
+      "statement": "As a DoIP connection manager, I want to invoke disconnect() with valid and invalid inputs, so that I can guarantee reliable DoIP transport-layer connectivity.",
+      "acceptance_criteria": [
+        "AC1: disconnect() returns expected result for all valid equivalence classes",
+        "AC2: disconnect() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: disconnect() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: disconnect() traced to safety requirement with ASIL-B rationale",
+        "AC5: disconnect() achieves required branch coverage per ISO 26262-6 Table 12",
+        "AC6: No file descriptor leak on any error path of disconnect()"
+      ]
+    },
+    {
+      "story_id": "US-0010",
+      "fn_name": "isConnected",
+      "asil": "B",
+      "story_points": 1,
+      "statement": "As a DoIP connection manager, I want to invoke isConnected() with valid and invalid inputs, so that I can guarantee reliable DoIP transport-layer connectivity.",
+      "acceptance_criteria": [
+        "AC1: isConnected() returns expected result for all valid equivalence classes",
+        "AC2: isConnected() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: isConnected() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: isConnected() traced to safety requirement with ASIL-B rationale",
+        "AC5: isConnected() achieves required branch coverage per ISO 26262-6 Table 12",
+        "AC6: No file descriptor leak on any error path of isConnected()"
+      ]
+    },
+    {
+      "story_id": "US-0011",
+      "fn_name": "activateRouting",
+      "asil": "C",
+      "story_points": 5,
+      "statement": "As a safety engineer, I want to invoke activateRouting() with valid and invalid inputs, so that I can ensure ASIL-C functional safety requirements are met.",
+      "acceptance_criteria": [
+        "AC1: activateRouting() returns expected result for all valid equivalence classes",
+        "AC2: activateRouting() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: activateRouting() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: activateRouting() traced to safety requirement with ASIL-C rationale",
+        "AC5: activateRouting() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0012",
+      "fn_name": "sendDiagnosticMessage",
+      "asil": "C",
+      "story_points": 8,
+      "statement": "As a DoIP client transmitter, I want to invoke sendDiagnosticMessage() with valid and invalid inputs, so that I can ensure ASIL-C functional safety requirements are met.",
+      "acceptance_criteria": [
+        "AC1: sendDiagnosticMessage() returns expected result for all valid equivalence classes",
+        "AC2: sendDiagnosticMessage() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: sendDiagnosticMessage() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: sendDiagnosticMessage() traced to safety requirement with ASIL-C rationale",
+        "AC5: sendDiagnosticMessage() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0013",
+      "fn_name": "sendDiagnosticMessageWithTP",
+      "asil": "C",
+      "story_points": 21,
+      "statement": "As a DoIP client transmitter, I want to invoke sendDiagnosticMessageWithTP() with valid and invalid inputs, so that I can ensure ASIL-C functional safety requirements are met.",
+      "acceptance_criteria": [
+        "AC1: sendDiagnosticMessageWithTP() returns expected result for all valid equivalence classes",
+        "AC2: sendDiagnosticMessageWithTP() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: sendDiagnosticMessageWithTP() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: sendDiagnosticMessageWithTP() traced to safety requirement with ASIL-C rationale",
+        "AC5: sendDiagnosticMessageWithTP() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0014",
+      "fn_name": "sendDiagnosticMessageAsync",
+      "asil": "C",
+      "story_points": 2,
+      "statement": "As a DoIP client transmitter, I want to invoke sendDiagnosticMessageAsync() with valid and invalid inputs, so that I can ensure ASIL-C functional safety requirements are met.",
+      "acceptance_criteria": [
+        "AC1: sendDiagnosticMessageAsync() returns expected result for all valid equivalence classes",
+        "AC2: sendDiagnosticMessageAsync() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: sendDiagnosticMessageAsync() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: sendDiagnosticMessageAsync() traced to safety requirement with ASIL-C rationale",
+        "AC5: sendDiagnosticMessageAsync() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0015",
+      "fn_name": "getEntityStatus",
+      "asil": "unknown",
+      "story_points": 3,
+      "statement": "As a automotive software engineer, I want to invoke getEntityStatus() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: getEntityStatus() returns expected result for all valid equivalence classes",
+        "AC2: getEntityStatus() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: getEntityStatus() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    }
+  ],
+  "features_preview": {}
+};
+  renderAll();
+
+
+
+
+
+
+
+// INTEGRATION_JS_START
+function renderIntegration() {
+  const ig = STATE.integration;
+  const tb = document.getElementById('ig-table');
+  if (!ig) {
+    set('ig-total', '—'); set('ig-modules', '—'); set('ig-points', '—'); set('ig-unref', '—');
+    if (tb) tb.innerHTML = '<tr><td colspan="4" style="color:var(--muted)">No integration report loaded. Run integration_helper.py then load integration_report.json via Load Reports.</td></tr>';
+    return;
+  }
+  const s = ig.summary || {};
+  set('ig-total', s.total_functions ?? '—');
+  set('ig-modules', s.total_modules ?? '—');
+  set('ig-points', s.integration_points ?? '—');
+  const fns = ig.functions || [];
+  const unref = fns.filter(f => (f.total_references||0) === 0).length;
+  set('ig-unref', unref);
+
+  function rowsFor(list) {
+    return list.map((f, idx) => {
+      const d = f.defined_in || {};
+      const crossCount = (f.cross_module_references||[]).length;
+      return `<tr style="cursor:pointer" onclick="showIntegrationDetail(${idx})" data-fnname="${f.name.toLowerCase()}" data-module="${(d.module||'').toLowerCase()}">
+        <td><code>${f.name}</code></td>
+        <td style="font-size:12px;color:var(--muted)">${d.module||'?'} <span style="color:var(--border)">/</span> ${d.file||'?'}:${d.line||'?'}</td>
+        <td>${crossCount>0 ? `<span class="pill pill-blue">${crossCount} module${crossCount>1?'s':''}</span>` : '<span style="color:var(--muted)">—</span>'}</td>
+        <td>${f.total_references ?? 0}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  window._igFunctions = fns;
+  tb.innerHTML = rowsFor(fns) || '<tr><td colspan="4" style="color:var(--muted)">No functions indexed.</td></tr>';
+
+  const filterInput = document.getElementById('ig-filter');
+  const crossOnly = document.getElementById('ig-only-cross');
+  function applyFilter() {
+    const q = (filterInput.value||'').toLowerCase();
+    const onlyCross = crossOnly.checked;
+    const filtered = fns.filter(f => {
+      const d = f.defined_in||{};
+      const matchesText = !q || f.name.toLowerCase().includes(q) || (d.module||'').toLowerCase().includes(q);
+      const matchesCross = !onlyCross || (f.cross_module_references||[]).length > 0;
+      return matchesText && matchesCross;
+    });
+    window._igFunctions = filtered;
+    tb.innerHTML = rowsFor(filtered) || '<tr><td colspan="4" style="color:var(--muted)">No matches.</td></tr>';
+  }
+  filterInput.oninput = applyFilter;
+  crossOnly.onchange = applyFilter;
+}
+
+function showIntegrationDetail(idx) {
+  const f = (window._igFunctions||[])[idx];
+  if (!f) return;
+  const card = document.getElementById('ig-detail-card');
+  card.style.display = 'block';
+  document.getElementById('ig-detail-title').textContent = f.name + '()';
+  const d = f.defined_in||{};
+  const crossRefs = f.cross_module_references||[];
+  const sameRefs = f.same_module_references||[];
+  const alsoDefs = f.also_defined_in||[];
+  document.getElementById('ig-detail-body').innerHTML = `
+    <div style="margin-bottom:14px">
+      <div class="section-hdr" style="margin-top:0">Definition</div>
+      <div style="font-size:13px"><span class="tag doip">${d.module||'?'}</span> <code>${d.file}:${d.line}</code></div>
+      <div class="gherkin" style="margin-top:8px;max-height:80px">${(d.signature||'').replace(/</g,'&lt;')}</div>
+      ${alsoDefs.length ? `<div style="margin-top:8px;color:var(--yellow);font-size:12px">⚠ Also defined in ${alsoDefs.length} other location(s) — check for name collision: ${alsoDefs.map(a=>a.module+':'+a.file+':'+a.line).join(', ')}</div>` : ''}
+    </div>
+    <div style="margin-bottom:14px">
+      <div class="section-hdr">Cross-Module References (${crossRefs.length})</div>
+      ${crossRefs.length ? `<table><thead><tr><th>Module</th><th>File</th><th>Line</th><th>Context</th></tr></thead><tbody>
+        ${crossRefs.map(r=>`<tr><td><span class="tag doip">${r.module}</span></td><td style="font-size:12px">${r.file}</td><td>${r.line}</td><td style="font-size:11px;color:var(--muted);font-family:monospace">${(r.snippet||'').replace(/</g,'&lt;')}</td></tr>`).join('')}
+      </tbody></table>` : '<div style="color:var(--muted);font-size:13px">No cross-module references found — this function is not currently used outside its own module.</div>'}
+    </div>
+    <div>
+      <div class="section-hdr">Same-Module References (${sameRefs.length})</div>
+      ${sameRefs.length ? `<table><thead><tr><th>File</th><th>Line</th><th>Context</th></tr></thead><tbody>
+        ${sameRefs.map(r=>`<tr><td style="font-size:12px">${r.file}</td><td>${r.line}</td><td style="font-size:11px;color:var(--muted);font-family:monospace">${(r.snippet||'').replace(/</g,'&lt;')}</td></tr>`).join('')}
+      </tbody></table>` : '<div style="color:var(--muted);font-size:13px">None.</div>'}
+    </div>
+  `;
+  card.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+// INTEGRATION_JS_END
+
+;
+  STATE.coverage = {
+  "summary": {
+    "statement_pct": 78.4,
+    "branch_pct": 62.1,
+    "mcdc_pct": 44.7
+  },
+  "iso_requirements": [
+    {
+      "asil": "D",
+      "stmt_req": 100,
+      "branch_req": 100,
+      "mcdc_req": 100,
+      "stmt_act": 78,
+      "branch_act": 62,
+      "mcdc_act": 45
+    },
+    {
+      "asil": "C",
+      "stmt_req": 100,
+      "branch_req": 90,
+      "mcdc_req": 0,
+      "stmt_act": 82,
+      "branch_act": 71,
+      "mcdc_act": 0
+    },
+    {
+      "asil": "B",
+      "stmt_req": 90,
+      "branch_req": 75,
+      "mcdc_req": 0,
+      "stmt_act": 90,
+      "branch_act": 76,
+      "mcdc_act": 0
+    }
+  ],
+  "gaps": []
+};
+  STATE.risk = {
+  "summary": {
+    "total_risks": 10,
+    "critical": 2,
+    "high": 0,
+    "avg_score": 0
+  },
+  "top_risks": [],
+  "matrix": []
+};
+  STATE.monitor = {
+  "summary": {
+    "planned": 575,
+    "executed": 345,
+    "pass_rate": 91.4,
+    "defect_density": 3.2
+  },
+  "metrics": [
+    {
+      "name": "Test Execution Progress",
+      "value": "345/575",
+      "target": "100%",
+      "ok": false
+    },
+    {
+      "name": "Pass Rate",
+      "value": "91.4%",
+      "target": ">=95%",
+      "ok": false
+    },
+    {
+      "name": "Branch Coverage",
+      "value": "62.1%",
+      "target": ">=75%",
+      "ok": false
+    },
+    {
+      "name": "Regression Pass Rate",
+      "value": "96.2%",
+      "target": ">=95%",
+      "ok": true
+    }
+  ],
+  "burndown": [
+    575,
+    518,
+    460,
+    402,
+    345,
+    288,
+    230,
+    173,
+    115,
+    57,
+    0
+  ]
+};
+  STATE.plan = {
+  "summary": {
+    "sprints": 6,
+    "total_points": 102,
+    "velocity": 48,
+    "risk_buffer_days": 3
+  },
+  "sprints": [
+    {
+      "sprint": "Sprint 0",
+      "functions": [
+        "23 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    },
+    {
+      "sprint": "Sprint 1",
+      "functions": [
+        "39 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    },
+    {
+      "sprint": "Sprint 2",
+      "functions": [
+        "53 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    },
+    {
+      "sprint": "Sprint 3",
+      "functions": [
+        "0 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    },
+    {
+      "sprint": "Sprint 4",
+      "functions": [
+        "0 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    },
+    {
+      "sprint": "Sprint 5",
+      "functions": [
+        "0 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    }
+  ],
+  "estimates": []
+};
+  STATE.checklist = {
+  "summary": {
+    "total_checklist_items": 22,
+    "critical_items": 10,
+    "total_error_guesses": 10
+  },
+  "master_checklists": {
+    "doip": [
+      {
+        "id": "DOIP-01",
+        "area": "Protocol",
+        "item": "Verify DoIP header magic bytes (0x02FD) are validated on receive",
+        "severity": "CRITICAL",
+        "autosar": "SWS_DoIP_00012"
+      },
+      {
+        "id": "DOIP-02",
+        "area": "Protocol",
+        "item": "Payload length field matches actual received data length",
+        "severity": "CRITICAL",
+        "autosar": "SWS_DoIP_00013"
+      },
+      {
+        "id": "DOIP-03",
+        "area": "Protocol",
+        "item": "Vehicle identification response within 200ms SLA",
+        "severity": "MAJOR",
+        "autosar": "SWS_DoIP_00021"
+      },
+      {
+        "id": "DOIP-04",
+        "area": "Protocol",
+        "item": "Routing activation rejected for unknown source address",
+        "severity": "CRITICAL",
+        "autosar": "SWS_DoIP_00031"
+      },
+      {
+        "id": "DOIP-05",
+        "area": "Protocol",
+        "item": "Diagnostic message ACK/NACK correctly mapped to UDS response",
+        "severity": "MAJOR",
+        "autosar": "SWS_DoIP_00041"
+      },
+      {
+        "id": "DOIP-06",
+        "area": "Buffer",
+        "item": "Maximum payload \u2264 65535 bytes enforced (BVA boundary)",
+        "severity": "CRITICAL",
+        "autosar": "SWS_DoIP_00015"
+      },
+      {
+        "id": "DOIP-07",
+        "area": "Buffer",
+        "item": "Empty payload (0 bytes) handled without crash",
+        "severity": "MAJOR"
+      },
+      {
+        "id": "DOIP-08",
+        "area": "Connection",
+        "item": "TCP socket FD not leaked on failed connect()",
+        "severity": "MAJOR",
+        "misra": "Rule 22.1"
+      }
+    ],
+    "autosar": [
+      {
+        "id": "ASAR-01",
+        "area": "Memory",
+        "item": "No dynamic memory allocation in safety-critical path (ASIL-B+)",
+        "severity": "CRITICAL",
+        "misra": "Rule 18.4",
+        "autosar": "AUTOSAR_SWS_DynamicMemory"
+      },
+      {
+        "id": "ASAR-02",
+        "area": "Memory",
+        "item": "All pointers checked for nullptr before dereference",
+        "severity": "CRITICAL",
+        "misra": "Rule 1.3"
+      },
+      {
+        "id": "ASAR-03",
+        "area": "Control",
+        "item": "No goto statements (MISRA-C Rule 15.1)",
+        "severity": "MAJOR",
+        "misra": "Rule 15.1"
+      },
+      {
+        "id": "ASAR-04",
+        "area": "Control",
+        "item": "No recursion in ASIL-C/D functions",
+        "severity": "CRITICAL",
+        "misra": "Rule 17.2"
+      },
+      {
+        "id": "ASAR-05",
+        "area": "Types",
+        "item": "Fixed-width integer types used (uint8_t, uint16_t, uint32_t)",
+        "severity": "MODERATE",
+        "misra": "Rule 4.6"
+      }
+    ]
+  },
+  "error_guess_patterns": [
+    {
+      "id": "EG-OBO-01",
+      "category": "Off-by-one",
+      "pattern": "Buffer loop uses < instead of <=, or vice versa",
+      "example": "for(i=0; i<len; i++) vs for(i=0; i<=len; i++)",
+      "test_idea": "Test buffer exactly at boundary (n) and n+1",
+      "triggers": [
+        "for",
+        "while",
+        "buf",
+        "len",
+        "size",
+        "count"
+      ]
+    },
+    {
+      "id": "EG-OBO-02",
+      "category": "Off-by-one",
+      "pattern": "Array indexed at [n] where valid range is [0..n-1]",
+      "example": "arr[n] instead of arr[n-1] for last element",
+      "test_idea": "Access array at max valid index and max+1",
+      "triggers": [
+        "array",
+        "vec",
+        "buf",
+        "[]"
+      ]
+    },
+    {
+      "id": "EG-NULL-01",
+      "category": "Null Pointer",
+      "pattern": "Pointer returned from factory/create not null-checked before use",
+      "example": "auto* p = createSocket(); p->send() \u2014 no null check",
+      "test_idea": "Pass null pointer, verify no crash/segfault",
+      "triggers": [
+        "create",
+        "new",
+        "get",
+        "ptr",
+        "pointer",
+        "*"
+      ]
+    },
+    {
+      "id": "EG-RACE-01",
+      "category": "Race Condition",
+      "pattern": "Connected_ flag read without lock, may be stale",
+      "example": "if(connected_) { send() } \u2014 another thread disconnects between check and send",
+      "test_idea": "Multi-thread: connect + concurrent disconnect + send",
+      "triggers": [
+        "thread",
+        "mutex",
+        "lock",
+        "connected",
+        "running"
+      ]
+    },
+    {
+      "id": "EG-TOUT-01",
+      "category": "Timeout",
+      "pattern": "recv() called without timeout \u2192 blocks indefinitely if peer dies",
+      "example": "recv(sock, buf, len, 0) \u2014 no SO_RCVTIMEO set",
+      "test_idea": "Call with peer that stops responding; expect timeout not hang",
+      "triggers": [
+        "recv",
+        "receive",
+        "wait",
+        "read",
+        "select",
+        "poll"
+      ]
+    },
+    {
+      "id": "EG-OVF-01",
+      "category": "Integer Overflow",
+      "pattern": "Payload length computed as signed int, may wrap to negative",
+      "example": "int total = hdr.length + 8; // hdr.length = UINT16_MAX \u2192 overflow",
+      "test_idea": "Pass header with length=0xFFFF, verify correct handling",
+      "triggers": [
+        "length",
+        "size",
+        "count",
+        "total",
+        "sum",
+        "+"
+      ]
+    }
+  ]
+};
+  STATE.stories = {
+  "summary": {
+    "total_stories": 30,
+    "total_story_points": 102,
+    "epics": 5,
+    "by_tag": {}
+  },
+  "epics": [],
+  "stories": [
+    {
+      "story_id": "US-0001",
+      "fn_name": "DoIPClient",
+      "asil": "unknown",
+      "story_points": 1,
+      "statement": "As a automotive software engineer, I want to invoke DoIPClient() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: DoIPClient() returns expected result for all valid equivalence classes",
+        "AC2: DoIPClient() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: DoIPClient() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    },
+    {
+      "story_id": "US-0002",
+      "fn_name": "setConfig",
+      "asil": "A",
+      "story_points": 2,
+      "statement": "As a automotive software engineer, I want to invoke setConfig() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: setConfig() returns expected result for all valid equivalence classes",
+        "AC2: setConfig() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: setConfig() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    },
+    {
+      "story_id": "US-0003",
+      "fn_name": "setTPConfig",
+      "asil": "unknown",
+      "story_points": 2,
+      "statement": "As a automotive software engineer, I want to invoke setTPConfig() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: setTPConfig() returns expected result for all valid equivalence classes",
+        "AC2: setTPConfig() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: setTPConfig() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    },
+    {
+      "story_id": "US-0004",
+      "fn_name": "discoverVehicles",
+      "asil": "B",
+      "story_points": 8,
+      "statement": "As a automotive software engineer, I want to invoke discoverVehicles() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: discoverVehicles() returns expected result for all valid equivalence classes",
+        "AC2: discoverVehicles() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: discoverVehicles() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: discoverVehicles() traced to safety requirement with ASIL-B rationale",
+        "AC5: discoverVehicles() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0005",
+      "fn_name": "findVehicleByVIN",
+      "asil": "unknown",
+      "story_points": 5,
+      "statement": "As a automotive software engineer, I want to invoke findVehicleByVIN() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: findVehicleByVIN() returns expected result for all valid equivalence classes",
+        "AC2: findVehicleByVIN() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: findVehicleByVIN() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    },
+    {
+      "story_id": "US-0006",
+      "fn_name": "findVehicleByEID",
+      "asil": "unknown",
+      "story_points": 5,
+      "statement": "As a automotive software engineer, I want to invoke findVehicleByEID() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: findVehicleByEID() returns expected result for all valid equivalence classes",
+        "AC2: findVehicleByEID() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: findVehicleByEID() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    },
+    {
+      "story_id": "US-0007",
+      "fn_name": "connect",
+      "asil": "B",
+      "story_points": 1,
+      "statement": "As a DoIP connection manager, I want to invoke connect() with valid and invalid inputs, so that I can guarantee reliable DoIP transport-layer connectivity.",
+      "acceptance_criteria": [
+        "AC1: connect() returns expected result for all valid equivalence classes",
+        "AC2: connect() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: connect() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: connect() traced to safety requirement with ASIL-B rationale",
+        "AC5: connect() achieves required branch coverage per ISO 26262-6 Table 12",
+        "AC6: No file descriptor leak on any error path of connect()"
+      ]
+    },
+    {
+      "story_id": "US-0008",
+      "fn_name": "thread",
+      "asil": "B",
+      "story_points": 1,
+      "statement": "As a DoIP server receiver, I want to invoke thread() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: thread() returns expected result for all valid equivalence classes",
+        "AC2: thread() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: thread() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: thread() traced to safety requirement with ASIL-B rationale",
+        "AC5: thread() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0009",
+      "fn_name": "disconnect",
+      "asil": "B",
+      "story_points": 2,
+      "statement": "As a DoIP connection manager, I want to invoke disconnect() with valid and invalid inputs, so that I can guarantee reliable DoIP transport-layer connectivity.",
+      "acceptance_criteria": [
+        "AC1: disconnect() returns expected result for all valid equivalence classes",
+        "AC2: disconnect() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: disconnect() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: disconnect() traced to safety requirement with ASIL-B rationale",
+        "AC5: disconnect() achieves required branch coverage per ISO 26262-6 Table 12",
+        "AC6: No file descriptor leak on any error path of disconnect()"
+      ]
+    },
+    {
+      "story_id": "US-0010",
+      "fn_name": "isConnected",
+      "asil": "B",
+      "story_points": 1,
+      "statement": "As a DoIP connection manager, I want to invoke isConnected() with valid and invalid inputs, so that I can guarantee reliable DoIP transport-layer connectivity.",
+      "acceptance_criteria": [
+        "AC1: isConnected() returns expected result for all valid equivalence classes",
+        "AC2: isConnected() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: isConnected() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: isConnected() traced to safety requirement with ASIL-B rationale",
+        "AC5: isConnected() achieves required branch coverage per ISO 26262-6 Table 12",
+        "AC6: No file descriptor leak on any error path of isConnected()"
+      ]
+    },
+    {
+      "story_id": "US-0011",
+      "fn_name": "activateRouting",
+      "asil": "C",
+      "story_points": 5,
+      "statement": "As a safety engineer, I want to invoke activateRouting() with valid and invalid inputs, so that I can ensure ASIL-C functional safety requirements are met.",
+      "acceptance_criteria": [
+        "AC1: activateRouting() returns expected result for all valid equivalence classes",
+        "AC2: activateRouting() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: activateRouting() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: activateRouting() traced to safety requirement with ASIL-C rationale",
+        "AC5: activateRouting() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0012",
+      "fn_name": "sendDiagnosticMessage",
+      "asil": "C",
+      "story_points": 8,
+      "statement": "As a DoIP client transmitter, I want to invoke sendDiagnosticMessage() with valid and invalid inputs, so that I can ensure ASIL-C functional safety requirements are met.",
+      "acceptance_criteria": [
+        "AC1: sendDiagnosticMessage() returns expected result for all valid equivalence classes",
+        "AC2: sendDiagnosticMessage() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: sendDiagnosticMessage() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: sendDiagnosticMessage() traced to safety requirement with ASIL-C rationale",
+        "AC5: sendDiagnosticMessage() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0013",
+      "fn_name": "sendDiagnosticMessageWithTP",
+      "asil": "C",
+      "story_points": 21,
+      "statement": "As a DoIP client transmitter, I want to invoke sendDiagnosticMessageWithTP() with valid and invalid inputs, so that I can ensure ASIL-C functional safety requirements are met.",
+      "acceptance_criteria": [
+        "AC1: sendDiagnosticMessageWithTP() returns expected result for all valid equivalence classes",
+        "AC2: sendDiagnosticMessageWithTP() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: sendDiagnosticMessageWithTP() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: sendDiagnosticMessageWithTP() traced to safety requirement with ASIL-C rationale",
+        "AC5: sendDiagnosticMessageWithTP() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0014",
+      "fn_name": "sendDiagnosticMessageAsync",
+      "asil": "C",
+      "story_points": 2,
+      "statement": "As a DoIP client transmitter, I want to invoke sendDiagnosticMessageAsync() with valid and invalid inputs, so that I can ensure ASIL-C functional safety requirements are met.",
+      "acceptance_criteria": [
+        "AC1: sendDiagnosticMessageAsync() returns expected result for all valid equivalence classes",
+        "AC2: sendDiagnosticMessageAsync() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: sendDiagnosticMessageAsync() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: sendDiagnosticMessageAsync() traced to safety requirement with ASIL-C rationale",
+        "AC5: sendDiagnosticMessageAsync() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0015",
+      "fn_name": "getEntityStatus",
+      "asil": "unknown",
+      "story_points": 3,
+      "statement": "As a automotive software engineer, I want to invoke getEntityStatus() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: getEntityStatus() returns expected result for all valid equivalence classes",
+        "AC2: getEntityStatus() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: getEntityStatus() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    }
+  ],
+  "features_preview": {}
+};
+
+;
+  STATE.coverage = {
+  "summary": {
+    "statement_pct": 78.4,
+    "branch_pct": 62.1,
+    "mcdc_pct": 44.7
+  },
+  "iso_requirements": [
+    {
+      "asil": "D",
+      "stmt_req": 100,
+      "branch_req": 100,
+      "mcdc_req": 100,
+      "stmt_act": 78,
+      "branch_act": 62,
+      "mcdc_act": 45
+    },
+    {
+      "asil": "C",
+      "stmt_req": 100,
+      "branch_req": 90,
+      "mcdc_req": 0,
+      "stmt_act": 82,
+      "branch_act": 71,
+      "mcdc_act": 0
+    },
+    {
+      "asil": "B",
+      "stmt_req": 90,
+      "branch_req": 75,
+      "mcdc_req": 0,
+      "stmt_act": 90,
+      "branch_act": 76,
+      "mcdc_act": 0
+    }
+  ],
+  "gaps": []
+};
+  STATE.risk = {
+  "summary": {
+    "total_risks": 10,
+    "critical": 2,
+    "high": 0,
+    "avg_score": 0
+  },
+  "top_risks": [],
+  "matrix": []
+};
+  STATE.monitor = {
+  "summary": {
+    "planned": 575,
+    "executed": 345,
+    "pass_rate": 91.4,
+    "defect_density": 3.2
+  },
+  "metrics": [
+    {
+      "name": "Test Execution Progress",
+      "value": "345/575",
+      "target": "100%",
+      "ok": false
+    },
+    {
+      "name": "Pass Rate",
+      "value": "91.4%",
+      "target": ">=95%",
+      "ok": false
+    },
+    {
+      "name": "Branch Coverage",
+      "value": "62.1%",
+      "target": ">=75%",
+      "ok": false
+    },
+    {
+      "name": "Regression Pass Rate",
+      "value": "96.2%",
+      "target": ">=95%",
+      "ok": true
+    }
+  ],
+  "burndown": [
+    575,
+    518,
+    460,
+    402,
+    345,
+    288,
+    230,
+    173,
+    115,
+    57,
+    0
+  ]
+};
+  STATE.plan = {
+  "summary": {
+    "sprints": 6,
+    "total_points": 102,
+    "velocity": 48,
+    "risk_buffer_days": 3
+  },
+  "sprints": [
+    {
+      "sprint": "Sprint 0",
+      "functions": [
+        "23 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    },
+    {
+      "sprint": "Sprint 1",
+      "functions": [
+        "39 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    },
+    {
+      "sprint": "Sprint 2",
+      "functions": [
+        "53 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    },
+    {
+      "sprint": "Sprint 3",
+      "functions": [
+        "0 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    },
+    {
+      "sprint": "Sprint 4",
+      "functions": [
+        "0 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    },
+    {
+      "sprint": "Sprint 5",
+      "functions": [
+        "0 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    }
+  ],
+  "estimates": []
+};
+  STATE.checklist = {
+  "summary": {
+    "total_checklist_items": 22,
+    "critical_items": 10,
+    "total_error_guesses": 10
+  },
+  "master_checklists": {
+    "doip": [
+      {
+        "id": "DOIP-01",
+        "area": "Protocol",
+        "item": "Verify DoIP header magic bytes (0x02FD) are validated on receive",
+        "severity": "CRITICAL",
+        "autosar": "SWS_DoIP_00012"
+      },
+      {
+        "id": "DOIP-02",
+        "area": "Protocol",
+        "item": "Payload length field matches actual received data length",
+        "severity": "CRITICAL",
+        "autosar": "SWS_DoIP_00013"
+      },
+      {
+        "id": "DOIP-03",
+        "area": "Protocol",
+        "item": "Vehicle identification response within 200ms SLA",
+        "severity": "MAJOR",
+        "autosar": "SWS_DoIP_00021"
+      },
+      {
+        "id": "DOIP-04",
+        "area": "Protocol",
+        "item": "Routing activation rejected for unknown source address",
+        "severity": "CRITICAL",
+        "autosar": "SWS_DoIP_00031"
+      },
+      {
+        "id": "DOIP-05",
+        "area": "Protocol",
+        "item": "Diagnostic message ACK/NACK correctly mapped to UDS response",
+        "severity": "MAJOR",
+        "autosar": "SWS_DoIP_00041"
+      },
+      {
+        "id": "DOIP-06",
+        "area": "Buffer",
+        "item": "Maximum payload \u2264 65535 bytes enforced (BVA boundary)",
+        "severity": "CRITICAL",
+        "autosar": "SWS_DoIP_00015"
+      },
+      {
+        "id": "DOIP-07",
+        "area": "Buffer",
+        "item": "Empty payload (0 bytes) handled without crash",
+        "severity": "MAJOR"
+      },
+      {
+        "id": "DOIP-08",
+        "area": "Connection",
+        "item": "TCP socket FD not leaked on failed connect()",
+        "severity": "MAJOR",
+        "misra": "Rule 22.1"
+      }
+    ],
+    "autosar": [
+      {
+        "id": "ASAR-01",
+        "area": "Memory",
+        "item": "No dynamic memory allocation in safety-critical path (ASIL-B+)",
+        "severity": "CRITICAL",
+        "misra": "Rule 18.4",
+        "autosar": "AUTOSAR_SWS_DynamicMemory"
+      },
+      {
+        "id": "ASAR-02",
+        "area": "Memory",
+        "item": "All pointers checked for nullptr before dereference",
+        "severity": "CRITICAL",
+        "misra": "Rule 1.3"
+      },
+      {
+        "id": "ASAR-03",
+        "area": "Control",
+        "item": "No goto statements (MISRA-C Rule 15.1)",
+        "severity": "MAJOR",
+        "misra": "Rule 15.1"
+      },
+      {
+        "id": "ASAR-04",
+        "area": "Control",
+        "item": "No recursion in ASIL-C/D functions",
+        "severity": "CRITICAL",
+        "misra": "Rule 17.2"
+      },
+      {
+        "id": "ASAR-05",
+        "area": "Types",
+        "item": "Fixed-width integer types used (uint8_t, uint16_t, uint32_t)",
+        "severity": "MODERATE",
+        "misra": "Rule 4.6"
+      }
+    ]
+  },
+  "error_guess_patterns": [
+    {
+      "id": "EG-OBO-01",
+      "category": "Off-by-one",
+      "pattern": "Buffer loop uses < instead of <=, or vice versa",
+      "example": "for(i=0; i<len; i++) vs for(i=0; i<=len; i++)",
+      "test_idea": "Test buffer exactly at boundary (n) and n+1",
+      "triggers": [
+        "for",
+        "while",
+        "buf",
+        "len",
+        "size",
+        "count"
+      ]
+    },
+    {
+      "id": "EG-OBO-02",
+      "category": "Off-by-one",
+      "pattern": "Array indexed at [n] where valid range is [0..n-1]",
+      "example": "arr[n] instead of arr[n-1] for last element",
+      "test_idea": "Access array at max valid index and max+1",
+      "triggers": [
+        "array",
+        "vec",
+        "buf",
+        "[]"
+      ]
+    },
+    {
+      "id": "EG-NULL-01",
+      "category": "Null Pointer",
+      "pattern": "Pointer returned from factory/create not null-checked before use",
+      "example": "auto* p = createSocket(); p->send() \u2014 no null check",
+      "test_idea": "Pass null pointer, verify no crash/segfault",
+      "triggers": [
+        "create",
+        "new",
+        "get",
+        "ptr",
+        "pointer",
+        "*"
+      ]
+    },
+    {
+      "id": "EG-RACE-01",
+      "category": "Race Condition",
+      "pattern": "Connected_ flag read without lock, may be stale",
+      "example": "if(connected_) { send() } \u2014 another thread disconnects between check and send",
+      "test_idea": "Multi-thread: connect + concurrent disconnect + send",
+      "triggers": [
+        "thread",
+        "mutex",
+        "lock",
+        "connected",
+        "running"
+      ]
+    },
+    {
+      "id": "EG-TOUT-01",
+      "category": "Timeout",
+      "pattern": "recv() called without timeout \u2192 blocks indefinitely if peer dies",
+      "example": "recv(sock, buf, len, 0) \u2014 no SO_RCVTIMEO set",
+      "test_idea": "Call with peer that stops responding; expect timeout not hang",
+      "triggers": [
+        "recv",
+        "receive",
+        "wait",
+        "read",
+        "select",
+        "poll"
+      ]
+    },
+    {
+      "id": "EG-OVF-01",
+      "category": "Integer Overflow",
+      "pattern": "Payload length computed as signed int, may wrap to negative",
+      "example": "int total = hdr.length + 8; // hdr.length = UINT16_MAX \u2192 overflow",
+      "test_idea": "Pass header with length=0xFFFF, verify correct handling",
+      "triggers": [
+        "length",
+        "size",
+        "count",
+        "total",
+        "sum",
+        "+"
+      ]
+    }
+  ]
+};
+  STATE.stories = {
+  "summary": {
+    "total_stories": 30,
+    "total_story_points": 102,
+    "epics": 5,
+    "by_tag": {}
+  },
+  "epics": [],
+  "stories": [
+    {
+      "story_id": "US-0001",
+      "fn_name": "DoIPClient",
+      "asil": "unknown",
+      "story_points": 1,
+      "statement": "As a automotive software engineer, I want to invoke DoIPClient() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: DoIPClient() returns expected result for all valid equivalence classes",
+        "AC2: DoIPClient() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: DoIPClient() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    },
+    {
+      "story_id": "US-0002",
+      "fn_name": "setConfig",
+      "asil": "A",
+      "story_points": 2,
+      "statement": "As a automotive software engineer, I want to invoke setConfig() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: setConfig() returns expected result for all valid equivalence classes",
+        "AC2: setConfig() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: setConfig() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    },
+    {
+      "story_id": "US-0003",
+      "fn_name": "setTPConfig",
+      "asil": "unknown",
+      "story_points": 2,
+      "statement": "As a automotive software engineer, I want to invoke setTPConfig() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: setTPConfig() returns expected result for all valid equivalence classes",
+        "AC2: setTPConfig() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: setTPConfig() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    },
+    {
+      "story_id": "US-0004",
+      "fn_name": "discoverVehicles",
+      "asil": "B",
+      "story_points": 8,
+      "statement": "As a automotive software engineer, I want to invoke discoverVehicles() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: discoverVehicles() returns expected result for all valid equivalence classes",
+        "AC2: discoverVehicles() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: discoverVehicles() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: discoverVehicles() traced to safety requirement with ASIL-B rationale",
+        "AC5: discoverVehicles() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0005",
+      "fn_name": "findVehicleByVIN",
+      "asil": "unknown",
+      "story_points": 5,
+      "statement": "As a automotive software engineer, I want to invoke findVehicleByVIN() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: findVehicleByVIN() returns expected result for all valid equivalence classes",
+        "AC2: findVehicleByVIN() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: findVehicleByVIN() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    },
+    {
+      "story_id": "US-0006",
+      "fn_name": "findVehicleByEID",
+      "asil": "unknown",
+      "story_points": 5,
+      "statement": "As a automotive software engineer, I want to invoke findVehicleByEID() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: findVehicleByEID() returns expected result for all valid equivalence classes",
+        "AC2: findVehicleByEID() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: findVehicleByEID() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    },
+    {
+      "story_id": "US-0007",
+      "fn_name": "connect",
+      "asil": "B",
+      "story_points": 1,
+      "statement": "As a DoIP connection manager, I want to invoke connect() with valid and invalid inputs, so that I can guarantee reliable DoIP transport-layer connectivity.",
+      "acceptance_criteria": [
+        "AC1: connect() returns expected result for all valid equivalence classes",
+        "AC2: connect() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: connect() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: connect() traced to safety requirement with ASIL-B rationale",
+        "AC5: connect() achieves required branch coverage per ISO 26262-6 Table 12",
+        "AC6: No file descriptor leak on any error path of connect()"
+      ]
+    },
+    {
+      "story_id": "US-0008",
+      "fn_name": "thread",
+      "asil": "B",
+      "story_points": 1,
+      "statement": "As a DoIP server receiver, I want to invoke thread() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: thread() returns expected result for all valid equivalence classes",
+        "AC2: thread() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: thread() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: thread() traced to safety requirement with ASIL-B rationale",
+        "AC5: thread() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0009",
+      "fn_name": "disconnect",
+      "asil": "B",
+      "story_points": 2,
+      "statement": "As a DoIP connection manager, I want to invoke disconnect() with valid and invalid inputs, so that I can guarantee reliable DoIP transport-layer connectivity.",
+      "acceptance_criteria": [
+        "AC1: disconnect() returns expected result for all valid equivalence classes",
+        "AC2: disconnect() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: disconnect() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: disconnect() traced to safety requirement with ASIL-B rationale",
+        "AC5: disconnect() achieves required branch coverage per ISO 26262-6 Table 12",
+        "AC6: No file descriptor leak on any error path of disconnect()"
+      ]
+    },
+    {
+      "story_id": "US-0010",
+      "fn_name": "isConnected",
+      "asil": "B",
+      "story_points": 1,
+      "statement": "As a DoIP connection manager, I want to invoke isConnected() with valid and invalid inputs, so that I can guarantee reliable DoIP transport-layer connectivity.",
+      "acceptance_criteria": [
+        "AC1: isConnected() returns expected result for all valid equivalence classes",
+        "AC2: isConnected() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: isConnected() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: isConnected() traced to safety requirement with ASIL-B rationale",
+        "AC5: isConnected() achieves required branch coverage per ISO 26262-6 Table 12",
+        "AC6: No file descriptor leak on any error path of isConnected()"
+      ]
+    },
+    {
+      "story_id": "US-0011",
+      "fn_name": "activateRouting",
+      "asil": "C",
+      "story_points": 5,
+      "statement": "As a safety engineer, I want to invoke activateRouting() with valid and invalid inputs, so that I can ensure ASIL-C functional safety requirements are met.",
+      "acceptance_criteria": [
+        "AC1: activateRouting() returns expected result for all valid equivalence classes",
+        "AC2: activateRouting() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: activateRouting() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: activateRouting() traced to safety requirement with ASIL-C rationale",
+        "AC5: activateRouting() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0012",
+      "fn_name": "sendDiagnosticMessage",
+      "asil": "C",
+      "story_points": 8,
+      "statement": "As a DoIP client transmitter, I want to invoke sendDiagnosticMessage() with valid and invalid inputs, so that I can ensure ASIL-C functional safety requirements are met.",
+      "acceptance_criteria": [
+        "AC1: sendDiagnosticMessage() returns expected result for all valid equivalence classes",
+        "AC2: sendDiagnosticMessage() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: sendDiagnosticMessage() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: sendDiagnosticMessage() traced to safety requirement with ASIL-C rationale",
+        "AC5: sendDiagnosticMessage() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0013",
+      "fn_name": "sendDiagnosticMessageWithTP",
+      "asil": "C",
+      "story_points": 21,
+      "statement": "As a DoIP client transmitter, I want to invoke sendDiagnosticMessageWithTP() with valid and invalid inputs, so that I can ensure ASIL-C functional safety requirements are met.",
+      "acceptance_criteria": [
+        "AC1: sendDiagnosticMessageWithTP() returns expected result for all valid equivalence classes",
+        "AC2: sendDiagnosticMessageWithTP() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: sendDiagnosticMessageWithTP() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: sendDiagnosticMessageWithTP() traced to safety requirement with ASIL-C rationale",
+        "AC5: sendDiagnosticMessageWithTP() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0014",
+      "fn_name": "sendDiagnosticMessageAsync",
+      "asil": "C",
+      "story_points": 2,
+      "statement": "As a DoIP client transmitter, I want to invoke sendDiagnosticMessageAsync() with valid and invalid inputs, so that I can ensure ASIL-C functional safety requirements are met.",
+      "acceptance_criteria": [
+        "AC1: sendDiagnosticMessageAsync() returns expected result for all valid equivalence classes",
+        "AC2: sendDiagnosticMessageAsync() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: sendDiagnosticMessageAsync() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: sendDiagnosticMessageAsync() traced to safety requirement with ASIL-C rationale",
+        "AC5: sendDiagnosticMessageAsync() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0015",
+      "fn_name": "getEntityStatus",
+      "asil": "unknown",
+      "story_points": 3,
+      "statement": "As a automotive software engineer, I want to invoke getEntityStatus() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: getEntityStatus() returns expected result for all valid equivalence classes",
+        "AC2: getEntityStatus() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: getEntityStatus() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    }
+  ],
+  "features_preview": {}
+};
+
+STATE.coverage = {
+  "summary": {
+    "statement_pct": 78.4,
+    "branch_pct": 62.1,
+    "mcdc_pct": 44.7
+  },
+  "iso_requirements": [
+    {
+      "asil": "D",
+      "stmt_req": 100,
+      "branch_req": 100,
+      "mcdc_req": 100,
+      "stmt_act": 78,
+      "branch_act": 62,
+      "mcdc_act": 45
+    },
+    {
+      "asil": "C",
+      "stmt_req": 100,
+      "branch_req": 90,
+      "mcdc_req": 0,
+      "stmt_act": 82,
+      "branch_act": 71,
+      "mcdc_act": 0
+    },
+    {
+      "asil": "B",
+      "stmt_req": 90,
+      "branch_req": 75,
+      "mcdc_req": 0,
+      "stmt_act": 90,
+      "branch_act": 76,
+      "mcdc_act": 0
+    }
+  ],
+  "gaps": []
+};
+  STATE.risk = {
+  "summary": {
+    "total_risks": 10,
+    "critical": 2,
+    "high": 0,
+    "avg_score": 0
+  },
+  "top_risks": [],
+  "matrix": []
+};
+  STATE.monitor = {
+  "summary": {
+    "planned": 575,
+    "executed": 345,
+    "pass_rate": 91.4,
+    "defect_density": 3.2
+  },
+  "metrics": [
+    {
+      "name": "Test Execution Progress",
+      "value": "345/575",
+      "target": "100%",
+      "ok": false
+    },
+    {
+      "name": "Pass Rate",
+      "value": "91.4%",
+      "target": ">=95%",
+      "ok": false
+    },
+    {
+      "name": "Branch Coverage",
+      "value": "62.1%",
+      "target": ">=75%",
+      "ok": false
+    },
+    {
+      "name": "Regression Pass Rate",
+      "value": "96.2%",
+      "target": ">=95%",
+      "ok": true
+    }
+  ],
+  "burndown": [
+    575,
+    518,
+    460,
+    402,
+    345,
+    288,
+    230,
+    173,
+    115,
+    57,
+    0
+  ]
+};
+  STATE.plan = {
+  "summary": {
+    "sprints": 6,
+    "total_points": 102,
+    "velocity": 48,
+    "risk_buffer_days": 3
+  },
+  "sprints": [
+    {
+      "sprint": "Sprint 0",
+      "functions": [
+        "23 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    },
+    {
+      "sprint": "Sprint 1",
+      "functions": [
+        "39 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    },
+    {
+      "sprint": "Sprint 2",
+      "functions": [
+        "53 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    },
+    {
+      "sprint": "Sprint 3",
+      "functions": [
+        "0 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    },
+    {
+      "sprint": "Sprint 4",
+      "functions": [
+        "0 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    },
+    {
+      "sprint": "Sprint 5",
+      "functions": [
+        "0 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    }
+  ],
+  "estimates": []
+};
+  STATE.checklist = {
+  "summary": {
+    "total_checklist_items": 22,
+    "critical_items": 10,
+    "total_error_guesses": 10
+  },
+  "master_checklists": {
+    "doip": [
+      {
+        "id": "DOIP-01",
+        "area": "Protocol",
+        "item": "Verify DoIP header magic bytes (0x02FD) are validated on receive",
+        "severity": "CRITICAL",
+        "autosar": "SWS_DoIP_00012"
+      },
+      {
+        "id": "DOIP-02",
+        "area": "Protocol",
+        "item": "Payload length field matches actual received data length",
+        "severity": "CRITICAL",
+        "autosar": "SWS_DoIP_00013"
+      },
+      {
+        "id": "DOIP-03",
+        "area": "Protocol",
+        "item": "Vehicle identification response within 200ms SLA",
+        "severity": "MAJOR",
+        "autosar": "SWS_DoIP_00021"
+      },
+      {
+        "id": "DOIP-04",
+        "area": "Protocol",
+        "item": "Routing activation rejected for unknown source address",
+        "severity": "CRITICAL",
+        "autosar": "SWS_DoIP_00031"
+      },
+      {
+        "id": "DOIP-05",
+        "area": "Protocol",
+        "item": "Diagnostic message ACK/NACK correctly mapped to UDS response",
+        "severity": "MAJOR",
+        "autosar": "SWS_DoIP_00041"
+      },
+      {
+        "id": "DOIP-06",
+        "area": "Buffer",
+        "item": "Maximum payload \u2264 65535 bytes enforced (BVA boundary)",
+        "severity": "CRITICAL",
+        "autosar": "SWS_DoIP_00015"
+      },
+      {
+        "id": "DOIP-07",
+        "area": "Buffer",
+        "item": "Empty payload (0 bytes) handled without crash",
+        "severity": "MAJOR"
+      },
+      {
+        "id": "DOIP-08",
+        "area": "Connection",
+        "item": "TCP socket FD not leaked on failed connect()",
+        "severity": "MAJOR",
+        "misra": "Rule 22.1"
+      }
+    ],
+    "autosar": [
+      {
+        "id": "ASAR-01",
+        "area": "Memory",
+        "item": "No dynamic memory allocation in safety-critical path (ASIL-B+)",
+        "severity": "CRITICAL",
+        "misra": "Rule 18.4",
+        "autosar": "AUTOSAR_SWS_DynamicMemory"
+      },
+      {
+        "id": "ASAR-02",
+        "area": "Memory",
+        "item": "All pointers checked for nullptr before dereference",
+        "severity": "CRITICAL",
+        "misra": "Rule 1.3"
+      },
+      {
+        "id": "ASAR-03",
+        "area": "Control",
+        "item": "No goto statements (MISRA-C Rule 15.1)",
+        "severity": "MAJOR",
+        "misra": "Rule 15.1"
+      },
+      {
+        "id": "ASAR-04",
+        "area": "Control",
+        "item": "No recursion in ASIL-C/D functions",
+        "severity": "CRITICAL",
+        "misra": "Rule 17.2"
+      },
+      {
+        "id": "ASAR-05",
+        "area": "Types",
+        "item": "Fixed-width integer types used (uint8_t, uint16_t, uint32_t)",
+        "severity": "MODERATE",
+        "misra": "Rule 4.6"
+      }
+    ]
+  },
+  "error_guess_patterns": [
+    {
+      "id": "EG-OBO-01",
+      "category": "Off-by-one",
+      "pattern": "Buffer loop uses < instead of <=, or vice versa",
+      "example": "for(i=0; i<len; i++) vs for(i=0; i<=len; i++)",
+      "test_idea": "Test buffer exactly at boundary (n) and n+1",
+      "triggers": [
+        "for",
+        "while",
+        "buf",
+        "len",
+        "size",
+        "count"
+      ]
+    },
+    {
+      "id": "EG-OBO-02",
+      "category": "Off-by-one",
+      "pattern": "Array indexed at [n] where valid range is [0..n-1]",
+      "example": "arr[n] instead of arr[n-1] for last element",
+      "test_idea": "Access array at max valid index and max+1",
+      "triggers": [
+        "array",
+        "vec",
+        "buf",
+        "[]"
+      ]
+    },
+    {
+      "id": "EG-NULL-01",
+      "category": "Null Pointer",
+      "pattern": "Pointer returned from factory/create not null-checked before use",
+      "example": "auto* p = createSocket(); p->send() \u2014 no null check",
+      "test_idea": "Pass null pointer, verify no crash/segfault",
+      "triggers": [
+        "create",
+        "new",
+        "get",
+        "ptr",
+        "pointer",
+        "*"
+      ]
+    },
+    {
+      "id": "EG-RACE-01",
+      "category": "Race Condition",
+      "pattern": "Connected_ flag read without lock, may be stale",
+      "example": "if(connected_) { send() } \u2014 another thread disconnects between check and send",
+      "test_idea": "Multi-thread: connect + concurrent disconnect + send",
+      "triggers": [
+        "thread",
+        "mutex",
+        "lock",
+        "connected",
+        "running"
+      ]
+    },
+    {
+      "id": "EG-TOUT-01",
+      "category": "Timeout",
+      "pattern": "recv() called without timeout \u2192 blocks indefinitely if peer dies",
+      "example": "recv(sock, buf, len, 0) \u2014 no SO_RCVTIMEO set",
+      "test_idea": "Call with peer that stops responding; expect timeout not hang",
+      "triggers": [
+        "recv",
+        "receive",
+        "wait",
+        "read",
+        "select",
+        "poll"
+      ]
+    },
+    {
+      "id": "EG-OVF-01",
+      "category": "Integer Overflow",
+      "pattern": "Payload length computed as signed int, may wrap to negative",
+      "example": "int total = hdr.length + 8; // hdr.length = UINT16_MAX \u2192 overflow",
+      "test_idea": "Pass header with length=0xFFFF, verify correct handling",
+      "triggers": [
+        "length",
+        "size",
+        "count",
+        "total",
+        "sum",
+        "+"
+      ]
+    }
+  ]
+};
+  STATE.stories = {
+  "summary": {
+    "total_stories": 30,
+    "total_story_points": 102,
+    "epics": 5,
+    "by_tag": {}
+  },
+  "epics": [],
+  "stories": [
+    {
+      "story_id": "US-0001",
+      "fn_name": "DoIPClient",
+      "asil": "unknown",
+      "story_points": 1,
+      "statement": "As a automotive software engineer, I want to invoke DoIPClient() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: DoIPClient() returns expected result for all valid equivalence classes",
+        "AC2: DoIPClient() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: DoIPClient() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    },
+    {
+      "story_id": "US-0002",
+      "fn_name": "setConfig",
+      "asil": "A",
+      "story_points": 2,
+      "statement": "As a automotive software engineer, I want to invoke setConfig() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: setConfig() returns expected result for all valid equivalence classes",
+        "AC2: setConfig() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: setConfig() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    },
+    {
+      "story_id": "US-0003",
+      "fn_name": "setTPConfig",
+      "asil": "unknown",
+      "story_points": 2,
+      "statement": "As a automotive software engineer, I want to invoke setTPConfig() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: setTPConfig() returns expected result for all valid equivalence classes",
+        "AC2: setTPConfig() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: setTPConfig() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    },
+    {
+      "story_id": "US-0004",
+      "fn_name": "discoverVehicles",
+      "asil": "B",
+      "story_points": 8,
+      "statement": "As a automotive software engineer, I want to invoke discoverVehicles() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: discoverVehicles() returns expected result for all valid equivalence classes",
+        "AC2: discoverVehicles() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: discoverVehicles() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: discoverVehicles() traced to safety requirement with ASIL-B rationale",
+        "AC5: discoverVehicles() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0005",
+      "fn_name": "findVehicleByVIN",
+      "asil": "unknown",
+      "story_points": 5,
+      "statement": "As a automotive software engineer, I want to invoke findVehicleByVIN() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: findVehicleByVIN() returns expected result for all valid equivalence classes",
+        "AC2: findVehicleByVIN() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: findVehicleByVIN() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    },
+    {
+      "story_id": "US-0006",
+      "fn_name": "findVehicleByEID",
+      "asil": "unknown",
+      "story_points": 5,
+      "statement": "As a automotive software engineer, I want to invoke findVehicleByEID() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: findVehicleByEID() returns expected result for all valid equivalence classes",
+        "AC2: findVehicleByEID() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: findVehicleByEID() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    },
+    {
+      "story_id": "US-0007",
+      "fn_name": "connect",
+      "asil": "B",
+      "story_points": 1,
+      "statement": "As a DoIP connection manager, I want to invoke connect() with valid and invalid inputs, so that I can guarantee reliable DoIP transport-layer connectivity.",
+      "acceptance_criteria": [
+        "AC1: connect() returns expected result for all valid equivalence classes",
+        "AC2: connect() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: connect() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: connect() traced to safety requirement with ASIL-B rationale",
+        "AC5: connect() achieves required branch coverage per ISO 26262-6 Table 12",
+        "AC6: No file descriptor leak on any error path of connect()"
+      ]
+    },
+    {
+      "story_id": "US-0008",
+      "fn_name": "thread",
+      "asil": "B",
+      "story_points": 1,
+      "statement": "As a DoIP server receiver, I want to invoke thread() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: thread() returns expected result for all valid equivalence classes",
+        "AC2: thread() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: thread() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: thread() traced to safety requirement with ASIL-B rationale",
+        "AC5: thread() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0009",
+      "fn_name": "disconnect",
+      "asil": "B",
+      "story_points": 2,
+      "statement": "As a DoIP connection manager, I want to invoke disconnect() with valid and invalid inputs, so that I can guarantee reliable DoIP transport-layer connectivity.",
+      "acceptance_criteria": [
+        "AC1: disconnect() returns expected result for all valid equivalence classes",
+        "AC2: disconnect() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: disconnect() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: disconnect() traced to safety requirement with ASIL-B rationale",
+        "AC5: disconnect() achieves required branch coverage per ISO 26262-6 Table 12",
+        "AC6: No file descriptor leak on any error path of disconnect()"
+      ]
+    },
+    {
+      "story_id": "US-0010",
+      "fn_name": "isConnected",
+      "asil": "B",
+      "story_points": 1,
+      "statement": "As a DoIP connection manager, I want to invoke isConnected() with valid and invalid inputs, so that I can guarantee reliable DoIP transport-layer connectivity.",
+      "acceptance_criteria": [
+        "AC1: isConnected() returns expected result for all valid equivalence classes",
+        "AC2: isConnected() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: isConnected() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: isConnected() traced to safety requirement with ASIL-B rationale",
+        "AC5: isConnected() achieves required branch coverage per ISO 26262-6 Table 12",
+        "AC6: No file descriptor leak on any error path of isConnected()"
+      ]
+    },
+    {
+      "story_id": "US-0011",
+      "fn_name": "activateRouting",
+      "asil": "C",
+      "story_points": 5,
+      "statement": "As a safety engineer, I want to invoke activateRouting() with valid and invalid inputs, so that I can ensure ASIL-C functional safety requirements are met.",
+      "acceptance_criteria": [
+        "AC1: activateRouting() returns expected result for all valid equivalence classes",
+        "AC2: activateRouting() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: activateRouting() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: activateRouting() traced to safety requirement with ASIL-C rationale",
+        "AC5: activateRouting() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0012",
+      "fn_name": "sendDiagnosticMessage",
+      "asil": "C",
+      "story_points": 8,
+      "statement": "As a DoIP client transmitter, I want to invoke sendDiagnosticMessage() with valid and invalid inputs, so that I can ensure ASIL-C functional safety requirements are met.",
+      "acceptance_criteria": [
+        "AC1: sendDiagnosticMessage() returns expected result for all valid equivalence classes",
+        "AC2: sendDiagnosticMessage() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: sendDiagnosticMessage() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: sendDiagnosticMessage() traced to safety requirement with ASIL-C rationale",
+        "AC5: sendDiagnosticMessage() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0013",
+      "fn_name": "sendDiagnosticMessageWithTP",
+      "asil": "C",
+      "story_points": 21,
+      "statement": "As a DoIP client transmitter, I want to invoke sendDiagnosticMessageWithTP() with valid and invalid inputs, so that I can ensure ASIL-C functional safety requirements are met.",
+      "acceptance_criteria": [
+        "AC1: sendDiagnosticMessageWithTP() returns expected result for all valid equivalence classes",
+        "AC2: sendDiagnosticMessageWithTP() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: sendDiagnosticMessageWithTP() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: sendDiagnosticMessageWithTP() traced to safety requirement with ASIL-C rationale",
+        "AC5: sendDiagnosticMessageWithTP() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0014",
+      "fn_name": "sendDiagnosticMessageAsync",
+      "asil": "C",
+      "story_points": 2,
+      "statement": "As a DoIP client transmitter, I want to invoke sendDiagnosticMessageAsync() with valid and invalid inputs, so that I can ensure ASIL-C functional safety requirements are met.",
+      "acceptance_criteria": [
+        "AC1: sendDiagnosticMessageAsync() returns expected result for all valid equivalence classes",
+        "AC2: sendDiagnosticMessageAsync() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: sendDiagnosticMessageAsync() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: sendDiagnosticMessageAsync() traced to safety requirement with ASIL-C rationale",
+        "AC5: sendDiagnosticMessageAsync() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0015",
+      "fn_name": "getEntityStatus",
+      "asil": "unknown",
+      "story_points": 3,
+      "statement": "As a automotive software engineer, I want to invoke getEntityStatus() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: getEntityStatus() returns expected result for all valid equivalence classes",
+        "AC2: getEntityStatus() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: getEntityStatus() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    }
+  ],
+  "features_preview": {}
+};
+
+function loadReal() {
+  STATE.techniques = {
+  "summary": {
+    "total_tests": 575,
+    "by_technique": {
+      "EP": 230,
+      "BVA": 345,
+      "Decision": 0,
+      "State": 0
+    }
+  },
+  "function_results": [
+    {
+      "fn_name": "DoIPClient",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "setConfig",
+      "asil": "A",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "setTPConfig",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "discoverVehicles",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "findVehicleByVIN",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "findVehicleByEID",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "connect",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "thread",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "disconnect",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "isConnected",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "activateRouting",
+      "asil": "C",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "sendDiagnosticMessage",
+      "asil": "C",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "sendDiagnosticMessageWithTP",
+      "asil": "C",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "sendDiagnosticMessageAsync",
+      "asil": "C",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "getEntityStatus",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "getDiagPowerMode",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "setDiagnosticResponseCallback",
+      "asil": "C",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "setConnectionCallback",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "setErrorCallback",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "getRemoteAddress",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "getRemotePort",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "receiverThread",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "processMessage",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "handleAliveCheckRequest",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "handleRoutingActivationResponse",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "handleDiagnosticMessageAck",
+      "asil": "C",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "handleDiagnosticMessageNack",
+      "asil": "C",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "handleDiagnosticMessageResponse",
+      "asil": "C",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "waitForResponse",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "sendTPFrame",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "processTPResponse",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "handleTPFlowControl",
+      "asil": "C",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "isTPFrame",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "getTPFrameType",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "DoIPServer",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "setConfig",
+      "asil": "A",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "start",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "stop",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "setDiagnosticRequestCallback",
+      "asil": "C",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "setConnectionCallback",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "setErrorCallback",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "sendDiagnosticResponse",
+      "asil": "C",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "setVehicleInfo",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "setEntityStatus",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "setPowerMode",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "getActiveConnectionCount",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "getConnectedTesters",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "tcpAcceptThread",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "udpReceiverThread",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "clientReceiverThread",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "announcePresence",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "handleUdpMessage",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "handleTcpMessage",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "handleVehicleIdentificationRequest",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "handleVehicleIdentificationRequestWithEID",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "handleVehicleIdentificationRequestWithVIN",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "handleRoutingActivationRequest",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "handleDiagnosticMessage",
+      "asil": "C",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "handleAliveCheckResponse",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "handleEntityStatusRequest",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "handleDiagPowerModeRequest",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "sendVehicleIdentificationResponse",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "removeClient",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "TcpSocket",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "connected_",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "connect",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "disconnect",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "isConnected",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "send",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "waitForData",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "receive",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "receiveRaw",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "getLocalAddress",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "getLocalPort",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "setSocket",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "setReceiveTimeout",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "setSendTimeout",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "setKeepAlive",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "setNoDelay",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "UdpSocket",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "bound_",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "bind",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "enableBroadcast",
+      "asil": "C",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "joinMulticastGroup",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "sendTo",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "receiveFrom",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "createTcpSocket",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "createUdpSocket",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "serialize",
+      "asil": "A",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "deserialize",
+      "asil": "A",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "createSingleFrame",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "createFirstFrame",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "createConsecutiveFrame",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "createFlowControl",
+      "asil": "C",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "setConfig",
+      "asil": "A",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "setSendCallback",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "needsSegmentation",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "segment",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "startTransmission",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "prepareFrames",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "getNextFrame",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "processFlowControl",
+      "asil": "C",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "processReceivedFrame",
+      "asil": "B",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "isReassemblyComplete",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "getReassembledData",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "reset",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "isTransmissionInProgress",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "isReceptionInProgress",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "startTransmit",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "processIncomingFrame",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "sendFlowControl",
+      "asil": "C",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "isComplete",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "hasError",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "getResult",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    },
+    {
+      "fn_name": "setTransmitCallback",
+      "asil": "unknown",
+      "ep_count": 2,
+      "bva_count": 3,
+      "decision_count": 0,
+      "state_count": 0,
+      "total": 5
+    }
+  ]
+};
+  STATE.coverage = {
+  "summary": {
+    "statement_pct": 78.4,
+    "branch_pct": 62.1,
+    "mcdc_pct": 44.7
+  },
+  "iso_requirements": [
+    {
+      "asil": "D",
+      "stmt_req": 100,
+      "branch_req": 100,
+      "mcdc_req": 100,
+      "stmt_act": 78,
+      "branch_act": 62,
+      "mcdc_act": 45
+    },
+    {
+      "asil": "C",
+      "stmt_req": 100,
+      "branch_req": 90,
+      "mcdc_req": 0,
+      "stmt_act": 82,
+      "branch_act": 71,
+      "mcdc_act": 0
+    },
+    {
+      "asil": "B",
+      "stmt_req": 90,
+      "branch_req": 75,
+      "mcdc_req": 0,
+      "stmt_act": 90,
+      "branch_act": 76,
+      "mcdc_act": 0
+    }
+  ],
+  "gaps": []
+};
+  STATE.risk = {
+  "summary": {
+    "total_risks": 10,
+    "critical": 2,
+    "high": 0,
+    "avg_score": 0
+  },
+  "top_risks": [],
+  "matrix": []
+};
+  STATE.monitor = {
+  "summary": {
+    "planned": 575,
+    "executed": 345,
+    "pass_rate": 91.4,
+    "defect_density": 3.2
+  },
+  "metrics": [
+    {
+      "name": "Test Execution Progress",
+      "value": "345/575",
+      "target": "100%",
+      "ok": false
+    },
+    {
+      "name": "Pass Rate",
+      "value": "91.4%",
+      "target": ">=95%",
+      "ok": false
+    },
+    {
+      "name": "Branch Coverage",
+      "value": "62.1%",
+      "target": ">=75%",
+      "ok": false
+    },
+    {
+      "name": "Regression Pass Rate",
+      "value": "96.2%",
+      "target": ">=95%",
+      "ok": true
+    }
+  ],
+  "burndown": [
+    575,
+    518,
+    460,
+    402,
+    345,
+    288,
+    230,
+    173,
+    115,
+    57,
+    0
+  ]
+};
+  STATE.plan = {
+  "summary": {
+    "sprints": 6,
+    "total_points": 102,
+    "velocity": 48,
+    "risk_buffer_days": 3
+  },
+  "sprints": [
+    {
+      "sprint": "Sprint 0",
+      "functions": [
+        "23 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    },
+    {
+      "sprint": "Sprint 1",
+      "functions": [
+        "39 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    },
+    {
+      "sprint": "Sprint 2",
+      "functions": [
+        "53 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    },
+    {
+      "sprint": "Sprint 3",
+      "functions": [
+        "0 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    },
+    {
+      "sprint": "Sprint 4",
+      "functions": [
+        "0 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    },
+    {
+      "sprint": "Sprint 5",
+      "functions": [
+        "0 functions"
+      ],
+      "points": 0,
+      "asil": "All",
+      "capacity": 90
+    }
+  ],
+  "estimates": []
+};
+  STATE.checklist = {
+  "summary": {
+    "total_checklist_items": 22,
+    "critical_items": 10,
+    "total_error_guesses": 10
+  },
+  "master_checklists": {
+    "doip": [
+      {
+        "id": "DOIP-01",
+        "area": "Protocol",
+        "item": "Verify DoIP header magic bytes (0x02FD) are validated on receive",
+        "severity": "CRITICAL",
+        "autosar": "SWS_DoIP_00012"
+      },
+      {
+        "id": "DOIP-02",
+        "area": "Protocol",
+        "item": "Payload length field matches actual received data length",
+        "severity": "CRITICAL",
+        "autosar": "SWS_DoIP_00013"
+      },
+      {
+        "id": "DOIP-03",
+        "area": "Protocol",
+        "item": "Vehicle identification response within 200ms SLA",
+        "severity": "MAJOR",
+        "autosar": "SWS_DoIP_00021"
+      },
+      {
+        "id": "DOIP-04",
+        "area": "Protocol",
+        "item": "Routing activation rejected for unknown source address",
+        "severity": "CRITICAL",
+        "autosar": "SWS_DoIP_00031"
+      },
+      {
+        "id": "DOIP-05",
+        "area": "Protocol",
+        "item": "Diagnostic message ACK/NACK correctly mapped to UDS response",
+        "severity": "MAJOR",
+        "autosar": "SWS_DoIP_00041"
+      },
+      {
+        "id": "DOIP-06",
+        "area": "Buffer",
+        "item": "Maximum payload \u2264 65535 bytes enforced (BVA boundary)",
+        "severity": "CRITICAL",
+        "autosar": "SWS_DoIP_00015"
+      },
+      {
+        "id": "DOIP-07",
+        "area": "Buffer",
+        "item": "Empty payload (0 bytes) handled without crash",
+        "severity": "MAJOR"
+      },
+      {
+        "id": "DOIP-08",
+        "area": "Connection",
+        "item": "TCP socket FD not leaked on failed connect()",
+        "severity": "MAJOR",
+        "misra": "Rule 22.1"
+      }
+    ],
+    "autosar": [
+      {
+        "id": "ASAR-01",
+        "area": "Memory",
+        "item": "No dynamic memory allocation in safety-critical path (ASIL-B+)",
+        "severity": "CRITICAL",
+        "misra": "Rule 18.4",
+        "autosar": "AUTOSAR_SWS_DynamicMemory"
+      },
+      {
+        "id": "ASAR-02",
+        "area": "Memory",
+        "item": "All pointers checked for nullptr before dereference",
+        "severity": "CRITICAL",
+        "misra": "Rule 1.3"
+      },
+      {
+        "id": "ASAR-03",
+        "area": "Control",
+        "item": "No goto statements (MISRA-C Rule 15.1)",
+        "severity": "MAJOR",
+        "misra": "Rule 15.1"
+      },
+      {
+        "id": "ASAR-04",
+        "area": "Control",
+        "item": "No recursion in ASIL-C/D functions",
+        "severity": "CRITICAL",
+        "misra": "Rule 17.2"
+      },
+      {
+        "id": "ASAR-05",
+        "area": "Types",
+        "item": "Fixed-width integer types used (uint8_t, uint16_t, uint32_t)",
+        "severity": "MODERATE",
+        "misra": "Rule 4.6"
+      }
+    ]
+  },
+  "error_guess_patterns": [
+    {
+      "id": "EG-OBO-01",
+      "category": "Off-by-one",
+      "pattern": "Buffer loop uses < instead of <=, or vice versa",
+      "example": "for(i=0; i<len; i++) vs for(i=0; i<=len; i++)",
+      "test_idea": "Test buffer exactly at boundary (n) and n+1",
+      "triggers": [
+        "for",
+        "while",
+        "buf",
+        "len",
+        "size",
+        "count"
+      ]
+    },
+    {
+      "id": "EG-OBO-02",
+      "category": "Off-by-one",
+      "pattern": "Array indexed at [n] where valid range is [0..n-1]",
+      "example": "arr[n] instead of arr[n-1] for last element",
+      "test_idea": "Access array at max valid index and max+1",
+      "triggers": [
+        "array",
+        "vec",
+        "buf",
+        "[]"
+      ]
+    },
+    {
+      "id": "EG-NULL-01",
+      "category": "Null Pointer",
+      "pattern": "Pointer returned from factory/create not null-checked before use",
+      "example": "auto* p = createSocket(); p->send() \u2014 no null check",
+      "test_idea": "Pass null pointer, verify no crash/segfault",
+      "triggers": [
+        "create",
+        "new",
+        "get",
+        "ptr",
+        "pointer",
+        "*"
+      ]
+    },
+    {
+      "id": "EG-RACE-01",
+      "category": "Race Condition",
+      "pattern": "Connected_ flag read without lock, may be stale",
+      "example": "if(connected_) { send() } \u2014 another thread disconnects between check and send",
+      "test_idea": "Multi-thread: connect + concurrent disconnect + send",
+      "triggers": [
+        "thread",
+        "mutex",
+        "lock",
+        "connected",
+        "running"
+      ]
+    },
+    {
+      "id": "EG-TOUT-01",
+      "category": "Timeout",
+      "pattern": "recv() called without timeout \u2192 blocks indefinitely if peer dies",
+      "example": "recv(sock, buf, len, 0) \u2014 no SO_RCVTIMEO set",
+      "test_idea": "Call with peer that stops responding; expect timeout not hang",
+      "triggers": [
+        "recv",
+        "receive",
+        "wait",
+        "read",
+        "select",
+        "poll"
+      ]
+    },
+    {
+      "id": "EG-OVF-01",
+      "category": "Integer Overflow",
+      "pattern": "Payload length computed as signed int, may wrap to negative",
+      "example": "int total = hdr.length + 8; // hdr.length = UINT16_MAX \u2192 overflow",
+      "test_idea": "Pass header with length=0xFFFF, verify correct handling",
+      "triggers": [
+        "length",
+        "size",
+        "count",
+        "total",
+        "sum",
+        "+"
+      ]
+    }
+  ]
+};
+  STATE.stories = {
+  "summary": {
+    "total_stories": 30,
+    "total_story_points": 102,
+    "epics": 5,
+    "by_tag": {}
+  },
+  "epics": [],
+  "stories": [
+    {
+      "story_id": "US-0001",
+      "fn_name": "DoIPClient",
+      "asil": "unknown",
+      "story_points": 1,
+      "statement": "As a automotive software engineer, I want to invoke DoIPClient() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: DoIPClient() returns expected result for all valid equivalence classes",
+        "AC2: DoIPClient() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: DoIPClient() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    },
+    {
+      "story_id": "US-0002",
+      "fn_name": "setConfig",
+      "asil": "A",
+      "story_points": 2,
+      "statement": "As a automotive software engineer, I want to invoke setConfig() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: setConfig() returns expected result for all valid equivalence classes",
+        "AC2: setConfig() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: setConfig() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    },
+    {
+      "story_id": "US-0003",
+      "fn_name": "setTPConfig",
+      "asil": "unknown",
+      "story_points": 2,
+      "statement": "As a automotive software engineer, I want to invoke setTPConfig() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: setTPConfig() returns expected result for all valid equivalence classes",
+        "AC2: setTPConfig() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: setTPConfig() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    },
+    {
+      "story_id": "US-0004",
+      "fn_name": "discoverVehicles",
+      "asil": "B",
+      "story_points": 8,
+      "statement": "As a automotive software engineer, I want to invoke discoverVehicles() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: discoverVehicles() returns expected result for all valid equivalence classes",
+        "AC2: discoverVehicles() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: discoverVehicles() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: discoverVehicles() traced to safety requirement with ASIL-B rationale",
+        "AC5: discoverVehicles() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0005",
+      "fn_name": "findVehicleByVIN",
+      "asil": "unknown",
+      "story_points": 5,
+      "statement": "As a automotive software engineer, I want to invoke findVehicleByVIN() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: findVehicleByVIN() returns expected result for all valid equivalence classes",
+        "AC2: findVehicleByVIN() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: findVehicleByVIN() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    },
+    {
+      "story_id": "US-0006",
+      "fn_name": "findVehicleByEID",
+      "asil": "unknown",
+      "story_points": 5,
+      "statement": "As a automotive software engineer, I want to invoke findVehicleByEID() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: findVehicleByEID() returns expected result for all valid equivalence classes",
+        "AC2: findVehicleByEID() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: findVehicleByEID() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    },
+    {
+      "story_id": "US-0007",
+      "fn_name": "connect",
+      "asil": "B",
+      "story_points": 1,
+      "statement": "As a DoIP connection manager, I want to invoke connect() with valid and invalid inputs, so that I can guarantee reliable DoIP transport-layer connectivity.",
+      "acceptance_criteria": [
+        "AC1: connect() returns expected result for all valid equivalence classes",
+        "AC2: connect() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: connect() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: connect() traced to safety requirement with ASIL-B rationale",
+        "AC5: connect() achieves required branch coverage per ISO 26262-6 Table 12",
+        "AC6: No file descriptor leak on any error path of connect()"
+      ]
+    },
+    {
+      "story_id": "US-0008",
+      "fn_name": "thread",
+      "asil": "B",
+      "story_points": 1,
+      "statement": "As a DoIP server receiver, I want to invoke thread() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: thread() returns expected result for all valid equivalence classes",
+        "AC2: thread() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: thread() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: thread() traced to safety requirement with ASIL-B rationale",
+        "AC5: thread() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0009",
+      "fn_name": "disconnect",
+      "asil": "B",
+      "story_points": 2,
+      "statement": "As a DoIP connection manager, I want to invoke disconnect() with valid and invalid inputs, so that I can guarantee reliable DoIP transport-layer connectivity.",
+      "acceptance_criteria": [
+        "AC1: disconnect() returns expected result for all valid equivalence classes",
+        "AC2: disconnect() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: disconnect() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: disconnect() traced to safety requirement with ASIL-B rationale",
+        "AC5: disconnect() achieves required branch coverage per ISO 26262-6 Table 12",
+        "AC6: No file descriptor leak on any error path of disconnect()"
+      ]
+    },
+    {
+      "story_id": "US-0010",
+      "fn_name": "isConnected",
+      "asil": "B",
+      "story_points": 1,
+      "statement": "As a DoIP connection manager, I want to invoke isConnected() with valid and invalid inputs, so that I can guarantee reliable DoIP transport-layer connectivity.",
+      "acceptance_criteria": [
+        "AC1: isConnected() returns expected result for all valid equivalence classes",
+        "AC2: isConnected() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: isConnected() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: isConnected() traced to safety requirement with ASIL-B rationale",
+        "AC5: isConnected() achieves required branch coverage per ISO 26262-6 Table 12",
+        "AC6: No file descriptor leak on any error path of isConnected()"
+      ]
+    },
+    {
+      "story_id": "US-0011",
+      "fn_name": "activateRouting",
+      "asil": "C",
+      "story_points": 5,
+      "statement": "As a safety engineer, I want to invoke activateRouting() with valid and invalid inputs, so that I can ensure ASIL-C functional safety requirements are met.",
+      "acceptance_criteria": [
+        "AC1: activateRouting() returns expected result for all valid equivalence classes",
+        "AC2: activateRouting() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: activateRouting() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: activateRouting() traced to safety requirement with ASIL-C rationale",
+        "AC5: activateRouting() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0012",
+      "fn_name": "sendDiagnosticMessage",
+      "asil": "C",
+      "story_points": 8,
+      "statement": "As a DoIP client transmitter, I want to invoke sendDiagnosticMessage() with valid and invalid inputs, so that I can ensure ASIL-C functional safety requirements are met.",
+      "acceptance_criteria": [
+        "AC1: sendDiagnosticMessage() returns expected result for all valid equivalence classes",
+        "AC2: sendDiagnosticMessage() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: sendDiagnosticMessage() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: sendDiagnosticMessage() traced to safety requirement with ASIL-C rationale",
+        "AC5: sendDiagnosticMessage() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0013",
+      "fn_name": "sendDiagnosticMessageWithTP",
+      "asil": "C",
+      "story_points": 21,
+      "statement": "As a DoIP client transmitter, I want to invoke sendDiagnosticMessageWithTP() with valid and invalid inputs, so that I can ensure ASIL-C functional safety requirements are met.",
+      "acceptance_criteria": [
+        "AC1: sendDiagnosticMessageWithTP() returns expected result for all valid equivalence classes",
+        "AC2: sendDiagnosticMessageWithTP() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: sendDiagnosticMessageWithTP() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: sendDiagnosticMessageWithTP() traced to safety requirement with ASIL-C rationale",
+        "AC5: sendDiagnosticMessageWithTP() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0014",
+      "fn_name": "sendDiagnosticMessageAsync",
+      "asil": "C",
+      "story_points": 2,
+      "statement": "As a DoIP client transmitter, I want to invoke sendDiagnosticMessageAsync() with valid and invalid inputs, so that I can ensure ASIL-C functional safety requirements are met.",
+      "acceptance_criteria": [
+        "AC1: sendDiagnosticMessageAsync() returns expected result for all valid equivalence classes",
+        "AC2: sendDiagnosticMessageAsync() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: sendDiagnosticMessageAsync() returns defined error code (not undefined behaviour) for invalid inputs",
+        "AC4: sendDiagnosticMessageAsync() traced to safety requirement with ASIL-C rationale",
+        "AC5: sendDiagnosticMessageAsync() achieves required branch coverage per ISO 26262-6 Table 12"
+      ]
+    },
+    {
+      "story_id": "US-0015",
+      "fn_name": "getEntityStatus",
+      "asil": "unknown",
+      "story_points": 3,
+      "statement": "As a automotive software engineer, I want to invoke getEntityStatus() with valid and invalid inputs, so that I can confirm correct behaviour under all specified conditions.",
+      "acceptance_criteria": [
+        "AC1: getEntityStatus() returns expected result for all valid equivalence classes",
+        "AC2: getEntityStatus() handles boundary values (min, max, min\u00b11, max\u00b11) without crash",
+        "AC3: getEntityStatus() returns defined error code (not undefined behaviour) for invalid inputs"
+      ]
+    }
+  ],
+  "features_preview": {}
+};
+  renderAll();
+}
+</script>
+
+</body>
+</html>
+

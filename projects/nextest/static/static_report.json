@@ -1,0 +1,553 @@
+{
+  "meta": {
+    "source_file": "C:\\Users\\EE215338\\Downloads\\telplatform\\telplatform\\apps\\ecall\\test\\test_gnss_route.c",
+    "timestamp": "2026-10-07 14:43:47",
+    "fn_count": 12,
+    "total_loc": 323
+  },
+  "summary": {
+    "avg_complexity": 3.9,
+    "max_complexity": 18,
+    "avg_halstead_effort": 11181.0,
+    "total_flags": 9,
+    "flag_counts": {
+      "MAGIC_NUM": 8,
+      "DEEP_NEST": 1
+    },
+    "global_vars_count": 22,
+    "quality_score": 11
+  },
+  "global_vars": [
+    "static volatile bool g_running = true;",
+    "double lat = msd->current_location.latitude_mdeg / 1000000.0;",
+    "double lon = msd->current_location.longitude_mdeg / 1000000.0;",
+    "uint32_t current_time = 0;",
+    "uint32_t end_time = 1800000;",
+    "uint32_t step_ms = 1000;  /* Update every second of simulated time */",
+    "gnss_test_point_t point;",
+    "gnss_test_point_t point;",
+    "ecall_msd_t msd;",
+    "psap_call_record_t record;",
+    "gnss_test_point_t point;",
+    "ecall_msd_t msd;",
+    "int choice;",
+    "int time_sec;",
+    "int sev;",
+    "int time_sec;",
+    "gnss_test_point_t point;",
+    "psap_stats_t stats;",
+    "psap_config_t psap_config;",
+    "psap_callbacks_t callbacks = {"
+  ],
+  "functions": [
+    {
+      "name": "signal_handler",
+      "loc": 5,
+      "comment_pct": 0.0,
+      "complexity": 1,
+      "halstead": {
+        "volume": 24.0,
+        "difficulty": 0.5,
+        "effort": 12.0,
+        "n1": 1,
+        "n2": 7,
+        "N1": 1,
+        "N2": 7
+      },
+      "max_nesting": 0,
+      "fan_out": 1,
+      "fan_in": 0,
+      "calls": [
+        "printf"
+      ],
+      "magic_numbers": [],
+      "missing_null": [],
+      "flags": [],
+      "technique": [
+        "Equivalence Partitioning"
+      ],
+      "test_type": "Black-Box (spec-driven)"
+    },
+    {
+      "name": "on_incoming_call",
+      "loc": 9,
+      "comment_pct": 0.0,
+      "complexity": 1,
+      "halstead": {
+        "volume": 614.9,
+        "difficulty": 11.1,
+        "effort": 6815.4,
+        "n1": 3,
+        "n2": 18,
+        "N1": 7,
+        "N2": 133
+      },
+      "max_nesting": 0,
+      "fan_out": 3,
+      "fan_in": 0,
+      "calls": [
+        "PSAP_INFO",
+        "psap_ecall_type_to_string",
+        "psap_priority_to_string"
+      ],
+      "magic_numbers": [],
+      "missing_null": [],
+      "flags": [],
+      "technique": [
+        "Equivalence Partitioning"
+      ],
+      "test_type": "Black-Box (spec-driven)"
+    },
+    {
+      "name": "on_msd_received",
+      "loc": 22,
+      "comment_pct": 0.0,
+      "complexity": 7,
+      "halstead": {
+        "volume": 934.2,
+        "difficulty": 6.9,
+        "effort": 6484.8,
+        "n1": 7,
+        "n2": 60,
+        "N1": 35,
+        "N2": 119
+      },
+      "max_nesting": 1,
+      "fan_out": 5,
+      "fan_in": 0,
+      "calls": [
+        "AUTOMATIC",
+        "MANUAL",
+        "PSAP_INFO",
+        "PSAP_WARN",
+        "psap_generate_maps_url"
+      ],
+      "magic_numbers": [
+        "1000000",
+        "1000000"
+      ],
+      "missing_null": [],
+      "flags": [
+        {
+          "code": "MAGIC_NUM",
+          "severity": "LOW",
+          "msg": "Magic numbers: ['1000000', '1000000']"
+        }
+      ],
+      "technique": [
+        "Decision Table",
+        "Boundary Value Analysis",
+        "State Transition"
+      ],
+      "test_type": "White-Box (structure-driven)"
+    },
+    {
+      "name": "on_call_ended",
+      "loc": 4,
+      "comment_pct": 0.0,
+      "complexity": 1,
+      "halstead": {
+        "volume": 62.9,
+        "difficulty": 1.2,
+        "effort": 74.3,
+        "n1": 2,
+        "n2": 11,
+        "N1": 4,
+        "N2": 13
+      },
+      "max_nesting": 0,
+      "fan_out": 2,
+      "fan_in": 0,
+      "calls": [
+        "PSAP_INFO",
+        "ended"
+      ],
+      "magic_numbers": [],
+      "missing_null": [],
+      "flags": [],
+      "technique": [
+        "Equivalence Partitioning"
+      ],
+      "test_type": "Black-Box (spec-driven)"
+    },
+    {
+      "name": "print_position",
+      "loc": 13,
+      "comment_pct": 0.0,
+      "complexity": 1,
+      "halstead": {
+        "volume": 369.3,
+        "difficulty": 2.8,
+        "effort": 1048.4,
+        "n1": 4,
+        "n2": 31,
+        "N1": 28,
+        "N2": 44
+      },
+      "max_nesting": 0,
+      "fan_out": 2,
+      "fan_in": 1,
+      "calls": [
+        "fflush",
+        "printf"
+      ],
+      "magic_numbers": [
+        "60000",
+        "1000",
+        "60",
+        "100",
+        "10"
+      ],
+      "missing_null": [],
+      "flags": [
+        {
+          "code": "MAGIC_NUM",
+          "severity": "LOW",
+          "msg": "Magic numbers: ['60000', '1000', '60', '100', '10']"
+        }
+      ],
+      "technique": [
+        "Equivalence Partitioning"
+      ],
+      "test_type": "Black-Box (spec-driven)"
+    },
+    {
+      "name": "print_route_map",
+      "loc": 26,
+      "comment_pct": 0.0,
+      "complexity": 1,
+      "halstead": {
+        "volume": 1710.2,
+        "difficulty": 8.0,
+        "effort": 13755.9,
+        "n1": 1,
+        "n2": 23,
+        "N1": 3,
+        "N2": 370
+      },
+      "max_nesting": 0,
+      "fan_out": 1,
+      "fan_in": 3,
+      "calls": [
+        "printf"
+      ],
+      "magic_numbers": [],
+      "missing_null": [],
+      "flags": [],
+      "technique": [
+        "Equivalence Partitioning"
+      ],
+      "test_type": "Black-Box (spec-driven)"
+    },
+    {
+      "name": "test_route_playback",
+      "loc": 18,
+      "comment_pct": 0.0,
+      "complexity": 3,
+      "halstead": {
+        "volume": 371.2,
+        "difficulty": 7.9,
+        "effort": 2948.1,
+        "n1": 10,
+        "n2": 34,
+        "N1": 14,
+        "N2": 54
+      },
+      "max_nesting": 2,
+      "fan_out": 7,
+      "fan_in": 1,
+      "calls": [
+        "Playback",
+        "gnss_get_interpolated_position",
+        "gnss_print_route_summary",
+        "print_position",
+        "print_route_map",
+        "printf",
+        "usleep"
+      ],
+      "magic_numbers": [
+        "1800000",
+        "1000",
+        "1000"
+      ],
+      "missing_null": [],
+      "flags": [
+        {
+          "code": "MAGIC_NUM",
+          "severity": "LOW",
+          "msg": "Magic numbers: ['1800000', '1000', '1000']"
+        }
+      ],
+      "technique": [
+        "Decision Table"
+      ],
+      "test_type": "Black-Box (spec-driven)"
+    },
+    {
+      "name": "test_crash_at_point",
+      "loc": 40,
+      "comment_pct": 0.0,
+      "complexity": 4,
+      "halstead": {
+        "volume": 1308.8,
+        "difficulty": 10.8,
+        "effort": 14099.8,
+        "n1": 12,
+        "n2": 88,
+        "N1": 39,
+        "N2": 158
+      },
+      "max_nesting": 2,
+      "fan_out": 14,
+      "fan_in": 2,
+      "calls": [
+        "ecall_deinit",
+        "ecall_get_msd",
+        "ecall_init",
+        "ecall_msd_set_location",
+        "ecall_set_msd",
+        "ecall_set_vehicle_info",
+        "gnss_get_interpolated_position",
+        "printf",
+        "psap_end_call",
+        "psap_get_call_record",
+        "psap_inject_call",
+        "psap_print_call_record",
+        "psap_send_msd_response",
+        "sleep"
+      ],
+      "magic_numbers": [
+        "60000",
+        "1000",
+        "60",
+        "50",
+        "4989112"
+      ],
+      "missing_null": [],
+      "flags": [
+        {
+          "code": "MAGIC_NUM",
+          "severity": "LOW",
+          "msg": "Magic numbers: ['60000', '1000', '60', '50', '4989112']"
+        }
+      ],
+      "technique": [
+        "Decision Table",
+        "Boundary Value Analysis"
+      ],
+      "test_type": "Black-Box (spec-driven)"
+    },
+    {
+      "name": "run_crash_scenarios",
+      "loc": 38,
+      "comment_pct": 0.0,
+      "complexity": 2,
+      "halstead": {
+        "volume": 1932.8,
+        "difficulty": 9.7,
+        "effort": 18759.7,
+        "n1": 6,
+        "n2": 85,
+        "N1": 22,
+        "N2": 275
+      },
+      "max_nesting": 1,
+      "fan_out": 15,
+      "fan_in": 2,
+      "calls": [
+        "ecall_deinit",
+        "ecall_get_msd",
+        "ecall_init",
+        "ecall_msd_set_location",
+        "ecall_set_msd",
+        "ecall_set_vehicle_info",
+        "gnss_get_interpolated_position",
+        "printf",
+        "psap_end_call",
+        "psap_inject_call",
+        "psap_play_prompt",
+        "psap_send_msd_response",
+        "sleep",
+        "test_crash_at_point",
+        "triggered"
+      ],
+      "magic_numbers": [
+        "220000",
+        "880000",
+        "440000",
+        "1260000",
+        "4989112"
+      ],
+      "missing_null": [],
+      "flags": [
+        {
+          "code": "MAGIC_NUM",
+          "severity": "LOW",
+          "msg": "Magic numbers: ['220000', '880000', '440000', '1260000', '4989112']"
+        }
+      ],
+      "technique": [
+        "Decision Table"
+      ],
+      "test_type": "Black-Box (spec-driven)"
+    },
+    {
+      "name": "print_menu",
+      "loc": 18,
+      "comment_pct": 0.0,
+      "complexity": 1,
+      "halstead": {
+        "volume": 1692.4,
+        "difficulty": 3.6,
+        "effort": 6041.6,
+        "n1": 1,
+        "n2": 43,
+        "N1": 3,
+        "N2": 307
+      },
+      "max_nesting": 0,
+      "fan_out": 2,
+      "fan_in": 1,
+      "calls": [
+        "printf",
+        "route"
+      ],
+      "magic_numbers": [
+        "30",
+        "30"
+      ],
+      "missing_null": [],
+      "flags": [
+        {
+          "code": "MAGIC_NUM",
+          "severity": "LOW",
+          "msg": "Magic numbers: ['30', '30']"
+        }
+      ],
+      "technique": [
+        "Equivalence Partitioning"
+      ],
+      "test_type": "Black-Box (spec-driven)"
+    },
+    {
+      "name": "interactive_mode",
+      "loc": 72,
+      "comment_pct": 0.0,
+      "complexity": 18,
+      "halstead": {
+        "volume": 1565.7,
+        "difficulty": 13.2,
+        "effort": 20624.1,
+        "n1": 11,
+        "n2": 81,
+        "N1": 46,
+        "N2": 194
+      },
+      "max_nesting": 5,
+      "fan_out": 14,
+      "fan_in": 1,
+      "calls": [
+        "getchar",
+        "gnss_get_interpolated_position",
+        "gnss_print_route_summary",
+        "print_menu",
+        "print_route_map",
+        "printf",
+        "psap_get_stats",
+        "psap_print_stats",
+        "run_crash_scenarios",
+        "scanf",
+        "seconds",
+        "severity",
+        "test_crash_at_point",
+        "test_route_playback"
+      ],
+      "magic_numbers": [
+        "60",
+        "300",
+        "1800",
+        "1800",
+        "1000",
+        "1800",
+        "1800",
+        "1000"
+      ],
+      "missing_null": [],
+      "flags": [
+        {
+          "code": "MAGIC_NUM",
+          "severity": "LOW",
+          "msg": "Magic numbers: ['60', '300', '1800', '1800', '1000']"
+        },
+        {
+          "code": "DEEP_NEST",
+          "severity": "LOW",
+          "msg": "Nesting depth 5 exceeds recommended 4"
+        }
+      ],
+      "technique": [
+        "Decision Table",
+        "Boundary Value Analysis",
+        "State Transition",
+        "MC/DC Coverage"
+      ],
+      "test_type": "White-Box (structure-driven)"
+    },
+    {
+      "name": "main",
+      "loc": 58,
+      "comment_pct": 0.0,
+      "complexity": 7,
+      "halstead": {
+        "volume": 2497.7,
+        "difficulty": 17.4,
+        "effort": 43512.6,
+        "n1": 10,
+        "n2": 95,
+        "N1": 41,
+        "N2": 331
+      },
+      "max_nesting": 2,
+      "fan_out": 14,
+      "fan_in": 0,
+      "calls": [
+        "gnss_print_route_summary",
+        "interactive_mode",
+        "print_route_map",
+        "printf",
+        "psap_config_init_default",
+        "psap_sim_deinit",
+        "psap_sim_init",
+        "psap_sim_register_callbacks",
+        "psap_sim_start",
+        "psap_sim_stop",
+        "run_crash_scenarios",
+        "signal",
+        "strcmp",
+        "tel_log_init"
+      ],
+      "magic_numbers": [
+        "30"
+      ],
+      "missing_null": [],
+      "flags": [
+        {
+          "code": "MAGIC_NUM",
+          "severity": "LOW",
+          "msg": "Magic numbers: ['30']"
+        }
+      ],
+      "technique": [
+        "Decision Table",
+        "Boundary Value Analysis",
+        "State Transition"
+      ],
+      "test_type": "White-Box (structure-driven)"
+    }
+  ],
+  "flag_severity": {
+    "HIGH": 0,
+    "MEDIUM": 0,
+    "LOW": 9
+  }
+}

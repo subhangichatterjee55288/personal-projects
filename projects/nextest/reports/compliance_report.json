@@ -1,0 +1,28 @@
+{
+  "iso26262": {
+    "framework": "ISO26262",
+    "score": 100.0,
+    "passed": 12,
+    "max_score": 12,
+    "findings": [
+      {
+        "id": "ISO26262-UT",
+        "title": "Unit Testing",
+        "passed": true,
+        "weight": 5
+      },
+      {
+        "id": "ISO26262-RISK",
+        "title": "Risk Analysis",
+        "passed": true,
+        "weight": 3
+      },
+      {
+        "id": "ISO26262-CHECKLIST",
+        "title": "Safety Checklist",
+        "passed": true,
+        "weight": 4
+      }
+    ]
+  }
+}

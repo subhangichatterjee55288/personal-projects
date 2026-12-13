@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "report_type": "Test Progress Report (ISO/IEC/IEEE 29119-3)",
+    "date": "2026-08-05",
+    "generated": "2026-08-05T01:31:03",
+    "version": "NexTest v4"
+  },
+  "gate_summary": {
+    "overall": "FAIL",
+    "gates": {
+      "test_progress": true,
+      "product_quality": true,
+      "defects": true,
+      "risks": false,
+      "coverage": false
+    }
+  },
+  "project_progress": {
+    "total_sprints": 6,
+    "done": 3,
+    "in_progress": 1,
+    "planned": 1,
+    "backlog": 1,
+    "overall_pct": 65.0,
+    "schedule_status": "ON_TRACK",
+    "sprints": [
+      {
+        "name": "Sprint 0",
+        "desc": "Infra: DB + FAISS + Seeder setup",
+        "pct": 100,
+        "status": "Done"
+      },
+      {
+        "name": "Sprint 1",
+        "desc": "ASIL-C/D functions + BVA coverage",
+        "pct": 100,
+        "status": "Done"
+      },
+      {
+        "name": "Sprint 2",
+        "desc": "ASIL-B engine/auth + decision tables",
+        "pct": 100,
+        "status": "Done"
+      },
+      {
+        "name": "Sprint 3",
+        "desc": "Pattern classify unknowns + regression",
+        "pct": 70,
+        "status": "In Progress"
+      },
+      {
+        "name": "Sprint 4",
+        "desc": "Integration + E2E + ATDD scenarios",
+        "pct": 20,
+        "status": "Planned"
+      },
+      {
+        "name": "Sprint 5",
+        "desc": "Regulatory sign-off + company-wide release",
+        "pct": 0,
+        "status": "Backlog"
+      }
+    ]
+  },
+  "test_progress": {
+    "functions_processed": 7,
+    "cache_exact": 7,
+    "cache_pattern": 0,
+    "llm_generated": 0,
+    "failed": 0,
+    "hit_rate_pct": 100.0,
+    "tests_generated": 10,
+    "nominal_tests": 2,
+    "boundary_tests": 3,
+    "fault_tests": 5,
+    "planned_target": 150,
+    "completion_pct": 6.7,
+    "regression_open": 0,
+    "status": "PASS"
+  },
+  "product_quality": {
+    "total_functions": 7,
+    "avg_complexity": 2.5,
+    "max_complexity": 28,
+    "complexity_dist": {
+      "1-3": 6,
+      "4-7": 1,
+      "8-14": 0,
+      "15+": 0
+    },
+    "asil_distribution": {
+      "unknown": 4,
+      "D": 1,
+      "B": 2
+    },
+    "high_autosar_flags": 0,
+    "quality_score": 100,
+    "asil_unknown_count": 4,
+    "quality_status": "GOOD"
+  },
+  "defect_metrics": {
+    "available": true,
+    "total": 0,
+    "open": 0,
+    "closed": 0,
+    "by_severity": {},
+    "by_priority": {},
+    "by_status": {},
+    "defect_removal_efficiency": 0.0,
+    "mean_time_to_resolve_days": null,
+    "defect_density": 0.0,
+    "critical_open": 0
+  },
+  "risk_metrics": {
+    "available": true,
+    "total": 10,
+    "by_level": {
+      "LOW": 0,
+      "MEDIUM": 5,
+      "HIGH": 3,
+      "CRITICAL": 2
+    },
+    "by_category": {
+      "project": 5,
+      "product": 5
+    },
+    "open_high_critical": 5,
+    "critical": 2,
+    "status": "FAIL"
+  },
+  "coverage_metrics": {
+    "available": false,
+    "estimated_branch_pct": 18.5,
+    "source": "runner_estimate"
+  },
+  "cost_metrics": {
+    "time_saved_sec": 350,
+    "time_saved_min": 5.8,
+    "manual_cost_usd": 267.0,
+    "nextest_cost_usd": 5.0,
+    "estimated_savings": 262.0,
+    "roi_pct": 5614.0,
+    "pert_estimate_hrs": 13.8,
+    "ratio_min_per_fn": 0.83,
+    "delphi_consensus": 13
+  }
+}

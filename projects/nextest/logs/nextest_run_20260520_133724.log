@@ -1,0 +1,30 @@
+13:37:24 [INFO] ============================================================
+13:37:24 [INFO] NexTest Auto Test Generator v5.0 — DoIP/AUTOSAR C++
+13:37:24 [INFO] ============================================================
+13:37:24 [INFO] Source      : ..\src\doip_socket.cpp
+13:37:24 [INFO] ASIL        : auto-detect
+13:37:24 [INFO] Sprint days : 10
+13:37:24 [INFO] Nextest dir : C:\Users\te000694\Downloads\DoIP\DoIP\nextest
+13:37:24 [INFO] Parsing: C:\Users\te000694\Downloads\DoIP\DoIP\src\doip_socket.cpp
+13:37:24 [INFO]   -> 0 functions extracted
+13:37:24 [WARNING]   [SKIP] nextest_generator: No module named 'nextest_generator'
+13:37:54 [INFO] Generating GoogleTest stubs...
+13:37:54 [WARNING]   [SKIP] generate_all() not found in generator
+13:37:54 [INFO] ────────────────────────────────────────────────────────────
+13:37:54 [INFO] Phase 2 modules:
+13:37:54 [INFO]   [stories]     User stories & Gherkin .feature files...
+13:37:54 [INFO]                -> 0 stories, 0 pts
+13:37:54 [INFO] ────────────────────────────────────────────────────────────
+13:37:54 [INFO] Summary JSON -> C:\Users\te000694\Downloads\DoIP\DoIP\nextest\logs\nextest_summary.json
+13:37:54 [INFO] 
+13:37:54 [INFO] ==============================================================
+13:37:54 [INFO]   NexTest v5.0  |  Done in 29.7s  |  0 functions
+13:37:54 [INFO] ==============================================================
+13:37:54 [INFO]   Technique test cases : -
+13:37:54 [INFO]   Branch coverage      : -%
+13:37:54 [INFO]   Risks (total/crit)   : - / -
+13:37:54 [INFO]   Story points         : -
+13:37:54 [INFO]   Checklist items      : -
+13:37:54 [INFO]   User stories         : 0
+13:37:54 [INFO]   Reports folder       : C:\Users\te000694\Downloads\DoIP\DoIP\nextest\reports
+13:37:54 [INFO] ==============================================================

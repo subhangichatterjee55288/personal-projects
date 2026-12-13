@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "timestamp": "2026-11-02T10:24:40.700272Z",
+    "version": "NexTest v5.0",
+    "functions": 12
+  },
+  "counts": {
+    "technique_analyses": 12,
+    "risks": 10,
+    "critical_risks": 2,
+    "defects": 0,
+    "checklist_items": 149,
+    "stories": 12,
+    "compliance_score": 87
+  }
+}

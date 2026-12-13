@@ -1,0 +1,3128 @@
+{
+  "summary": {
+    "functions_analysed": 12,
+    "statement_pct": 94.1,
+    "branch_pct": 77.3,
+    "mcdc_pct": 50.2,
+    "total_ep_classes": 24,
+    "total_bva_points": 36,
+    "total_stt_tests": 61,
+    "total_statements": 65,
+    "total_branches": 0,
+    "mcdc_required_fns": [],
+    "coverage_note": "Static estimate \u2014 gcov integration needed for live %"
+  },
+  "functions": [
+    {
+      "fn_name": "printf",
+      "asil": "A",
+      "param_type": "generic",
+      "ep": [
+        {
+          "id": "EP_VALID",
+          "desc": "Valid nominal",
+          "value": "valid_obj",
+          "valid": true
+        },
+        {
+          "id": "EP_INV",
+          "desc": "Invalid/null",
+          "value": "nullptr",
+          "valid": false
+        }
+      ],
+      "bva": [
+        {
+          "label": "min",
+          "value": "min_val",
+          "boundary": "lower"
+        },
+        {
+          "label": "nominal",
+          "value": "nom_val",
+          "boundary": "nominal"
+        },
+        {
+          "label": "max",
+          "value": "max_val",
+          "boundary": "upper"
+        }
+      ],
+      "decision_table": {
+        "conditions": [
+          "C1: input_valid",
+          "C2: socket_connected"
+        ],
+        "actions": [
+          "Return success"
+        ],
+        "rules": [
+          {
+            "C1": "F",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "F",
+            "C2": "T",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "T",
+            "expected": "success"
+          }
+        ],
+        "fn_name": "printf",
+        "complexity": 1,
+        "asil": "A",
+        "note": "4 rules covering 2 conditions"
+      },
+      "state_transition": {
+        "fn_name": "printf",
+        "model_type": "Generic",
+        "states": [
+          "IDLE",
+          "PROCESSING",
+          "DONE",
+          "ERROR"
+        ],
+        "transitions": [
+          {
+            "from": "IDLE",
+            "event": "start()",
+            "to": "PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "success",
+            "to": "DONE",
+            "action": "store result"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "failure",
+            "to": "ERROR",
+            "action": "log error"
+          },
+          {
+            "from": "ERROR",
+            "event": "retry()",
+            "to": "PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "from": "DONE",
+            "event": "reset()",
+            "to": "IDLE",
+            "action": "clear state"
+          }
+        ],
+        "test_cases": [
+          {
+            "id": "ST_GEN_01",
+            "precond": "State == IDLE",
+            "event": "start()",
+            "postcond": "State == PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "id": "ST_GEN_02",
+            "precond": "State == PROCESSING",
+            "event": "success",
+            "postcond": "State == DONE",
+            "action": "store result"
+          },
+          {
+            "id": "ST_GEN_03",
+            "precond": "State == PROCESSING",
+            "event": "failure",
+            "postcond": "State == ERROR",
+            "action": "log error"
+          },
+          {
+            "id": "ST_GEN_04",
+            "precond": "State == ERROR",
+            "event": "retry()",
+            "postcond": "State == PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "id": "ST_GEN_05",
+            "precond": "State == DONE",
+            "event": "reset()",
+            "postcond": "State == IDLE",
+            "action": "clear state"
+          }
+        ],
+        "note": "5 transition tests covering 4 states"
+      },
+      "cfg": {
+        "fn_name": "printf",
+        "nodes": [
+          {
+            "id": 0,
+            "label": "ENTRY: printf",
+            "edges": [
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "label": "STMT: { \\",
+            "edges": [
+              2
+            ]
+          },
+          {
+            "id": 2,
+            "label": "STMT: printf(\"FAIL\\n\"); \\",
+            "edges": [
+              3
+            ]
+          },
+          {
+            "id": 3,
+            "label": "EXIT",
+            "edges": []
+          }
+        ],
+        "node_count": 4,
+        "edge_count": 3,
+        "branch_count": 0,
+        "statement_count": 2,
+        "cyclomatic": 1,
+        "mcdc_required": false
+      },
+      "statement_coverage": {
+        "total_statements": 2,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "statements": [
+          {
+            "line": 1,
+            "code": "{ \\",
+            "covered": false
+          },
+          {
+            "line": 2,
+            "code": "printf(\"FAIL\\n\"); \\",
+            "covered": false
+          }
+        ],
+        "note": "Static estimate \u2014 connect gcov for live coverage"
+      },
+      "branch_coverage": {
+        "branch_pairs": [],
+        "total_branches": 0,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "mcdc_required": false,
+        "note": "Connect gcov/llvm-cov for live branch coverage"
+      },
+      "mcdc": null,
+      "ep_classes": 2,
+      "bva_points": 3,
+      "branch_pairs": 0,
+      "stt_tests": 5
+    },
+    {
+      "fn_name": "test_platform_init",
+      "asil": "unknown",
+      "param_type": "generic",
+      "ep": [
+        {
+          "id": "EP_VALID",
+          "desc": "Valid nominal",
+          "value": "valid_obj",
+          "valid": true
+        },
+        {
+          "id": "EP_INV",
+          "desc": "Invalid/null",
+          "value": "nullptr",
+          "valid": false
+        }
+      ],
+      "bva": [
+        {
+          "label": "min",
+          "value": "min_val",
+          "boundary": "lower"
+        },
+        {
+          "label": "nominal",
+          "value": "nom_val",
+          "boundary": "nominal"
+        },
+        {
+          "label": "max",
+          "value": "max_val",
+          "boundary": "upper"
+        }
+      ],
+      "decision_table": {
+        "conditions": [
+          "C1: input_valid",
+          "C2: socket_connected"
+        ],
+        "actions": [
+          "Return success"
+        ],
+        "rules": [
+          {
+            "C1": "F",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "F",
+            "C2": "T",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "T",
+            "expected": "success"
+          }
+        ],
+        "fn_name": "test_platform_init",
+        "complexity": 1,
+        "asil": "unknown",
+        "note": "4 rules covering 2 conditions"
+      },
+      "state_transition": {
+        "fn_name": "test_platform_init",
+        "model_type": "Generic",
+        "states": [
+          "IDLE",
+          "PROCESSING",
+          "DONE",
+          "ERROR"
+        ],
+        "transitions": [
+          {
+            "from": "IDLE",
+            "event": "start()",
+            "to": "PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "success",
+            "to": "DONE",
+            "action": "store result"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "failure",
+            "to": "ERROR",
+            "action": "log error"
+          },
+          {
+            "from": "ERROR",
+            "event": "retry()",
+            "to": "PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "from": "DONE",
+            "event": "reset()",
+            "to": "IDLE",
+            "action": "clear state"
+          }
+        ],
+        "test_cases": [
+          {
+            "id": "ST_GEN_01",
+            "precond": "State == IDLE",
+            "event": "start()",
+            "postcond": "State == PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "id": "ST_GEN_02",
+            "precond": "State == PROCESSING",
+            "event": "success",
+            "postcond": "State == DONE",
+            "action": "store result"
+          },
+          {
+            "id": "ST_GEN_03",
+            "precond": "State == PROCESSING",
+            "event": "failure",
+            "postcond": "State == ERROR",
+            "action": "log error"
+          },
+          {
+            "id": "ST_GEN_04",
+            "precond": "State == ERROR",
+            "event": "retry()",
+            "postcond": "State == PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "id": "ST_GEN_05",
+            "precond": "State == DONE",
+            "event": "reset()",
+            "postcond": "State == IDLE",
+            "action": "clear state"
+          }
+        ],
+        "note": "5 transition tests covering 4 states"
+      },
+      "cfg": {
+        "fn_name": "test_platform_init",
+        "nodes": [
+          {
+            "id": 0,
+            "label": "ENTRY: test_platform_init",
+            "edges": [
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "label": "STMT: int result = telplatform_init(NULL);",
+            "edges": [
+              2
+            ]
+          },
+          {
+            "id": 2,
+            "label": "STMT: ASSERT_EQ(result, TELPLATFORM_OK);",
+            "edges": [
+              3
+            ]
+          },
+          {
+            "id": 3,
+            "label": "RETURN: return TEST_PASS;",
+            "edges": []
+          },
+          {
+            "id": 4,
+            "label": "EXIT",
+            "edges": []
+          }
+        ],
+        "node_count": 5,
+        "edge_count": 3,
+        "branch_count": 0,
+        "statement_count": 3,
+        "cyclomatic": 0,
+        "mcdc_required": false
+      },
+      "statement_coverage": {
+        "total_statements": 3,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "statements": [
+          {
+            "line": 2,
+            "code": "int result = telplatform_init(NULL);",
+            "covered": false
+          },
+          {
+            "line": 3,
+            "code": "ASSERT_EQ(result, TELPLATFORM_OK);",
+            "covered": false
+          },
+          {
+            "line": 4,
+            "code": "return TEST_PASS;",
+            "covered": false
+          }
+        ],
+        "note": "Static estimate \u2014 connect gcov for live coverage"
+      },
+      "branch_coverage": {
+        "branch_pairs": [],
+        "total_branches": 0,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "mcdc_required": false,
+        "note": "Connect gcov/llvm-cov for live branch coverage"
+      },
+      "mcdc": null,
+      "ep_classes": 2,
+      "bva_points": 3,
+      "branch_pairs": 0,
+      "stt_tests": 5
+    },
+    {
+      "fn_name": "test_modem_init",
+      "asil": "unknown",
+      "param_type": "generic",
+      "ep": [
+        {
+          "id": "EP_VALID",
+          "desc": "Valid nominal",
+          "value": "valid_obj",
+          "valid": true
+        },
+        {
+          "id": "EP_INV",
+          "desc": "Invalid/null",
+          "value": "nullptr",
+          "valid": false
+        }
+      ],
+      "bva": [
+        {
+          "label": "min",
+          "value": "min_val",
+          "boundary": "lower"
+        },
+        {
+          "label": "nominal",
+          "value": "nom_val",
+          "boundary": "nominal"
+        },
+        {
+          "label": "max",
+          "value": "max_val",
+          "boundary": "upper"
+        }
+      ],
+      "decision_table": {
+        "conditions": [
+          "C1: input_valid",
+          "C2: socket_connected"
+        ],
+        "actions": [
+          "Return success"
+        ],
+        "rules": [
+          {
+            "C1": "F",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "F",
+            "C2": "T",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "T",
+            "expected": "success"
+          }
+        ],
+        "fn_name": "test_modem_init",
+        "complexity": 1,
+        "asil": "unknown",
+        "note": "4 rules covering 2 conditions"
+      },
+      "state_transition": {
+        "fn_name": "test_modem_init",
+        "model_type": "Generic",
+        "states": [
+          "IDLE",
+          "PROCESSING",
+          "DONE",
+          "ERROR"
+        ],
+        "transitions": [
+          {
+            "from": "IDLE",
+            "event": "start()",
+            "to": "PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "success",
+            "to": "DONE",
+            "action": "store result"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "failure",
+            "to": "ERROR",
+            "action": "log error"
+          },
+          {
+            "from": "ERROR",
+            "event": "retry()",
+            "to": "PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "from": "DONE",
+            "event": "reset()",
+            "to": "IDLE",
+            "action": "clear state"
+          }
+        ],
+        "test_cases": [
+          {
+            "id": "ST_GEN_01",
+            "precond": "State == IDLE",
+            "event": "start()",
+            "postcond": "State == PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "id": "ST_GEN_02",
+            "precond": "State == PROCESSING",
+            "event": "success",
+            "postcond": "State == DONE",
+            "action": "store result"
+          },
+          {
+            "id": "ST_GEN_03",
+            "precond": "State == PROCESSING",
+            "event": "failure",
+            "postcond": "State == ERROR",
+            "action": "log error"
+          },
+          {
+            "id": "ST_GEN_04",
+            "precond": "State == ERROR",
+            "event": "retry()",
+            "postcond": "State == PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "id": "ST_GEN_05",
+            "precond": "State == DONE",
+            "event": "reset()",
+            "postcond": "State == IDLE",
+            "action": "clear state"
+          }
+        ],
+        "note": "5 transition tests covering 4 states"
+      },
+      "cfg": {
+        "fn_name": "test_modem_init",
+        "nodes": [
+          {
+            "id": 0,
+            "label": "ENTRY: test_modem_init",
+            "edges": [
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "label": "STMT: int result = telplatform_modem_init();",
+            "edges": [
+              2
+            ]
+          },
+          {
+            "id": 2,
+            "label": "STMT: ASSERT_EQ(result, TELPLATFORM_OK);",
+            "edges": [
+              3
+            ]
+          },
+          {
+            "id": 3,
+            "label": "RETURN: return TEST_PASS;",
+            "edges": []
+          },
+          {
+            "id": 4,
+            "label": "EXIT",
+            "edges": []
+          }
+        ],
+        "node_count": 5,
+        "edge_count": 3,
+        "branch_count": 0,
+        "statement_count": 3,
+        "cyclomatic": 0,
+        "mcdc_required": false
+      },
+      "statement_coverage": {
+        "total_statements": 3,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "statements": [
+          {
+            "line": 2,
+            "code": "int result = telplatform_modem_init();",
+            "covered": false
+          },
+          {
+            "line": 3,
+            "code": "ASSERT_EQ(result, TELPLATFORM_OK);",
+            "covered": false
+          },
+          {
+            "line": 4,
+            "code": "return TEST_PASS;",
+            "covered": false
+          }
+        ],
+        "note": "Static estimate \u2014 connect gcov for live coverage"
+      },
+      "branch_coverage": {
+        "branch_pairs": [],
+        "total_branches": 0,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "mcdc_required": false,
+        "note": "Connect gcov/llvm-cov for live branch coverage"
+      },
+      "mcdc": null,
+      "ep_classes": 2,
+      "bva_points": 3,
+      "branch_pairs": 0,
+      "stt_tests": 5
+    },
+    {
+      "fn_name": "test_modem_get_info",
+      "asil": "unknown",
+      "param_type": "generic",
+      "ep": [
+        {
+          "id": "EP_VALID",
+          "desc": "Valid nominal",
+          "value": "valid_obj",
+          "valid": true
+        },
+        {
+          "id": "EP_INV",
+          "desc": "Invalid/null",
+          "value": "nullptr",
+          "valid": false
+        }
+      ],
+      "bva": [
+        {
+          "label": "min",
+          "value": "min_val",
+          "boundary": "lower"
+        },
+        {
+          "label": "nominal",
+          "value": "nom_val",
+          "boundary": "nominal"
+        },
+        {
+          "label": "max",
+          "value": "max_val",
+          "boundary": "upper"
+        }
+      ],
+      "decision_table": {
+        "conditions": [
+          "C1: input_valid",
+          "C2: socket_connected"
+        ],
+        "actions": [
+          "Return success"
+        ],
+        "rules": [
+          {
+            "C1": "F",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "F",
+            "C2": "T",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "T",
+            "expected": "success"
+          }
+        ],
+        "fn_name": "test_modem_get_info",
+        "complexity": 1,
+        "asil": "unknown",
+        "note": "4 rules covering 2 conditions"
+      },
+      "state_transition": {
+        "fn_name": "test_modem_get_info",
+        "model_type": "Generic",
+        "states": [
+          "IDLE",
+          "PROCESSING",
+          "DONE",
+          "ERROR"
+        ],
+        "transitions": [
+          {
+            "from": "IDLE",
+            "event": "start()",
+            "to": "PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "success",
+            "to": "DONE",
+            "action": "store result"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "failure",
+            "to": "ERROR",
+            "action": "log error"
+          },
+          {
+            "from": "ERROR",
+            "event": "retry()",
+            "to": "PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "from": "DONE",
+            "event": "reset()",
+            "to": "IDLE",
+            "action": "clear state"
+          }
+        ],
+        "test_cases": [
+          {
+            "id": "ST_GEN_01",
+            "precond": "State == IDLE",
+            "event": "start()",
+            "postcond": "State == PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "id": "ST_GEN_02",
+            "precond": "State == PROCESSING",
+            "event": "success",
+            "postcond": "State == DONE",
+            "action": "store result"
+          },
+          {
+            "id": "ST_GEN_03",
+            "precond": "State == PROCESSING",
+            "event": "failure",
+            "postcond": "State == ERROR",
+            "action": "log error"
+          },
+          {
+            "id": "ST_GEN_04",
+            "precond": "State == ERROR",
+            "event": "retry()",
+            "postcond": "State == PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "id": "ST_GEN_05",
+            "precond": "State == DONE",
+            "event": "reset()",
+            "postcond": "State == IDLE",
+            "action": "clear state"
+          }
+        ],
+        "note": "5 transition tests covering 4 states"
+      },
+      "cfg": {
+        "fn_name": "test_modem_get_info",
+        "nodes": [
+          {
+            "id": 0,
+            "label": "ENTRY: test_modem_get_info",
+            "edges": [
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "label": "STMT: telplatform_modem_info_t info;",
+            "edges": [
+              2
+            ]
+          },
+          {
+            "id": 2,
+            "label": "STMT: int result = telplatform_modem_get_info(&info);",
+            "edges": [
+              3
+            ]
+          },
+          {
+            "id": 3,
+            "label": "STMT: ASSERT_EQ(result, TELPLATFORM_OK);",
+            "edges": [
+              4
+            ]
+          },
+          {
+            "id": 4,
+            "label": "STMT: ASSERT_TRUE(strlen(info.imei) > 0);",
+            "edges": [
+              5
+            ]
+          },
+          {
+            "id": 5,
+            "label": "RETURN: return TEST_PASS;",
+            "edges": []
+          },
+          {
+            "id": 6,
+            "label": "EXIT",
+            "edges": []
+          }
+        ],
+        "node_count": 7,
+        "edge_count": 5,
+        "branch_count": 0,
+        "statement_count": 5,
+        "cyclomatic": 0,
+        "mcdc_required": false
+      },
+      "statement_coverage": {
+        "total_statements": 5,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "statements": [
+          {
+            "line": 2,
+            "code": "telplatform_modem_info_t info;",
+            "covered": false
+          },
+          {
+            "line": 3,
+            "code": "int result = telplatform_modem_get_info(&info);",
+            "covered": false
+          },
+          {
+            "line": 4,
+            "code": "ASSERT_EQ(result, TELPLATFORM_OK);",
+            "covered": false
+          },
+          {
+            "line": 5,
+            "code": "ASSERT_TRUE(strlen(info.imei) > 0);",
+            "covered": false
+          },
+          {
+            "line": 6,
+            "code": "return TEST_PASS;",
+            "covered": false
+          }
+        ],
+        "note": "Static estimate \u2014 connect gcov for live coverage"
+      },
+      "branch_coverage": {
+        "branch_pairs": [],
+        "total_branches": 0,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "mcdc_required": false,
+        "note": "Connect gcov/llvm-cov for live branch coverage"
+      },
+      "mcdc": null,
+      "ep_classes": 2,
+      "bva_points": 3,
+      "branch_pairs": 0,
+      "stt_tests": 5
+    },
+    {
+      "fn_name": "test_modem_get_sim_info",
+      "asil": "unknown",
+      "param_type": "generic",
+      "ep": [
+        {
+          "id": "EP_VALID",
+          "desc": "Valid nominal",
+          "value": "valid_obj",
+          "valid": true
+        },
+        {
+          "id": "EP_INV",
+          "desc": "Invalid/null",
+          "value": "nullptr",
+          "valid": false
+        }
+      ],
+      "bva": [
+        {
+          "label": "min",
+          "value": "min_val",
+          "boundary": "lower"
+        },
+        {
+          "label": "nominal",
+          "value": "nom_val",
+          "boundary": "nominal"
+        },
+        {
+          "label": "max",
+          "value": "max_val",
+          "boundary": "upper"
+        }
+      ],
+      "decision_table": {
+        "conditions": [
+          "C1: input_valid",
+          "C2: socket_connected"
+        ],
+        "actions": [
+          "Return success"
+        ],
+        "rules": [
+          {
+            "C1": "F",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "F",
+            "C2": "T",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "T",
+            "expected": "success"
+          }
+        ],
+        "fn_name": "test_modem_get_sim_info",
+        "complexity": 1,
+        "asil": "unknown",
+        "note": "4 rules covering 2 conditions"
+      },
+      "state_transition": {
+        "fn_name": "test_modem_get_sim_info",
+        "model_type": "Generic",
+        "states": [
+          "IDLE",
+          "PROCESSING",
+          "DONE",
+          "ERROR"
+        ],
+        "transitions": [
+          {
+            "from": "IDLE",
+            "event": "start()",
+            "to": "PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "success",
+            "to": "DONE",
+            "action": "store result"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "failure",
+            "to": "ERROR",
+            "action": "log error"
+          },
+          {
+            "from": "ERROR",
+            "event": "retry()",
+            "to": "PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "from": "DONE",
+            "event": "reset()",
+            "to": "IDLE",
+            "action": "clear state"
+          }
+        ],
+        "test_cases": [
+          {
+            "id": "ST_GEN_01",
+            "precond": "State == IDLE",
+            "event": "start()",
+            "postcond": "State == PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "id": "ST_GEN_02",
+            "precond": "State == PROCESSING",
+            "event": "success",
+            "postcond": "State == DONE",
+            "action": "store result"
+          },
+          {
+            "id": "ST_GEN_03",
+            "precond": "State == PROCESSING",
+            "event": "failure",
+            "postcond": "State == ERROR",
+            "action": "log error"
+          },
+          {
+            "id": "ST_GEN_04",
+            "precond": "State == ERROR",
+            "event": "retry()",
+            "postcond": "State == PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "id": "ST_GEN_05",
+            "precond": "State == DONE",
+            "event": "reset()",
+            "postcond": "State == IDLE",
+            "action": "clear state"
+          }
+        ],
+        "note": "5 transition tests covering 4 states"
+      },
+      "cfg": {
+        "fn_name": "test_modem_get_sim_info",
+        "nodes": [
+          {
+            "id": 0,
+            "label": "ENTRY: test_modem_get_sim_info",
+            "edges": [
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "label": "STMT: telplatform_sim_info_t info;",
+            "edges": [
+              2
+            ]
+          },
+          {
+            "id": 2,
+            "label": "STMT: int result = telplatform_modem_get_sim_info(&info)",
+            "edges": [
+              3
+            ]
+          },
+          {
+            "id": 3,
+            "label": "STMT: ASSERT_EQ(result, TELPLATFORM_OK);",
+            "edges": [
+              4
+            ]
+          },
+          {
+            "id": 4,
+            "label": "RETURN: return TEST_PASS;",
+            "edges": []
+          },
+          {
+            "id": 5,
+            "label": "EXIT",
+            "edges": []
+          }
+        ],
+        "node_count": 6,
+        "edge_count": 4,
+        "branch_count": 0,
+        "statement_count": 4,
+        "cyclomatic": 0,
+        "mcdc_required": false
+      },
+      "statement_coverage": {
+        "total_statements": 4,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "statements": [
+          {
+            "line": 2,
+            "code": "telplatform_sim_info_t info;",
+            "covered": false
+          },
+          {
+            "line": 3,
+            "code": "int result = telplatform_modem_get_sim_info(&info);",
+            "covered": false
+          },
+          {
+            "line": 4,
+            "code": "ASSERT_EQ(result, TELPLATFORM_OK);",
+            "covered": false
+          },
+          {
+            "line": 5,
+            "code": "return TEST_PASS;",
+            "covered": false
+          }
+        ],
+        "note": "Static estimate \u2014 connect gcov for live coverage"
+      },
+      "branch_coverage": {
+        "branch_pairs": [],
+        "total_branches": 0,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "mcdc_required": false,
+        "note": "Connect gcov/llvm-cov for live branch coverage"
+      },
+      "mcdc": null,
+      "ep_classes": 2,
+      "bva_points": 3,
+      "branch_pairs": 0,
+      "stt_tests": 5
+    },
+    {
+      "fn_name": "test_modem_get_signal",
+      "asil": "unknown",
+      "param_type": "generic",
+      "ep": [
+        {
+          "id": "EP_VALID",
+          "desc": "Valid nominal",
+          "value": "valid_obj",
+          "valid": true
+        },
+        {
+          "id": "EP_INV",
+          "desc": "Invalid/null",
+          "value": "nullptr",
+          "valid": false
+        }
+      ],
+      "bva": [
+        {
+          "label": "min",
+          "value": "min_val",
+          "boundary": "lower"
+        },
+        {
+          "label": "nominal",
+          "value": "nom_val",
+          "boundary": "nominal"
+        },
+        {
+          "label": "max",
+          "value": "max_val",
+          "boundary": "upper"
+        }
+      ],
+      "decision_table": {
+        "conditions": [
+          "C1: input_valid",
+          "C2: socket_connected"
+        ],
+        "actions": [
+          "Return success"
+        ],
+        "rules": [
+          {
+            "C1": "F",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "F",
+            "C2": "T",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "T",
+            "expected": "success"
+          }
+        ],
+        "fn_name": "test_modem_get_signal",
+        "complexity": 1,
+        "asil": "unknown",
+        "note": "4 rules covering 2 conditions"
+      },
+      "state_transition": {
+        "fn_name": "test_modem_get_signal",
+        "model_type": "Generic",
+        "states": [
+          "IDLE",
+          "PROCESSING",
+          "DONE",
+          "ERROR"
+        ],
+        "transitions": [
+          {
+            "from": "IDLE",
+            "event": "start()",
+            "to": "PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "success",
+            "to": "DONE",
+            "action": "store result"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "failure",
+            "to": "ERROR",
+            "action": "log error"
+          },
+          {
+            "from": "ERROR",
+            "event": "retry()",
+            "to": "PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "from": "DONE",
+            "event": "reset()",
+            "to": "IDLE",
+            "action": "clear state"
+          }
+        ],
+        "test_cases": [
+          {
+            "id": "ST_GEN_01",
+            "precond": "State == IDLE",
+            "event": "start()",
+            "postcond": "State == PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "id": "ST_GEN_02",
+            "precond": "State == PROCESSING",
+            "event": "success",
+            "postcond": "State == DONE",
+            "action": "store result"
+          },
+          {
+            "id": "ST_GEN_03",
+            "precond": "State == PROCESSING",
+            "event": "failure",
+            "postcond": "State == ERROR",
+            "action": "log error"
+          },
+          {
+            "id": "ST_GEN_04",
+            "precond": "State == ERROR",
+            "event": "retry()",
+            "postcond": "State == PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "id": "ST_GEN_05",
+            "precond": "State == DONE",
+            "event": "reset()",
+            "postcond": "State == IDLE",
+            "action": "clear state"
+          }
+        ],
+        "note": "5 transition tests covering 4 states"
+      },
+      "cfg": {
+        "fn_name": "test_modem_get_signal",
+        "nodes": [
+          {
+            "id": 0,
+            "label": "ENTRY: test_modem_get_signal",
+            "edges": [
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "label": "STMT: telplatform_signal_info_t signal;",
+            "edges": [
+              2
+            ]
+          },
+          {
+            "id": 2,
+            "label": "STMT: int result = telplatform_modem_get_signal(&signal)",
+            "edges": [
+              3
+            ]
+          },
+          {
+            "id": 3,
+            "label": "STMT: ASSERT_EQ(result, TELPLATFORM_OK);",
+            "edges": [
+              4
+            ]
+          },
+          {
+            "id": 4,
+            "label": "STMT: ASSERT_TRUE(signal.valid);",
+            "edges": [
+              5
+            ]
+          },
+          {
+            "id": 5,
+            "label": "RETURN: return TEST_PASS;",
+            "edges": []
+          },
+          {
+            "id": 6,
+            "label": "EXIT",
+            "edges": []
+          }
+        ],
+        "node_count": 7,
+        "edge_count": 5,
+        "branch_count": 0,
+        "statement_count": 5,
+        "cyclomatic": 0,
+        "mcdc_required": false
+      },
+      "statement_coverage": {
+        "total_statements": 5,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "statements": [
+          {
+            "line": 2,
+            "code": "telplatform_signal_info_t signal;",
+            "covered": false
+          },
+          {
+            "line": 3,
+            "code": "int result = telplatform_modem_get_signal(&signal);",
+            "covered": false
+          },
+          {
+            "line": 4,
+            "code": "ASSERT_EQ(result, TELPLATFORM_OK);",
+            "covered": false
+          },
+          {
+            "line": 5,
+            "code": "ASSERT_TRUE(signal.valid);",
+            "covered": false
+          },
+          {
+            "line": 6,
+            "code": "return TEST_PASS;",
+            "covered": false
+          }
+        ],
+        "note": "Static estimate \u2014 connect gcov for live coverage"
+      },
+      "branch_coverage": {
+        "branch_pairs": [],
+        "total_branches": 0,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "mcdc_required": false,
+        "note": "Connect gcov/llvm-cov for live branch coverage"
+      },
+      "mcdc": null,
+      "ep_classes": 2,
+      "bva_points": 3,
+      "branch_pairs": 0,
+      "stt_tests": 5
+    },
+    {
+      "fn_name": "test_modem_get_network_info",
+      "asil": "unknown",
+      "param_type": "generic",
+      "ep": [
+        {
+          "id": "EP_VALID",
+          "desc": "Valid nominal",
+          "value": "valid_obj",
+          "valid": true
+        },
+        {
+          "id": "EP_INV",
+          "desc": "Invalid/null",
+          "value": "nullptr",
+          "valid": false
+        }
+      ],
+      "bva": [
+        {
+          "label": "min",
+          "value": "min_val",
+          "boundary": "lower"
+        },
+        {
+          "label": "nominal",
+          "value": "nom_val",
+          "boundary": "nominal"
+        },
+        {
+          "label": "max",
+          "value": "max_val",
+          "boundary": "upper"
+        }
+      ],
+      "decision_table": {
+        "conditions": [
+          "C1: input_valid",
+          "C2: socket_connected"
+        ],
+        "actions": [
+          "Return success"
+        ],
+        "rules": [
+          {
+            "C1": "F",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "F",
+            "C2": "T",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "T",
+            "expected": "success"
+          }
+        ],
+        "fn_name": "test_modem_get_network_info",
+        "complexity": 1,
+        "asil": "unknown",
+        "note": "4 rules covering 2 conditions"
+      },
+      "state_transition": {
+        "fn_name": "test_modem_get_network_info",
+        "model_type": "Generic",
+        "states": [
+          "IDLE",
+          "PROCESSING",
+          "DONE",
+          "ERROR"
+        ],
+        "transitions": [
+          {
+            "from": "IDLE",
+            "event": "start()",
+            "to": "PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "success",
+            "to": "DONE",
+            "action": "store result"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "failure",
+            "to": "ERROR",
+            "action": "log error"
+          },
+          {
+            "from": "ERROR",
+            "event": "retry()",
+            "to": "PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "from": "DONE",
+            "event": "reset()",
+            "to": "IDLE",
+            "action": "clear state"
+          }
+        ],
+        "test_cases": [
+          {
+            "id": "ST_GEN_01",
+            "precond": "State == IDLE",
+            "event": "start()",
+            "postcond": "State == PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "id": "ST_GEN_02",
+            "precond": "State == PROCESSING",
+            "event": "success",
+            "postcond": "State == DONE",
+            "action": "store result"
+          },
+          {
+            "id": "ST_GEN_03",
+            "precond": "State == PROCESSING",
+            "event": "failure",
+            "postcond": "State == ERROR",
+            "action": "log error"
+          },
+          {
+            "id": "ST_GEN_04",
+            "precond": "State == ERROR",
+            "event": "retry()",
+            "postcond": "State == PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "id": "ST_GEN_05",
+            "precond": "State == DONE",
+            "event": "reset()",
+            "postcond": "State == IDLE",
+            "action": "clear state"
+          }
+        ],
+        "note": "5 transition tests covering 4 states"
+      },
+      "cfg": {
+        "fn_name": "test_modem_get_network_info",
+        "nodes": [
+          {
+            "id": 0,
+            "label": "ENTRY: test_modem_get_network_info",
+            "edges": [
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "label": "STMT: telplatform_network_info_t info;",
+            "edges": [
+              2
+            ]
+          },
+          {
+            "id": 2,
+            "label": "STMT: int result = telplatform_modem_get_network_info(&i",
+            "edges": [
+              3
+            ]
+          },
+          {
+            "id": 3,
+            "label": "STMT: ASSERT_EQ(result, TELPLATFORM_OK);",
+            "edges": [
+              4
+            ]
+          },
+          {
+            "id": 4,
+            "label": "RETURN: return TEST_PASS;",
+            "edges": []
+          },
+          {
+            "id": 5,
+            "label": "EXIT",
+            "edges": []
+          }
+        ],
+        "node_count": 6,
+        "edge_count": 4,
+        "branch_count": 0,
+        "statement_count": 4,
+        "cyclomatic": 0,
+        "mcdc_required": false
+      },
+      "statement_coverage": {
+        "total_statements": 4,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "statements": [
+          {
+            "line": 2,
+            "code": "telplatform_network_info_t info;",
+            "covered": false
+          },
+          {
+            "line": 3,
+            "code": "int result = telplatform_modem_get_network_info(&info);",
+            "covered": false
+          },
+          {
+            "line": 4,
+            "code": "ASSERT_EQ(result, TELPLATFORM_OK);",
+            "covered": false
+          },
+          {
+            "line": 5,
+            "code": "return TEST_PASS;",
+            "covered": false
+          }
+        ],
+        "note": "Static estimate \u2014 connect gcov for live coverage"
+      },
+      "branch_coverage": {
+        "branch_pairs": [],
+        "total_branches": 0,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "mcdc_required": false,
+        "note": "Connect gcov/llvm-cov for live branch coverage"
+      },
+      "mcdc": null,
+      "ep_classes": 2,
+      "bva_points": 3,
+      "branch_pairs": 0,
+      "stt_tests": 5
+    },
+    {
+      "fn_name": "test_modem_data_session",
+      "asil": "unknown",
+      "param_type": "generic",
+      "ep": [
+        {
+          "id": "EP_VALID",
+          "desc": "Valid nominal",
+          "value": "valid_obj",
+          "valid": true
+        },
+        {
+          "id": "EP_INV",
+          "desc": "Invalid/null",
+          "value": "nullptr",
+          "valid": false
+        }
+      ],
+      "bva": [
+        {
+          "label": "min",
+          "value": "min_val",
+          "boundary": "lower"
+        },
+        {
+          "label": "nominal",
+          "value": "nom_val",
+          "boundary": "nominal"
+        },
+        {
+          "label": "max",
+          "value": "max_val",
+          "boundary": "upper"
+        }
+      ],
+      "decision_table": {
+        "conditions": [
+          "C1: input_valid",
+          "C2: socket_connected"
+        ],
+        "actions": [
+          "Return success"
+        ],
+        "rules": [
+          {
+            "C1": "F",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "F",
+            "C2": "T",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "T",
+            "expected": "success"
+          }
+        ],
+        "fn_name": "test_modem_data_session",
+        "complexity": 1,
+        "asil": "unknown",
+        "note": "4 rules covering 2 conditions"
+      },
+      "state_transition": {
+        "fn_name": "test_modem_data_session",
+        "model_type": "Socket",
+        "states": [
+          "CLOSED",
+          "CONNECTING",
+          "CONNECTED",
+          "ERROR"
+        ],
+        "transitions": [
+          {
+            "from": "CLOSED",
+            "event": "connect()",
+            "to": "CONNECTING",
+            "action": "initiate TCP handshake"
+          },
+          {
+            "from": "CONNECTING",
+            "event": "TCP_ACK",
+            "to": "CONNECTED",
+            "action": "socket ready"
+          },
+          {
+            "from": "CONNECTING",
+            "event": "timeout/error",
+            "to": "ERROR",
+            "action": "set errno"
+          },
+          {
+            "from": "CONNECTED",
+            "event": "disconnect()",
+            "to": "CLOSED",
+            "action": "close fd"
+          },
+          {
+            "from": "CONNECTED",
+            "event": "send_fail",
+            "to": "ERROR",
+            "action": "log + close"
+          },
+          {
+            "from": "ERROR",
+            "event": "reset()",
+            "to": "CLOSED",
+            "action": "clear state"
+          }
+        ],
+        "test_cases": [
+          {
+            "id": "ST_SOC_01",
+            "precond": "State == CLOSED",
+            "event": "connect()",
+            "postcond": "State == CONNECTING",
+            "action": "initiate TCP handshake"
+          },
+          {
+            "id": "ST_SOC_02",
+            "precond": "State == CONNECTING",
+            "event": "TCP_ACK",
+            "postcond": "State == CONNECTED",
+            "action": "socket ready"
+          },
+          {
+            "id": "ST_SOC_03",
+            "precond": "State == CONNECTING",
+            "event": "timeout/error",
+            "postcond": "State == ERROR",
+            "action": "set errno"
+          },
+          {
+            "id": "ST_SOC_04",
+            "precond": "State == CONNECTED",
+            "event": "disconnect()",
+            "postcond": "State == CLOSED",
+            "action": "close fd"
+          },
+          {
+            "id": "ST_SOC_05",
+            "precond": "State == CONNECTED",
+            "event": "send_fail",
+            "postcond": "State == ERROR",
+            "action": "log + close"
+          },
+          {
+            "id": "ST_SOC_06",
+            "precond": "State == ERROR",
+            "event": "reset()",
+            "postcond": "State == CLOSED",
+            "action": "clear state"
+          }
+        ],
+        "note": "6 transition tests covering 4 states"
+      },
+      "cfg": {
+        "fn_name": "test_modem_data_session",
+        "nodes": [
+          {
+            "id": 0,
+            "label": "ENTRY: test_modem_data_session",
+            "edges": [
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "label": "STMT: telplatform_apn_config_t apn = {",
+            "edges": [
+              2
+            ]
+          },
+          {
+            "id": 2,
+            "label": "STMT: .apn = \"internet\",",
+            "edges": [
+              3
+            ]
+          },
+          {
+            "id": 3,
+            "label": "STMT: .username = \"\",",
+            "edges": [
+              4
+            ]
+          },
+          {
+            "id": 4,
+            "label": "STMT: .password = \"\"",
+            "edges": [
+              5
+            ]
+          },
+          {
+            "id": 5,
+            "label": "STMT: };",
+            "edges": [
+              6
+            ]
+          },
+          {
+            "id": 6,
+            "label": "STMT: int result = telplatform_modem_start_data(&apn);",
+            "edges": [
+              7
+            ]
+          },
+          {
+            "id": 7,
+            "label": "STMT: ASSERT_EQ(result, TELPLATFORM_OK);",
+            "edges": [
+              8
+            ]
+          },
+          {
+            "id": 8,
+            "label": "STMT: telplatform_data_session_t session;",
+            "edges": [
+              9
+            ]
+          },
+          {
+            "id": 9,
+            "label": "STMT: result = telplatform_modem_get_data_session(&sessi",
+            "edges": [
+              10
+            ]
+          },
+          {
+            "id": 10,
+            "label": "STMT: ASSERT_EQ(result, TELPLATFORM_OK);",
+            "edges": [
+              11
+            ]
+          },
+          {
+            "id": 11,
+            "label": "STMT: ASSERT_EQ(session.state, TELPLATFORM_DATA_CONNECTE",
+            "edges": [
+              12
+            ]
+          },
+          {
+            "id": 12,
+            "label": "STMT: result = telplatform_modem_stop_data();",
+            "edges": [
+              13
+            ]
+          },
+          {
+            "id": 13,
+            "label": "STMT: ASSERT_EQ(result, TELPLATFORM_OK);",
+            "edges": [
+              14
+            ]
+          },
+          {
+            "id": 14,
+            "label": "RETURN: return TEST_PASS;",
+            "edges": []
+          },
+          {
+            "id": 15,
+            "label": "EXIT",
+            "edges": []
+          }
+        ],
+        "node_count": 16,
+        "edge_count": 14,
+        "branch_count": 0,
+        "statement_count": 14,
+        "cyclomatic": 0,
+        "mcdc_required": false
+      },
+      "statement_coverage": {
+        "total_statements": 14,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "statements": [
+          {
+            "line": 2,
+            "code": "telplatform_apn_config_t apn = {",
+            "covered": false
+          },
+          {
+            "line": 3,
+            "code": ".apn = \"internet\",",
+            "covered": false
+          },
+          {
+            "line": 4,
+            "code": ".username = \"\",",
+            "covered": false
+          },
+          {
+            "line": 5,
+            "code": ".password = \"\"",
+            "covered": false
+          },
+          {
+            "line": 6,
+            "code": "};",
+            "covered": false
+          },
+          {
+            "line": 8,
+            "code": "int result = telplatform_modem_start_data(&apn);",
+            "covered": false
+          },
+          {
+            "line": 9,
+            "code": "ASSERT_EQ(result, TELPLATFORM_OK);",
+            "covered": false
+          },
+          {
+            "line": 11,
+            "code": "telplatform_data_session_t session;",
+            "covered": false
+          },
+          {
+            "line": 12,
+            "code": "result = telplatform_modem_get_data_session(&session);",
+            "covered": false
+          },
+          {
+            "line": 13,
+            "code": "ASSERT_EQ(result, TELPLATFORM_OK);",
+            "covered": false
+          },
+          {
+            "line": 14,
+            "code": "ASSERT_EQ(session.state, TELPLATFORM_DATA_CONNECTED);",
+            "covered": false
+          },
+          {
+            "line": 16,
+            "code": "result = telplatform_modem_stop_data();",
+            "covered": false
+          },
+          {
+            "line": 17,
+            "code": "ASSERT_EQ(result, TELPLATFORM_OK);",
+            "covered": false
+          },
+          {
+            "line": 19,
+            "code": "return TEST_PASS;",
+            "covered": false
+          }
+        ],
+        "note": "Static estimate \u2014 connect gcov for live coverage"
+      },
+      "branch_coverage": {
+        "branch_pairs": [],
+        "total_branches": 0,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "mcdc_required": false,
+        "note": "Connect gcov/llvm-cov for live branch coverage"
+      },
+      "mcdc": null,
+      "ep_classes": 2,
+      "bva_points": 3,
+      "branch_pairs": 0,
+      "stt_tests": 6
+    },
+    {
+      "fn_name": "test_modem_send_at",
+      "asil": "B",
+      "param_type": "generic",
+      "ep": [
+        {
+          "id": "EP_VALID",
+          "desc": "Valid nominal",
+          "value": "valid_obj",
+          "valid": true
+        },
+        {
+          "id": "EP_INV",
+          "desc": "Invalid/null",
+          "value": "nullptr",
+          "valid": false
+        }
+      ],
+      "bva": [
+        {
+          "label": "min",
+          "value": "min_val",
+          "boundary": "lower"
+        },
+        {
+          "label": "nominal",
+          "value": "nom_val",
+          "boundary": "nominal"
+        },
+        {
+          "label": "max",
+          "value": "max_val",
+          "boundary": "upper"
+        }
+      ],
+      "decision_table": {
+        "conditions": [
+          "C1: input_valid",
+          "C2: socket_connected"
+        ],
+        "actions": [
+          "Return success"
+        ],
+        "rules": [
+          {
+            "C1": "F",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "F",
+            "C2": "T",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "T",
+            "expected": "success"
+          }
+        ],
+        "fn_name": "test_modem_send_at",
+        "complexity": 1,
+        "asil": "B",
+        "note": "4 rules covering 2 conditions"
+      },
+      "state_transition": {
+        "fn_name": "test_modem_send_at",
+        "model_type": "Generic",
+        "states": [
+          "IDLE",
+          "PROCESSING",
+          "DONE",
+          "ERROR"
+        ],
+        "transitions": [
+          {
+            "from": "IDLE",
+            "event": "start()",
+            "to": "PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "success",
+            "to": "DONE",
+            "action": "store result"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "failure",
+            "to": "ERROR",
+            "action": "log error"
+          },
+          {
+            "from": "ERROR",
+            "event": "retry()",
+            "to": "PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "from": "DONE",
+            "event": "reset()",
+            "to": "IDLE",
+            "action": "clear state"
+          }
+        ],
+        "test_cases": [
+          {
+            "id": "ST_GEN_01",
+            "precond": "State == IDLE",
+            "event": "start()",
+            "postcond": "State == PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "id": "ST_GEN_02",
+            "precond": "State == PROCESSING",
+            "event": "success",
+            "postcond": "State == DONE",
+            "action": "store result"
+          },
+          {
+            "id": "ST_GEN_03",
+            "precond": "State == PROCESSING",
+            "event": "failure",
+            "postcond": "State == ERROR",
+            "action": "log error"
+          },
+          {
+            "id": "ST_GEN_04",
+            "precond": "State == ERROR",
+            "event": "retry()",
+            "postcond": "State == PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "id": "ST_GEN_05",
+            "precond": "State == DONE",
+            "event": "reset()",
+            "postcond": "State == IDLE",
+            "action": "clear state"
+          }
+        ],
+        "note": "5 transition tests covering 4 states"
+      },
+      "cfg": {
+        "fn_name": "test_modem_send_at",
+        "nodes": [
+          {
+            "id": 0,
+            "label": "ENTRY: test_modem_send_at",
+            "edges": [
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "label": "STMT: char response[256];",
+            "edges": [
+              2
+            ]
+          },
+          {
+            "id": 2,
+            "label": "STMT: int result = telplatform_modem_send_at(\"AT\", respo",
+            "edges": [
+              3
+            ]
+          },
+          {
+            "id": 3,
+            "label": "STMT: ASSERT_EQ(result, TELPLATFORM_OK);",
+            "edges": [
+              4
+            ]
+          },
+          {
+            "id": 4,
+            "label": "RETURN: return TEST_PASS;",
+            "edges": []
+          },
+          {
+            "id": 5,
+            "label": "EXIT",
+            "edges": []
+          }
+        ],
+        "node_count": 6,
+        "edge_count": 4,
+        "branch_count": 0,
+        "statement_count": 4,
+        "cyclomatic": 0,
+        "mcdc_required": false
+      },
+      "statement_coverage": {
+        "total_statements": 4,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "statements": [
+          {
+            "line": 2,
+            "code": "char response[256];",
+            "covered": false
+          },
+          {
+            "line": 3,
+            "code": "int result = telplatform_modem_send_at(\"AT\", response, sizeof(response), 1000);",
+            "covered": false
+          },
+          {
+            "line": 4,
+            "code": "ASSERT_EQ(result, TELPLATFORM_OK);",
+            "covered": false
+          },
+          {
+            "line": 5,
+            "code": "return TEST_PASS;",
+            "covered": false
+          }
+        ],
+        "note": "Static estimate \u2014 connect gcov for live coverage"
+      },
+      "branch_coverage": {
+        "branch_pairs": [],
+        "total_branches": 0,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "mcdc_required": false,
+        "note": "Connect gcov/llvm-cov for live branch coverage"
+      },
+      "mcdc": null,
+      "ep_classes": 2,
+      "bva_points": 3,
+      "branch_pairs": 0,
+      "stt_tests": 5
+    },
+    {
+      "fn_name": "test_modem_deinit",
+      "asil": "unknown",
+      "param_type": "generic",
+      "ep": [
+        {
+          "id": "EP_VALID",
+          "desc": "Valid nominal",
+          "value": "valid_obj",
+          "valid": true
+        },
+        {
+          "id": "EP_INV",
+          "desc": "Invalid/null",
+          "value": "nullptr",
+          "valid": false
+        }
+      ],
+      "bva": [
+        {
+          "label": "min",
+          "value": "min_val",
+          "boundary": "lower"
+        },
+        {
+          "label": "nominal",
+          "value": "nom_val",
+          "boundary": "nominal"
+        },
+        {
+          "label": "max",
+          "value": "max_val",
+          "boundary": "upper"
+        }
+      ],
+      "decision_table": {
+        "conditions": [
+          "C1: input_valid",
+          "C2: socket_connected"
+        ],
+        "actions": [
+          "Return success"
+        ],
+        "rules": [
+          {
+            "C1": "F",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "F",
+            "C2": "T",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "T",
+            "expected": "success"
+          }
+        ],
+        "fn_name": "test_modem_deinit",
+        "complexity": 1,
+        "asil": "unknown",
+        "note": "4 rules covering 2 conditions"
+      },
+      "state_transition": {
+        "fn_name": "test_modem_deinit",
+        "model_type": "Generic",
+        "states": [
+          "IDLE",
+          "PROCESSING",
+          "DONE",
+          "ERROR"
+        ],
+        "transitions": [
+          {
+            "from": "IDLE",
+            "event": "start()",
+            "to": "PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "success",
+            "to": "DONE",
+            "action": "store result"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "failure",
+            "to": "ERROR",
+            "action": "log error"
+          },
+          {
+            "from": "ERROR",
+            "event": "retry()",
+            "to": "PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "from": "DONE",
+            "event": "reset()",
+            "to": "IDLE",
+            "action": "clear state"
+          }
+        ],
+        "test_cases": [
+          {
+            "id": "ST_GEN_01",
+            "precond": "State == IDLE",
+            "event": "start()",
+            "postcond": "State == PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "id": "ST_GEN_02",
+            "precond": "State == PROCESSING",
+            "event": "success",
+            "postcond": "State == DONE",
+            "action": "store result"
+          },
+          {
+            "id": "ST_GEN_03",
+            "precond": "State == PROCESSING",
+            "event": "failure",
+            "postcond": "State == ERROR",
+            "action": "log error"
+          },
+          {
+            "id": "ST_GEN_04",
+            "precond": "State == ERROR",
+            "event": "retry()",
+            "postcond": "State == PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "id": "ST_GEN_05",
+            "precond": "State == DONE",
+            "event": "reset()",
+            "postcond": "State == IDLE",
+            "action": "clear state"
+          }
+        ],
+        "note": "5 transition tests covering 4 states"
+      },
+      "cfg": {
+        "fn_name": "test_modem_deinit",
+        "nodes": [
+          {
+            "id": 0,
+            "label": "ENTRY: test_modem_deinit",
+            "edges": [
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "label": "STMT: int result = telplatform_modem_deinit();",
+            "edges": [
+              2
+            ]
+          },
+          {
+            "id": 2,
+            "label": "STMT: ASSERT_EQ(result, TELPLATFORM_OK);",
+            "edges": [
+              3
+            ]
+          },
+          {
+            "id": 3,
+            "label": "RETURN: return TEST_PASS;",
+            "edges": []
+          },
+          {
+            "id": 4,
+            "label": "EXIT",
+            "edges": []
+          }
+        ],
+        "node_count": 5,
+        "edge_count": 3,
+        "branch_count": 0,
+        "statement_count": 3,
+        "cyclomatic": 0,
+        "mcdc_required": false
+      },
+      "statement_coverage": {
+        "total_statements": 3,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "statements": [
+          {
+            "line": 2,
+            "code": "int result = telplatform_modem_deinit();",
+            "covered": false
+          },
+          {
+            "line": 3,
+            "code": "ASSERT_EQ(result, TELPLATFORM_OK);",
+            "covered": false
+          },
+          {
+            "line": 4,
+            "code": "return TEST_PASS;",
+            "covered": false
+          }
+        ],
+        "note": "Static estimate \u2014 connect gcov for live coverage"
+      },
+      "branch_coverage": {
+        "branch_pairs": [],
+        "total_branches": 0,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "mcdc_required": false,
+        "note": "Connect gcov/llvm-cov for live branch coverage"
+      },
+      "mcdc": null,
+      "ep_classes": 2,
+      "bva_points": 3,
+      "branch_pairs": 0,
+      "stt_tests": 5
+    },
+    {
+      "fn_name": "test_platform_deinit",
+      "asil": "unknown",
+      "param_type": "generic",
+      "ep": [
+        {
+          "id": "EP_VALID",
+          "desc": "Valid nominal",
+          "value": "valid_obj",
+          "valid": true
+        },
+        {
+          "id": "EP_INV",
+          "desc": "Invalid/null",
+          "value": "nullptr",
+          "valid": false
+        }
+      ],
+      "bva": [
+        {
+          "label": "min",
+          "value": "min_val",
+          "boundary": "lower"
+        },
+        {
+          "label": "nominal",
+          "value": "nom_val",
+          "boundary": "nominal"
+        },
+        {
+          "label": "max",
+          "value": "max_val",
+          "boundary": "upper"
+        }
+      ],
+      "decision_table": {
+        "conditions": [
+          "C1: input_valid",
+          "C2: socket_connected"
+        ],
+        "actions": [
+          "Return success"
+        ],
+        "rules": [
+          {
+            "C1": "F",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "F",
+            "C2": "T",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "T",
+            "expected": "success"
+          }
+        ],
+        "fn_name": "test_platform_deinit",
+        "complexity": 1,
+        "asil": "unknown",
+        "note": "4 rules covering 2 conditions"
+      },
+      "state_transition": {
+        "fn_name": "test_platform_deinit",
+        "model_type": "Generic",
+        "states": [
+          "IDLE",
+          "PROCESSING",
+          "DONE",
+          "ERROR"
+        ],
+        "transitions": [
+          {
+            "from": "IDLE",
+            "event": "start()",
+            "to": "PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "success",
+            "to": "DONE",
+            "action": "store result"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "failure",
+            "to": "ERROR",
+            "action": "log error"
+          },
+          {
+            "from": "ERROR",
+            "event": "retry()",
+            "to": "PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "from": "DONE",
+            "event": "reset()",
+            "to": "IDLE",
+            "action": "clear state"
+          }
+        ],
+        "test_cases": [
+          {
+            "id": "ST_GEN_01",
+            "precond": "State == IDLE",
+            "event": "start()",
+            "postcond": "State == PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "id": "ST_GEN_02",
+            "precond": "State == PROCESSING",
+            "event": "success",
+            "postcond": "State == DONE",
+            "action": "store result"
+          },
+          {
+            "id": "ST_GEN_03",
+            "precond": "State == PROCESSING",
+            "event": "failure",
+            "postcond": "State == ERROR",
+            "action": "log error"
+          },
+          {
+            "id": "ST_GEN_04",
+            "precond": "State == ERROR",
+            "event": "retry()",
+            "postcond": "State == PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "id": "ST_GEN_05",
+            "precond": "State == DONE",
+            "event": "reset()",
+            "postcond": "State == IDLE",
+            "action": "clear state"
+          }
+        ],
+        "note": "5 transition tests covering 4 states"
+      },
+      "cfg": {
+        "fn_name": "test_platform_deinit",
+        "nodes": [
+          {
+            "id": 0,
+            "label": "ENTRY: test_platform_deinit",
+            "edges": [
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "label": "STMT: int result = telplatform_deinit();",
+            "edges": [
+              2
+            ]
+          },
+          {
+            "id": 2,
+            "label": "STMT: ASSERT_EQ(result, TELPLATFORM_OK);",
+            "edges": [
+              3
+            ]
+          },
+          {
+            "id": 3,
+            "label": "RETURN: return TEST_PASS;",
+            "edges": []
+          },
+          {
+            "id": 4,
+            "label": "EXIT",
+            "edges": []
+          }
+        ],
+        "node_count": 5,
+        "edge_count": 3,
+        "branch_count": 0,
+        "statement_count": 3,
+        "cyclomatic": 0,
+        "mcdc_required": false
+      },
+      "statement_coverage": {
+        "total_statements": 3,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "statements": [
+          {
+            "line": 2,
+            "code": "int result = telplatform_deinit();",
+            "covered": false
+          },
+          {
+            "line": 3,
+            "code": "ASSERT_EQ(result, TELPLATFORM_OK);",
+            "covered": false
+          },
+          {
+            "line": 4,
+            "code": "return TEST_PASS;",
+            "covered": false
+          }
+        ],
+        "note": "Static estimate \u2014 connect gcov for live coverage"
+      },
+      "branch_coverage": {
+        "branch_pairs": [],
+        "total_branches": 0,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "mcdc_required": false,
+        "note": "Connect gcov/llvm-cov for live branch coverage"
+      },
+      "mcdc": null,
+      "ep_classes": 2,
+      "bva_points": 3,
+      "branch_pairs": 0,
+      "stt_tests": 5
+    },
+    {
+      "fn_name": "main",
+      "asil": "unknown",
+      "param_type": "generic",
+      "ep": [
+        {
+          "id": "EP_VALID",
+          "desc": "Valid nominal",
+          "value": "valid_obj",
+          "valid": true
+        },
+        {
+          "id": "EP_INV",
+          "desc": "Invalid/null",
+          "value": "nullptr",
+          "valid": false
+        }
+      ],
+      "bva": [
+        {
+          "label": "min",
+          "value": "min_val",
+          "boundary": "lower"
+        },
+        {
+          "label": "nominal",
+          "value": "nom_val",
+          "boundary": "nominal"
+        },
+        {
+          "label": "max",
+          "value": "max_val",
+          "boundary": "upper"
+        }
+      ],
+      "decision_table": {
+        "conditions": [
+          "C1: input_valid",
+          "C2: socket_connected"
+        ],
+        "actions": [
+          "Return success"
+        ],
+        "rules": [
+          {
+            "C1": "F",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "F",
+            "C2": "T",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "F",
+            "expected": "failure/error"
+          },
+          {
+            "C1": "T",
+            "C2": "T",
+            "expected": "success"
+          }
+        ],
+        "fn_name": "main",
+        "complexity": 2,
+        "asil": "unknown",
+        "note": "4 rules covering 2 conditions"
+      },
+      "state_transition": {
+        "fn_name": "main",
+        "model_type": "Generic",
+        "states": [
+          "IDLE",
+          "PROCESSING",
+          "DONE",
+          "ERROR"
+        ],
+        "transitions": [
+          {
+            "from": "IDLE",
+            "event": "start()",
+            "to": "PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "success",
+            "to": "DONE",
+            "action": "store result"
+          },
+          {
+            "from": "PROCESSING",
+            "event": "failure",
+            "to": "ERROR",
+            "action": "log error"
+          },
+          {
+            "from": "ERROR",
+            "event": "retry()",
+            "to": "PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "from": "DONE",
+            "event": "reset()",
+            "to": "IDLE",
+            "action": "clear state"
+          }
+        ],
+        "test_cases": [
+          {
+            "id": "ST_GEN_01",
+            "precond": "State == IDLE",
+            "event": "start()",
+            "postcond": "State == PROCESSING",
+            "action": "begin operation"
+          },
+          {
+            "id": "ST_GEN_02",
+            "precond": "State == PROCESSING",
+            "event": "success",
+            "postcond": "State == DONE",
+            "action": "store result"
+          },
+          {
+            "id": "ST_GEN_03",
+            "precond": "State == PROCESSING",
+            "event": "failure",
+            "postcond": "State == ERROR",
+            "action": "log error"
+          },
+          {
+            "id": "ST_GEN_04",
+            "precond": "State == ERROR",
+            "event": "retry()",
+            "postcond": "State == PROCESSING",
+            "action": "retry operation"
+          },
+          {
+            "id": "ST_GEN_05",
+            "precond": "State == DONE",
+            "event": "reset()",
+            "postcond": "State == IDLE",
+            "action": "clear state"
+          }
+        ],
+        "note": "5 transition tests covering 4 states"
+      },
+      "cfg": {
+        "fn_name": "main",
+        "nodes": [
+          {
+            "id": 0,
+            "label": "ENTRY: main",
+            "edges": [
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "label": "STMT: (void)argc;",
+            "edges": [
+              2
+            ]
+          },
+          {
+            "id": 2,
+            "label": "STMT: (void)argv;",
+            "edges": [
+              3
+            ]
+          },
+          {
+            "id": 3,
+            "label": "STMT: printf(\"=== Modem Unit Tests ===\\n\\n\");",
+            "edges": [
+              4
+            ]
+          },
+          {
+            "id": 4,
+            "label": "STMT: TEST(test_platform_init);",
+            "edges": [
+              5
+            ]
+          },
+          {
+            "id": 5,
+            "label": "STMT: TEST(test_modem_init);",
+            "edges": [
+              6
+            ]
+          },
+          {
+            "id": 6,
+            "label": "STMT: TEST(test_modem_get_info);",
+            "edges": [
+              7
+            ]
+          },
+          {
+            "id": 7,
+            "label": "STMT: TEST(test_modem_get_sim_info);",
+            "edges": [
+              8
+            ]
+          },
+          {
+            "id": 8,
+            "label": "STMT: TEST(test_modem_get_signal);",
+            "edges": [
+              9
+            ]
+          },
+          {
+            "id": 9,
+            "label": "STMT: TEST(test_modem_get_network_info);",
+            "edges": [
+              10
+            ]
+          },
+          {
+            "id": 10,
+            "label": "STMT: TEST(test_modem_data_session);",
+            "edges": [
+              11
+            ]
+          },
+          {
+            "id": 11,
+            "label": "STMT: TEST(test_modem_send_at);",
+            "edges": [
+              12
+            ]
+          },
+          {
+            "id": 12,
+            "label": "STMT: TEST(test_modem_deinit);",
+            "edges": [
+              13
+            ]
+          },
+          {
+            "id": 13,
+            "label": "STMT: TEST(test_platform_deinit);",
+            "edges": [
+              14
+            ]
+          },
+          {
+            "id": 14,
+            "label": "STMT: printf(\"\\n=== Results: %d/%d passed ===\\n\", pass_c",
+            "edges": [
+              15
+            ]
+          },
+          {
+            "id": 15,
+            "label": "RETURN: return (pass_count == test_count) ? 0 : 1;",
+            "edges": []
+          },
+          {
+            "id": 16,
+            "label": "EXIT",
+            "edges": []
+          }
+        ],
+        "node_count": 17,
+        "edge_count": 15,
+        "branch_count": 0,
+        "statement_count": 15,
+        "cyclomatic": 0,
+        "mcdc_required": false
+      },
+      "statement_coverage": {
+        "total_statements": 15,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "statements": [
+          {
+            "line": 2,
+            "code": "(void)argc;",
+            "covered": false
+          },
+          {
+            "line": 3,
+            "code": "(void)argv;",
+            "covered": false
+          },
+          {
+            "line": 5,
+            "code": "printf(\"=== Modem Unit Tests ===\\n\\n\");",
+            "covered": false
+          },
+          {
+            "line": 7,
+            "code": "TEST(test_platform_init);",
+            "covered": false
+          },
+          {
+            "line": 8,
+            "code": "TEST(test_modem_init);",
+            "covered": false
+          },
+          {
+            "line": 9,
+            "code": "TEST(test_modem_get_info);",
+            "covered": false
+          },
+          {
+            "line": 10,
+            "code": "TEST(test_modem_get_sim_info);",
+            "covered": false
+          },
+          {
+            "line": 11,
+            "code": "TEST(test_modem_get_signal);",
+            "covered": false
+          },
+          {
+            "line": 12,
+            "code": "TEST(test_modem_get_network_info);",
+            "covered": false
+          },
+          {
+            "line": 13,
+            "code": "TEST(test_modem_data_session);",
+            "covered": false
+          },
+          {
+            "line": 14,
+            "code": "TEST(test_modem_send_at);",
+            "covered": false
+          },
+          {
+            "line": 15,
+            "code": "TEST(test_modem_deinit);",
+            "covered": false
+          },
+          {
+            "line": 16,
+            "code": "TEST(test_platform_deinit);",
+            "covered": false
+          },
+          {
+            "line": 18,
+            "code": "printf(\"\\n=== Results: %d/%d passed ===\\n\", pass_count, test_count);",
+            "covered": false
+          },
+          {
+            "line": 20,
+            "code": "return (pass_count == test_count) ? 0 : 1;",
+            "covered": false
+          }
+        ],
+        "note": "Static estimate \u2014 connect gcov for live coverage"
+      },
+      "branch_coverage": {
+        "branch_pairs": [],
+        "total_branches": 0,
+        "covered": 0,
+        "coverage_pct": 0.0,
+        "mcdc_required": false,
+        "note": "Connect gcov/llvm-cov for live branch coverage"
+      },
+      "mcdc": null,
+      "ep_classes": 2,
+      "bva_points": 3,
+      "branch_pairs": 0,
+      "stt_tests": 5
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+.success-box {
+    color: #F5EEDC;
+    text-align: center;
+    padding: 40px;
+    max-width: 500px;
+  }
+  
+  .success-box h1 {
+    font-size: 32px;
+    color: #DDA853;
+    margin-bottom: 20px;
+    text-shadow: 0 0 12px rgba(221, 168, 83, 0.7);
+  }
+  
+  .message {
+    font-size: 18px;
+    margin: 10px 0;
+    color: #F5EEDC;
+  }
+  
+  .message a {
+    color: #DDA853;
+    text-decoration: underline;
+    transition: color 0.3s ease;
+  }
+  
+  .message a:hover {
+    color: #ffffff;
+  }
+  
+  .message.small {
+    font-size: 14px;
+    opacity: 0.8;
+  }
+  

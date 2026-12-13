@@ -1,0 +1,12 @@
+# Core database and similarity
+scikit-learn>=1.3.0
+numpy>=1.24.0
+ 
+# FAISS — CPU build, no GPU needed
+faiss-cpu>=1.7.4
+ 
+# Embedding model for Layer 2
+sentence-transformers>=2.2.2
+ 
+# Claude API — seeder only, not needed at runtime
+anthropic>=0.40.0

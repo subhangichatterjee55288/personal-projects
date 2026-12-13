@@ -1,0 +1,32 @@
+[
+  {
+    "id": "SWE.1",
+    "title": "Software Requirements Analysis",
+    "weight": 5,
+    "evidence": ["stories"]
+  },
+  {
+    "id": "SWE.2",
+    "title": "Software Architectural Design",
+    "weight": 4,
+    "evidence": ["architecture"]
+  },
+  {
+    "id": "SWE.4",
+    "title": "Software Unit Verification",
+    "weight": 5,
+    "evidence": ["generated_tests"]
+  },
+  {
+    "id": "SUP.1",
+    "title": "Quality Assurance",
+    "weight": 3,
+    "evidence": ["checklist"]
+  },
+  {
+    "id": "SUP.9",
+    "title": "Configuration Management",
+    "weight": 3,
+    "evidence": ["version_control"]
+  }
+]

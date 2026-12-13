@@ -1,0 +1,158 @@
+/* Glassmorphic Login Page Styles */
+@import "tailwindcss";
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #183B4E, #27548A);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    backdrop-filter: blur(3px);
+}
+
+.container {
+    width: 90%;
+    max-width: 400px;
+    background: rgba(245, 238, 220, 0.15); /* translucent white */
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+    color: #F5EEDC;
+}
+
+.logo img {
+    width: 100px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 10px #DDA853);
+}
+
+h1 {
+    margin: 0;
+    font-size: 2rem;
+    color: #DDA853;
+    text-shadow: 0 0 10px rgba(221, 168, 83, 0.7);
+}
+
+p {
+    margin: 10px 0 20px;
+    font-size: 1rem;
+    color: #F5EEDC;
+    opacity: 0.9;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #F5EEDC;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+input::placeholder {
+    color: rgba(245, 238, 220, 0.6);
+}
+
+input:focus {
+    border-color: #DDA853;
+    box-shadow: 0 0 10px #DDA853;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+
+
+.register-link {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: #F5EEDC;
+}
+
+.register-link a {
+    color: #DDA853;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+    text-shadow: 0 0 5px #DDA853;
+}
+.button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px; /* Reduced padding */
+    background-color: #006aff;
+    border: 4px solid #DDA853; /* Changed border color */
+    color: white;
+    gap: 8px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 12px #DDA853; /* Glowing effect */
+}
+  .text {
+    font-size: 1.7em;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .svg {
+    padding-top: 5px;
+    height: 100%;
+    width: fit-content;
+  }
+  .svg svg {
+    width: 50px;
+    height: 30px;
+  }
+  .button:hover {
+    
+    background-color: #1b7aff;
+  }
+  .button:active {
+    border: 5px solid #c0dfff;
+  }
+  .button:hover .svg svg {
+    animation: jello-vertical 0.9s both;
+    transform-origin: left;
+  }
+  
+  @keyframes jello-vertical {
+    0% {
+      transform: scale3d(1, 1, 1);
+    }
+    30% {
+      transform: scale3d(0.75, 1.25, 1);
+    }
+    40% {
+      transform: scale3d(1.25, 0.75, 1);
+    }
+    50% {
+      transform: scale3d(0.85, 1.15, 1);
+    }
+    65% {
+      transform: scale3d(1.05, 0.95, 1);
+    }
+    75% {
+      transform: scale3d(0.95, 1.05, 1);
+    }
+    100% {
+      transform: scale3d(1, 1, 1);
+    }
+  }
+  

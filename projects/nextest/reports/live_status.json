@@ -1,0 +1,13 @@
+{
+  "file": "test_gnss_route.c",
+  "timestamp": "2026-10-07 12:57:02",
+  "functions": 12,
+  "exact_hits": 4,
+  "pattern_hits": 4,
+  "llm_calls": 0,
+  "failed": 4,
+  "hit_rate_pct": 67.0,
+  "time_saved_min": 5,
+  "db_entries": 415,
+  "faiss_vectors": 430
+}

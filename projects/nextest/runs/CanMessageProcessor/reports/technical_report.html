@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><title>NexTest — Technical Report</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'IBM Plex Mono', 'Courier New', monospace;
+       background: #0a0a0f; color: #c8d0e0; font-size: 13px; line-height: 1.6; }
+header { background: #10101a; border-bottom: 1px solid #1e2840;
+         padding: 18px 32px; display: flex; align-items: center; gap: 16px; }
+header h1 { font-size: 18px; color: #e8f0ff; letter-spacing: 1px; }
+header .badge { background: #1a2540; border: 1px solid #2a3a60;
+                color: #6ab0ff; padding: 3px 10px; border-radius: 3px;
+                font-size: 11px; letter-spacing: 0.5px; }
+.container { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+h2 { color: #8ab4f8; font-size: 15px; letter-spacing: 0.5px;
+     border-bottom: 1px solid #1e2840; padding-bottom: 8px; margin: 28px 0 16px; }
+h3 { color: #c8d0e0; font-size: 13px; margin: 16px 0 8px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr));
+            gap: 12px; margin: 16px 0; }
+.kpi { background: #10101a; border: 1px solid #1e2840; border-radius: 4px;
+       padding: 16px 12px; text-align: center; }
+.kpi .val { font-size: 28px; color: #34d399; font-weight: bold; }
+.kpi .lbl { font-size: 11px; color: #607090; margin-top: 4px; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12px; }
+th { background: #10101a; color: #607090; text-align: left;
+     padding: 8px 10px; border-bottom: 1px solid #1e2840; }
+td { padding: 7px 10px; border-bottom: 1px solid #121220; }
+tr:hover td { background: #10101a; }
+.pass  { color: #34d399; } .fail  { color: #f87171; }
+.warn  { color: #fbbf24; } .info  { color: #6ab0ff; }
+.HIGH  { color: #f87171; } .MEDIUM{ color: #fbbf24; } .LOW { color: #60a5fa; }
+.pill  { display: inline-block; padding: 2px 8px; border-radius: 12px;
+         font-size: 10px; margin: 1px; }
+.pill-green  { background: #064e3b; color: #34d399; }
+.pill-red    { background: #450a0a; color: #f87171; }
+.pill-amber  { background: #451a03; color: #fbbf24; }
+.pill-blue   { background: #0c1a40; color: #6ab0ff; }
+footer { text-align: center; color: #304050; font-size: 11px;
+         padding: 24px; margin-top: 48px; border-top: 1px solid #1e2840; }
+</style></head><body>
+<header>
+  <h1>NexTest v4 — Technical Report</h1>
+  <span class="badge">Per-function detail · Static metrics · Regression impact</span>
+  <span class="badge" style="margin-left:auto;color:#607090">2026-08-05 01:24:45</span>
+</header>
+<div class="container">
+  <h2>Function-Level Results</h2>
+  <table><thead><tr>
+    <th>Function</th><th>ASIL</th><th>Complexity</th><th>LOC</th>
+    <th>Halstead Effort</th><th>Match Type</th><th>Status</th><th>Static Flags</th>
+  </tr></thead><tbody><tr><td>processIncomingFrame</td><td>unknown</td><td>4</td><td>16</td><td>143.7</td><td class="pass">EXACT</td><td class="pass">PASS</td><td>—</td></tr><tr><td>getEngineRpm</td><td>unknown</td><td>1</td><td>1</td><td>1.6</td><td class="pass">EXACT</td><td class="pass">PASS</td><td>—</td></tr><tr><td>getVehicleSpeedKph</td><td>unknown</td><td>1</td><td>1</td><td>1.6</td><td class="pass">EXACT</td><td class="pass">PASS</td><td>—</td></tr><tr><td>getFaultStatus</td><td>D</td><td>1</td><td>1</td><td>1.6</td><td class="pass">EXACT</td><td class="pass">PASS</td><td>—</td></tr><tr><td>parseEngineStatus</td><td>B</td><td>2</td><td>5</td><td>618.4</td><td class="pass">EXACT</td><td class="pass">PASS</td><td>—</td></tr><tr><td>parseWheelSpeeds</td><td>B</td><td>3</td><td>9</td><td>1031.1</td><td class="pass">EXACT</td><td class="pass">PASS</td><td><span class="pill pill-blue">MAGIC_NUM</span></td></tr><tr><td>main</td><td>unknown</td><td>1</td><td>18</td><td>5029.6</td><td class="pass">EXACT</td><td class="pass">PASS</td><td>—</td></tr></tbody></table>
+
+  <h2>Static Analysis Summary</h2>
+  self._static_summary_html()
+
+  <h2>Entry / Exit Criteria</h2>
+  <table><thead><tr><th>Test Level</th><th>Entry Criterion</th></tr></thead><tbody>
+  <tr><td>Component</td><td>Source file compiles without errors</td></tr><tr><td>Component</td><td>Function complexity score computed</td></tr><tr><td>Component Integration</td><td>All component tests PASS</td></tr><tr><td>Component Integration</td><td>No HIGH static flags outstanding</td></tr><tr><td>System</td><td>All integration stubs reviewed by developer</td></tr><tr><td>System</td><td>ASIL classification complete for all functions</td></tr><tr><td>Acceptance</td><td>System tests PASS on target hardware</td></tr><tr><td>Acceptance</td><td>Compliance report signed off</td></tr>
+  </tbody></table>
+  <table style="margin-top:12px"><thead><tr><th>Test Level</th><th>Exit Criterion</th></tr></thead><tbody>
+  <tr><td>Component</td><td>Cache hit rate ≥ 60% or all functions generated</td></tr><tr><td>Component</td><td>Zero HIGH static analysis flags</td></tr><tr><td>Component</td><td>All ASIL-C/D functions have ≥ 4 tests each</td></tr><tr><td>Component Integration</td><td>All function calls traced to test stubs</td></tr><tr><td>Component Integration</td><td>Regression candidates resolved or deferred</td></tr><tr><td>System</td><td>BDD scenarios executed on integration harness</td></tr><tr><td>System</td><td>ATDD acceptance tests reviewed by stakeholder</td></tr><tr><td>Acceptance</td><td>All ISO 26262 Part 6 checks documented</td></tr>
+  </tbody></table>
+</div>
+<footer>NexTest v4 · Technical Report · 2026-08-05 01:24:45</footer>
+</body></html>

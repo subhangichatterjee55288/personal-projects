@@ -1,0 +1,15 @@
+13:35:48 [INFO] ============================================================
+13:35:48 [INFO] NexTest Auto Test Generator v5.0 — DoIP/AUTOSAR C++
+13:35:48 [INFO] ============================================================
+13:35:48 [INFO] Source      : ..\src\doip_socket.cpp
+13:35:48 [INFO] ASIL        : C
+13:35:48 [INFO] Sprint days : 10
+13:35:48 [INFO] Nextest dir : C:\Users\te000694\Downloads\DoIP\DoIP\nextest
+13:35:48 [INFO] Parsing: C:\Users\te000694\Downloads\DoIP\DoIP\src\doip_socket.cpp
+13:35:48 [INFO]   -> 0 functions extracted
+13:35:48 [WARNING]   [SKIP] nextest_generator: No module named 'nextest_generator'
+13:36:20 [INFO] Generating GoogleTest stubs...
+13:36:20 [WARNING]   [SKIP] generate_all() not found in generator
+13:36:20 [INFO] ────────────────────────────────────────────────────────────
+13:36:20 [INFO] Phase 2 modules:
+13:36:20 [INFO]   [techniques]  EP / BVA / Decision Table / State Transition...

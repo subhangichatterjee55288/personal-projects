@@ -1,0 +1,491 @@
+{
+  "meta": {
+    "timestamp": "2026-10-07 12:57:02",
+    "db_path": "db/nextest_cache.db",
+    "version": "NexTest v6.0"
+  },
+  "summary": {
+    "total": 12,
+    "exact": 4,
+    "pattern": 4,
+    "llm_fast": 0,
+    "llm_primary": 0,
+    "llm_deep": 0,
+    "failed": 4,
+    "time_saved_sec": 340,
+    "hit_rate_pct": 66.7
+  },
+  "db": {
+    "total": 415,
+    "faiss_vectors": 430,
+    "avg_complexity": 2.7,
+    "max_complexity": 28,
+    "by_model": {
+      "claude-sonnet-4-6": 111,
+      "gemma2b:latest": 14,
+      "hand_written": 65,
+      "metadata_only": 108,
+      "phi3:latest": 31,
+      "phi3:mini": 31,
+      "qwen-coder-14b:latest": 4,
+      "qwen-coder:latest": 3,
+      "qwen2.5-coder:3b": 48
+    },
+    "by_asil": {
+      "A": 26,
+      "B": 65,
+      "C": 23,
+      "D": 4,
+      "unknown": 297
+    }
+  },
+  "runner": {
+    "total_tests": 525,
+    "assert_count": 1265,
+    "boundary_tests": 260,
+    "fault_tests": 263,
+    "estimated_branch_coverage": 19.3,
+    "compile_pass_rate": null,
+    "coverage_gaps": [],
+    "pyramid": {
+      "unit": 525,
+      "integration": 0,
+      "system": 0,
+      "acceptance": 0
+    }
+  },
+  "live_metrics": {
+    "db_entries": 415,
+    "faiss_vectors": 430,
+    "cache_exact": 4,
+    "cache_pattern": 4,
+    "llm_calls": 0,
+    "functions_processed": 12,
+    "time_saved_minutes": 5,
+    "hit_rate_pct": 66.7
+  },
+  "functions": [
+    {
+      "name": "signal_handler",
+      "ret_type": "void",
+      "complexity": 1,
+      "asil": "unknown",
+      "coverage": [
+        "nominal"
+      ],
+      "match_type": "EXACT",
+      "cosine": 1.0,
+      "model": "phi3:latest",
+      "status": "PASS",
+      "elapsed": 0.0,
+      "source_fn": "signal_handler",
+      "test_level": "Component",
+      "test_type": "Functional",
+      "technique": [],
+      "box_type": "Black-Box",
+      "loc": 5,
+      "halstead_effort": 12.0,
+      "static_flags": [],
+      "fan_out": 1
+    },
+    {
+      "name": "on_incoming_call",
+      "ret_type": "void",
+      "complexity": 1,
+      "asil": "unknown",
+      "coverage": [
+        "nominal",
+        "boundary"
+      ],
+      "match_type": "EXACT",
+      "cosine": 1.0,
+      "model": "gemma2b:latest",
+      "status": "PASS",
+      "elapsed": 0.0,
+      "source_fn": "on_incoming_call",
+      "test_level": "Component",
+      "test_type": "Functional",
+      "technique": [],
+      "box_type": "Black-Box",
+      "loc": 9,
+      "halstead_effort": 6815.4,
+      "static_flags": [],
+      "fan_out": 3
+    },
+    {
+      "name": "on_msd_received",
+      "ret_type": "void",
+      "complexity": 9,
+      "asil": "B",
+      "coverage": [
+        "nominal",
+        "branch",
+        "MC/DC",
+        "floating-point",
+        "boundary"
+      ],
+      "match_type": "PATTERN",
+      "cosine": 0.881,
+      "model": "phi3:latest",
+      "status": "PASS",
+      "elapsed": 8.4,
+      "source_fn": "psap_on_msd_received",
+      "test_level": "Component",
+      "test_type": "Functional",
+      "technique": [],
+      "box_type": "Black-Box",
+      "loc": 22,
+      "halstead_effort": 6484.8,
+      "static_flags": [
+        "MAGIC_NUM"
+      ],
+      "fan_out": 5
+    },
+    {
+      "name": "on_call_ended",
+      "ret_type": "void",
+      "complexity": 1,
+      "asil": "unknown",
+      "coverage": [
+        "nominal",
+        "boundary"
+      ],
+      "match_type": "PATTERN",
+      "cosine": 0.953,
+      "model": "phi3:latest",
+      "status": "PASS",
+      "elapsed": 0.0,
+      "source_fn": "psap_on_call_ended",
+      "test_level": "Component",
+      "test_type": "Functional",
+      "technique": [],
+      "box_type": "Black-Box",
+      "loc": 4,
+      "halstead_effort": 74.3,
+      "static_flags": [],
+      "fan_out": 2
+    },
+    {
+      "name": "print_position",
+      "ret_type": "void",
+      "complexity": 1,
+      "asil": "A",
+      "coverage": [
+        "nominal",
+        "boundary"
+      ],
+      "match_type": "EXACT",
+      "cosine": 1.0,
+      "model": "gemma2b:latest",
+      "status": "PASS",
+      "elapsed": 0.0,
+      "source_fn": "print_position",
+      "test_level": "Component",
+      "test_type": "Functional",
+      "technique": [],
+      "box_type": "Black-Box",
+      "loc": 13,
+      "halstead_effort": 1048.4,
+      "static_flags": [
+        "MAGIC_NUM"
+      ],
+      "fan_out": 2
+    },
+    {
+      "name": "print_route_map",
+      "ret_type": "void",
+      "complexity": 1,
+      "asil": "A",
+      "coverage": [
+        "nominal"
+      ],
+      "match_type": "PATTERN",
+      "cosine": 0.969,
+      "model": "phi3:latest",
+      "status": "PASS",
+      "elapsed": 0.0,
+      "source_fn": "print_demo_menu",
+      "test_level": "Component",
+      "test_type": "Functional",
+      "technique": [],
+      "box_type": "Black-Box",
+      "loc": 26,
+      "halstead_effort": 13755.9,
+      "static_flags": [],
+      "fan_out": 1
+    },
+    {
+      "name": "test_route_playback",
+      "ret_type": "void",
+      "complexity": 4,
+      "asil": "unknown",
+      "coverage": [
+        "nominal",
+        "branch",
+        "MC/DC",
+        "boundary"
+      ],
+      "match_type": "",
+      "cosine": 0.0,
+      "model": "",
+      "status": "FAIL",
+      "elapsed": 0.0,
+      "source_fn": "",
+      "test_level": "Component",
+      "test_type": "Functional",
+      "technique": [],
+      "box_type": "Black-Box",
+      "loc": 18,
+      "halstead_effort": 2948.1,
+      "static_flags": [
+        "MAGIC_NUM"
+      ],
+      "fan_out": 7
+    },
+    {
+      "name": "test_crash_at_point",
+      "ret_type": "void",
+      "complexity": 5,
+      "asil": "unknown",
+      "coverage": [
+        "nominal",
+        "branch",
+        "MC/DC",
+        "boundary",
+        "null-check"
+      ],
+      "match_type": "",
+      "cosine": 0.0,
+      "model": "",
+      "status": "FAIL",
+      "elapsed": 0.0,
+      "source_fn": "",
+      "test_level": "Component",
+      "test_type": "Functional",
+      "technique": [],
+      "box_type": "Black-Box",
+      "loc": 40,
+      "halstead_effort": 14099.8,
+      "static_flags": [
+        "MAGIC_NUM"
+      ],
+      "fan_out": 14
+    },
+    {
+      "name": "run_crash_scenarios",
+      "ret_type": "void",
+      "complexity": 2,
+      "asil": "unknown",
+      "coverage": [
+        "nominal",
+        "branch",
+        "boundary",
+        "null-check"
+      ],
+      "match_type": "",
+      "cosine": 0.0,
+      "model": "",
+      "status": "FAIL",
+      "elapsed": 0.0,
+      "source_fn": "",
+      "test_level": "Component",
+      "test_type": "Functional",
+      "technique": [],
+      "box_type": "Black-Box",
+      "loc": 38,
+      "halstead_effort": 18759.7,
+      "static_flags": [
+        "MAGIC_NUM"
+      ],
+      "fan_out": 15
+    },
+    {
+      "name": "print_menu",
+      "ret_type": "void",
+      "complexity": 1,
+      "asil": "A",
+      "coverage": [
+        "nominal"
+      ],
+      "match_type": "PATTERN",
+      "cosine": 0.999,
+      "model": "phi3:latest",
+      "status": "PASS",
+      "elapsed": 0.2,
+      "source_fn": "print_demo_menu",
+      "test_level": "Component",
+      "test_type": "Functional",
+      "technique": [],
+      "box_type": "Black-Box",
+      "loc": 18,
+      "halstead_effort": 6041.6,
+      "static_flags": [
+        "MAGIC_NUM"
+      ],
+      "fan_out": 2
+    },
+    {
+      "name": "interactive_mode",
+      "ret_type": "void",
+      "complexity": 24,
+      "asil": "unknown",
+      "coverage": [
+        "nominal",
+        "branch",
+        "MC/DC",
+        "boundary"
+      ],
+      "match_type": "EXACT",
+      "cosine": 1.0,
+      "model": "qwen-coder:latest",
+      "status": "PASS",
+      "elapsed": 0.0,
+      "source_fn": "interactive_mode",
+      "test_level": "Component",
+      "test_type": "Functional",
+      "technique": [],
+      "box_type": "Black-Box",
+      "loc": 72,
+      "halstead_effort": 20624.1,
+      "static_flags": [
+        "MAGIC_NUM",
+        "DEEP_NEST"
+      ],
+      "fan_out": 14
+    },
+    {
+      "name": "main",
+      "ret_type": "int",
+      "complexity": 10,
+      "asil": "unknown",
+      "coverage": [
+        "nominal",
+        "branch",
+        "MC/DC",
+        "boundary",
+        "null-check"
+      ],
+      "match_type": "",
+      "cosine": 0.0,
+      "model": "",
+      "status": "FAIL",
+      "elapsed": 0.0,
+      "source_fn": "",
+      "test_level": "Component",
+      "test_type": "Functional",
+      "technique": [],
+      "box_type": "Black-Box",
+      "loc": 58,
+      "halstead_effort": 43512.6,
+      "static_flags": [
+        "MAGIC_NUM"
+      ],
+      "fan_out": 14
+    }
+  ],
+  "principles": [
+    {
+      "n": "01",
+      "title": "Testing shows presence of defects, not absence",
+      "desc": "NexTest detects missing guards, invalid token handling and ASIL boundary violations.",
+      "status": "Applied"
+    },
+    {
+      "n": "02",
+      "title": "Exhaustive testing is impossible",
+      "desc": "Equivalence partitioning and BVA achieve meaningful coverage with minimal test cases.",
+      "status": "Applied"
+    },
+    {
+      "n": "03",
+      "title": "Early testing saves time and money",
+      "desc": "NexTest integrates at source-file parsing stage \u2014 before compilation.",
+      "status": "Applied"
+    },
+    {
+      "n": "04",
+      "title": "Defects cluster together",
+      "desc": "High-complexity, high-ASIL functions receive P1 scheduling.",
+      "status": "Applied"
+    },
+    {
+      "n": "05",
+      "title": "Beware of the pesticide paradox",
+      "desc": "NexTest rotates between exact matches and pattern-adapted tests.",
+      "status": "Applied"
+    },
+    {
+      "n": "06",
+      "title": "Testing is context dependent",
+      "desc": "DoIP/SOME-IP automotive context with ISO 26262 ASIL levels.",
+      "status": "Applied"
+    },
+    {
+      "n": "07",
+      "title": "Absence-of-errors fallacy",
+      "desc": "ASIL-C/D adequacy requires human review.",
+      "status": "Open"
+    }
+  ],
+  "estimation": {
+    "ratio": {
+      "baseline_per_fn_min": 3.0,
+      "cache_hit_min": 0.1,
+      "pattern_min": 0.5
+    },
+    "pert": {
+      "optimistic": 8,
+      "most_likely": 12.5,
+      "pessimistic": 25
+    },
+    "delphi": {
+      "est1": 10,
+      "est2": 15,
+      "est3": 14,
+      "consensus": 13
+    },
+    "scaling": {
+      "rate_per_fn": 0.38,
+      "base_fn": 33,
+      "base_min": 12.5
+    }
+  },
+  "sprints": [
+    {
+      "name": "Sprint 0",
+      "desc": "Infra: DB + FAISS + Seeder setup",
+      "pct": 100,
+      "status": "Done"
+    },
+    {
+      "name": "Sprint 1",
+      "desc": "ASIL-C/D functions + BVA coverage",
+      "pct": 100,
+      "status": "Done"
+    },
+    {
+      "name": "Sprint 2",
+      "desc": "ASIL-B engine/auth + decision tables",
+      "pct": 100,
+      "status": "Done"
+    },
+    {
+      "name": "Sprint 3",
+      "desc": "Pattern classify unknowns + regression",
+      "pct": 70,
+      "status": "In Progress"
+    },
+    {
+      "name": "Sprint 4",
+      "desc": "Integration + E2E + ATDD scenarios",
+      "pct": 20,
+      "status": "Planned"
+    },
+    {
+      "name": "Sprint 5",
+      "desc": "Regulatory sign-off + company-wide release",
+      "pct": 0,
+      "status": "Backlog"
+    }
+  ]
+}

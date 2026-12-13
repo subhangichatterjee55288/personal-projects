@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "source": "..\\src\\doip_socket.cpp",
+    "timestamp": "2026-05-20T08:08:25.778831Z",
+    "elapsed_s": 29.77,
+    "version": "NexTest v5.0"
+  },
+  "counts": {
+    "functions": 0,
+    "technique_tests": 0,
+    "risks": 0,
+    "stories": 0,
+    "story_points": 0,
+    "checklist_items": 0
+  },
+  "module_reports": {
+    "checklist": true
+  }
+}
